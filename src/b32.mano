@@ -1,0 +1,4 @@
+D 0x8000 0x8A00 shogi_titulo_e  Y acaba; las tres ultimas lineas las pisa lo siguiente
+F 0x8000 16
+D 0x8A00 0xA000 shogi_caballo_a  La otra pantalla: el caballo con gafas y puro, el jinete por el suelo y el sello de prohibido
+F 0x8A00 16

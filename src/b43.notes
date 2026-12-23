@@ -1,0 +1,40 @@
+# Sector 1438, desde C21F: corre en C01F
+B 0xC01F ===== CARGA DEL JUEGO =====
+L 0xC01F ipl2_carga  Prepara la llamada al BDOS, pone RAM en 4000 y 8000 y lee 64 sectores desde el 16
+L 0xC066 ipl2_error  Escribe el mensaje y se para para siempre
+L 0xC071 ipl2_ranura  En que ranura esta la pagina de H: la primaria sale del puerto A8 y la secundaria de SLTTBL
+L 0xC07E ipl2_gira  Gira hasta dejar la pagina en los dos bits de abajo
+L 0xC09A ipl2_gira2  Lo mismo con la secundaria
+D 0xC0A1 0xC0BD t_boot_error2  "Boot Error!! Please Reset" y esta vez con su `$`
+D 0xC0BD 0xC200 resto_ipl2  FF hasta el final de la pagina, y F4
+L 0xC06F ipl2_error_C06F
+L 0xC099 ipl2_gira_C099
+L 0xC09F ipl2_gira2_C09F
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xc024 0xDC00 `jp F37D`
+C 0xc02a 0xDC00 `jp F37D`
+C 0xc02d 0xDA00 `jp DC00`, la llamada al BDOS
+C 0xc036 ipl2_ranura: En que ranura esta la pagina de H
+C 0xc03c ENASLT: cambia de ranura
+C 0xc042 ENASLT: cambia de ranura
+C 0xc04a BDOS
+C 0xc055 BDOS
+C 0xc059 ipl2_error: Escribe el mensaje y se para para siempre
+C 0xc05b 0xFCC1 EXPTBL
+C 0xc060 ENASLT: cambia de ranura
+C 0xc063 b00 inicio: Reparte lo que ha venido detras
+C 0xc06b BDOS
+C 0xc06f ipl2_error_C06F
+C 0xc072 los bits de arriba
+C 0xc074 0 a 3
+C 0xc078 cambia el signo
+C 0xc07c ranuras
+C 0xc07e los bits de arriba
+C 0xc080 ipl2_gira: Gira hasta dejar la pagina en los dos bits de abajo
+C 0xc082 0 a 3
+C 0xc084 DE = A
+C 0xc087 0xFCC1 EXPTBL
+C 0xc08c el bit 7
+C 0xc08e ipl2_gira2_C09F
+C 0xc099 los bits de arriba
+C 0xc09b ipl2_gira_C099

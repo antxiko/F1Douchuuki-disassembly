@@ -1,0 +1,2 @@
+D 0x6000 0x7C90 pistas_b  Circuitos 7 a 15
+D 0x7C90 0x8000 resto_0d  Detras del ultimo; nadie lo lee

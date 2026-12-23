@@ -1,0 +1,306 @@
+# Modulo 0x23: la segunda mitad de la estampa 8, y el programa de su pantalla
+D 0x6000 0x751D dib_e8b  Sigue el dibujo
+L 0x7A00 entrada_e8  GP a dos: los premios del primero y del segundo
+L 0x7A03 entrada2_e8  Aqui no hay aviso
+L 0x7A06 premia_e8  El primero
+L 0x7A40 premia2_e8  Y el segundo
+L 0x7A7B premia_fin_e8  Espera, y vuelve con acarreo
+L 0x7A82 premia_fin2_e8  Vuelve
+L 0x7A83 compara_e8  Quien de los dos va mejor
+L 0x7AA5 compara2_e8  «Pero...» delante del consejo
+L 0x7AAA consejo_e8  Un consejo al azar
+L 0x7AB3 consejo2_e8  Otro numero
+L 0x7ABE consejo3_e8  De cuatro en cuatro
+L 0x7AC4 consejo4_e8  Lo dice
+L 0x7ACA mejora_e8  Si los puntos llegan al liston de su equipo, una mejora
+L 0x7AD8 mejora_equipo_e8  La lista de su equipo
+L 0x7AE1 mejora_nivel_e8  Segun las que lleva
+L 0x7AE7 mejora_mira_e8  El liston
+L 0x7AF7 mejora_da_e8  La tercera, siempre el motor: deja de gastarse
+L 0x7B11 mejora_neumaticos_e8  Neumaticos, hasta cuatro
+L 0x7B25 mejora_volante_e8  Volante, hasta cuatro
+L 0x7B35 mejora_motor_e8  5 km/h mas de maxima, si no pasa de 350
+L 0x7B4E mejora_motor2_e8  La guarda
+L 0x7B56 mejora_nitro_e8  Mas nitro. Vuelve con A = 0, el mensaje «desde la proxima carrera», y no con 1, el del nitro: el 1 no sale nunca
+L 0x7B88 azar_b_e8  Azar por debajo de B
+L 0x7B93 azar_b2_e8  Parte por dos
+L 0x7B9E premio_e8  Los puntos de mejora: 4 por ganar, 2 por puntuar y 1 por llegar
+L 0x7BB9 premio_llega_e8  Ha llegado sin puntuar
+L 0x7BBE premio_puntua_e8  Del segundo al sexto
+L 0x7BC5 premio_gana_e8  El primero
+L 0x7D93 di_e8  Un mensaje
+L 0x7DA1 hueco_e8  La rejilla de sprites donde se escriben las letras: DE, el sitio
+L 0x7DAD hueco_fila_e8  Una fila
+L 0x7DBF hueco_fin_e8  Fin de la lista de sprites
+L 0x7DC4 papel_e8  Limpia y prepara el sitio del texto
+L 0x7DD5 papel_borra_e8  Colores de los sprites, y sus dibujos en blanco
+L 0x7DF1 mensaje_e8  DE, el mensaje A
+L 0x7DF4 mensaje2_e8  Se salta uno
+L 0x7DFC di_nombre_e8  Las doce letras del nombre
+L 0x7DFE di_nombre2_e8  Una
+L 0x7E08 di_texto_e8  Hasta un codigo menor de 0x20
+L 0x7E12 di_letra_e8  Letra, fin de linea (0D) o final
+L 0x7E1E di_letra2_e8  Una letra
+L 0x7E2B di_dakuten_e8  El dakuten, 24 bytes antes
+L 0x7E33 di_dakuten2_e8  Lo pinta
+L 0x7E38 di_normal_e8  La pinta y avanza 16 bytes
+L 0x7E42 di_normal2_e8  Vuelve
+L 0x7E43 lee_letra_e8  Lee el dibujo de la letra de la VRAM
+L 0x7E51 lee_letra2_e8  Una linea
+L 0x7E58 pon_letra_e8  La escribe en el dibujo del sprite
+L 0x7E63 pon_letra2_e8  Una linea
+L 0x7E6A fila_sprites_e8  B sprites seguidos, de 16 en 16 puntos
+L 0x7E7E puesto_e8  En que puesto del Mundial va el piloto A
+L 0x7E83 puesto2_e8  Lo busca
+L 0x7E9A espera_vuelta2_e8  256 veces
+L 0x7E9C espera_vuelta3_e8  Tiempo
+L 0x7EA5 llena_v_e8  BC veces A
+L 0x7EAD vram_pag_e8  Escritura en la pagina oculta
+L 0x7EB1 vram_pag2_e8  R#14 y la direccion
+L 0x7EC8 sube_abajo_e8  B bytes de DE a los 64 KB de abajo
+L 0x7ECC sube_abajo2_e8  Uno
+L 0x7ED4 vram_abajo_e8  En los 64 KB de abajo
+L 0x7ED8 espera_boton_e8  Una pausa, y espera un boton
+L 0x7EDB espera_boton2_e8  Mando o teclado
+L 0x7EFA di_mejora2_e8  Cual
+L 0x7F42 di_mejora3_e8  Sus sprites
+L 0x7F4B di_mejora4_e8  Uno
+L 0x7F94 linea_nueva_e8  A la linea siguiente
+L 0x7F97 linea_nueva2_e8  Mira en que linea esta
+L 0x7FAA linea_nueva3_e8  Su principio
+L 0x7FAE linea_nueva4_e8  Vuelve
+D 0x7B5E 0x7B6A listones_equipo_e8  Que lista de listones usa cada equipo
+D 0x7B6A 0x7B88 listones_e8  Las tres listas: puntos que hacen falta para cada mejora
+D 0x7BCC 0x7D93 textos_e8  Los mensajes
+D 0x7F61 0x7F94 dib_mejora_e8  Que dibujo va con cada mejora, y sus 32 bytes
+D 0x7FB0 0x7FC4 lineas_e8  Donde empieza cada linea
+D 0x751D 0x7A00 resto_e8b1  Lo que hubiera en el sector. Nadie lo lee
+D 0x7E11 0x7E12 resto_e8b2  Lo que hubiera en el sector. Nadie lo lee
+D 0x7FC4 0x8000 resto_e8b3  FF
+L 0x7B99 azar_b2_e8_7B99
+L 0x7E8A puesto2_e8_7E8A
+L 0x7E8C puesto2_e8_7E8C
+L 0x7E90 puesto2_e8_7E90
+L 0x7E97 puesto2_e8_7E97
+L 0x7EE8 espera_boton2_e8_7EE8
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x7a00 premia_e8: El primero
+C 0x7a03 premia_fin2_e8: Vuelve
+C 0x7a08 b03 s_toca: Musica A en el proximo cuadro
+C 0x7a0b papel_e8: Limpia y prepara el sitio del texto
+C 0x7a0e 0xC70C J1: nombre, 12 letras
+C 0x7a11 di_nombre_e8: Las doce letras del nombre
+C 0x7a16 di_e8: Un mensaje
+C 0x7a19 0xC84D J1: ha pasado la meta
+C 0x7a1d 0xC800 J1: piloto, 0 a 23
+C 0x7a20 0xD0A6 J1: puntos de mejora
+C 0x7a23 premio_e8: Los puntos de mejora
+C 0x7a26 premia2_e8: Y el segundo
+C 0x7a28 di_e8: Un mensaje
+C 0x7a2b cambia de registros
+C 0x7a2c 0xC704 J1: neumaticos
+C 0x7a2f cambia de registros
+C 0x7a30 0xD0A6 J1: puntos de mejora
+C 0x7a33 0xD0A7 J1: mejoras
+C 0x7a38 mejora_e8: Si los puntos llegan al liston de su equipo, una mejora
+C 0x7a3b premia2_e8: Y el segundo
+C 0x7a3d espera_boton2_e8_7EE8
+C 0x7a40 b48 cambia_pagina: La que se veia pasa a pintarse, y al reves
+C 0x7a43 espera_boton_e8: Una pausa, y espera un boton
+C 0x7a46 papel_e8: Limpia y prepara el sitio del texto
+C 0x7a49 0xC718 J2: nombre
+C 0x7a4c di_nombre_e8: Las doce letras del nombre
+C 0x7a51 di_e8: Un mensaje
+C 0x7a54 0xC94D J2: ha pasado la meta
+C 0x7a58 0xC900 J2: piloto, 0 a 23
+C 0x7a5b 0xD0AA J2: puntos de mejora
+C 0x7a5e premio_e8: Los puntos de mejora
+C 0x7a61 premia_fin_e8: Espera, y vuelve con acarreo
+C 0x7a63 di_e8: Un mensaje
+C 0x7a66 cambia de registros
+C 0x7a67 0xC709 J2: neumaticos
+C 0x7a6a cambia de registros
+C 0x7a6b 0xD0AA J2: puntos de mejora
+C 0x7a6e 0xD0AB J2: mejoras
+C 0x7a73 mejora_e8: Si los puntos llegan al liston de su equipo, una mejora
+C 0x7a76 premia_fin_e8: Espera, y vuelve con acarreo
+C 0x7a78 espera_boton2_e8_7EE8
+C 0x7a7b b48 cambia_pagina: La que se veia pasa a pintarse, y al reves
+C 0x7a7e espera_boton_e8: Una pausa, y espera un boton
+C 0x7a81 acarreo
+C 0x7a86 puesto_e8: En que puesto del Mundial va el piloto A
+C 0x7a91 puesto_e8: En que puesto del Mundial va el piloto A
+C 0x7a97 ¿seis?
+C 0x7a99 compara2_e8: «Pero...» delante del consejo
+C 0x7aa3 consejo_e8: Un consejo al azar
+C 0x7aa7 di_e8: Un mensaje
+C 0x7aaa 0xD002 carrera, 0 a 15
+C 0x7ab1 consejo4_e8: Lo dice
+C 0x7ab3 azar_b_e8: Azar por debajo de B
+C 0x7ab8 consejo2_e8: Otro numero
+C 0x7abc consejo4_e8: Lo dice
+C 0x7ac2 consejo3_e8: De cuatro en cuatro
+C 0x7ac4 di_e8: Un mensaje
+C 0x7ac8 acarreo
+C 0x7ad3 HL + A
+C 0x7ad5 mejora_equipo_e8: La lista de su equipo
+C 0x7adc HL + A
+C 0x7ade mejora_nivel_e8: Segun las que lleva
+C 0x7ae2 HL + A
+C 0x7ae4 mejora_mira_e8: El liston
+C 0x7ae9 mejora_da_e8: La tercera, siempre el motor
+C 0x7aeb mejora_da_e8: La tercera, siempre el motor
+C 0x7aed compara_e8: Quien de los dos va mejor
+C 0x7af2 di_e8: Un mensaje
+C 0x7af5 acarreo
+C 0x7af7 cambia de registros
+C 0x7af9 cambia de registros
+C 0x7afd di_e8: Un mensaje
+C 0x7b02 cambia de registros
+C 0x7b04 cambia de registros
+C 0x7b0a mejora_neumaticos_e8: Neumaticos, hasta cuatro
+C 0x7b0c 0xC863 J1: motor que no se gasta
+C 0x7b11 cambia de registros
+C 0x7b13 cambia de registros
+C 0x7b18 mejora_volante_e8: Volante, hasta cuatro
+C 0x7b29 mejora_motor_e8: 5 km/h mas de maxima, si no pasa de 350
+C 0x7b44 mejora_nitro_e8: Mas nitro. Vuelve con A = 0, el mensaje «desde la proxima carrera», y 
+C 0x7b49 en BCD
+C 0x7b4b mejora_motor2_e8: La guarda
+C 0x7b4e cambia DE y HL
+C 0x7b8a 0xD023 semilla del azar
+C 0x7b8f azar
+C 0x7b94 azar_b2_e8_7B99
+C 0x7b96 de bit en bit
+C 0x7b97 azar_b2_e8: Parte por dos
+C 0x7b99 0xD023 semilla del azar
+C 0x7ba0 puesto_e8: En que puesto del Mundial va el piloto A
+C 0x7ba5 premio_gana_e8: El primero
+C 0x7ba7 ¿seis?
+C 0x7ba9 premio_puntua_e8: Del segundo al sexto
+C 0x7bad premio_llega_e8: Ha llegado sin puntuar
+C 0x7baf compara_e8: Quien de los dos va mejor
+C 0x7bb4 di_e8: Un mensaje
+C 0x7bb7 acarreo
+C 0x7d96 mensaje_e8: DE, el mensaje A
+C 0x7d99 cambia DE y HL
+C 0x7d9a di_texto_e8: Hasta un codigo menor de 0x20
+C 0x7d9d b48 sprites_si_c: Enciende los sprites
+C 0x7da1 papel_borra_e8: Colores de los sprites, y sus dibujos en blanco
+C 0x7da9 vram_pag_e8: Escritura en la pagina oculta
+C 0x7dac cambia DE y HL
+C 0x7db0 fila_sprites_e8: B sprites seguidos, de 16 en 16 puntos
+C 0x7db7 hueco_fin_e8: Fin de la lista de sprites
+C 0x7dbd hueco_fila_e8: Una fila
+C 0x7dc1 a la VRAM
+C 0x7dc4 b48 sprites_estampa: Los dibujos de los sprites en C800, para las letras de encima de la es
+C 0x7dcc hueco_e8: La rejilla de sprites donde se escriben las letras
+C 0x7dcf cambia de registros
+C 0x7dd0 0xC808 J1: velocidad (BCD, alto)
+C 0x7dd3 cambia de registros
+C 0x7dd8 vram_pag_e8: Escritura en la pagina oculta
+C 0x7ddf llena_v_e8: BC veces A
+C 0x7de2 0xC800 J1: piloto, 0 a 23
+C 0x7de6 vram_abajo_e8: En los 64 KB de abajo
+C 0x7ded llena_v_e8: BC veces A
+C 0x7df2 nada que hacer
+C 0x7df7 mensaje2_e8: Se salta uno
+C 0x7df9 mensaje2_e8: Se salta uno
+C 0x7dfc doce
+C 0x7dff cambia de registros
+C 0x7e00 di_letra_e8: Letra, fin de linea
+C 0x7e03 cambia de registros
+C 0x7e05 di_nombre2_e8: Una
+C 0x7e09 cambia de registros
+C 0x7e0a di_letra_e8: Letra, fin de linea
+C 0x7e0d cambia de registros
+C 0x7e0f di_texto_e8: Hasta un codigo menor de 0x20
+C 0x7e12 ¿fin de linea?
+C 0x7e14 linea_nueva_e8: A la linea siguiente
+C 0x7e17 ¿un espacio?
+C 0x7e19 di_letra2_e8: Una letra
+C 0x7e1c cambia de registros
+C 0x7e1f lee_letra_e8: Lee el dibujo de la letra de la VRAM
+C 0x7e23 dakuten
+C 0x7e25 di_dakuten_e8: El dakuten, 24 bytes antes
+C 0x7e27 circulito
+C 0x7e29 di_normal_e8: La pinta y avanza 16 bytes
+C 0x7e30 di_dakuten2_e8: Lo pinta
+C 0x7e33 pon_letra_e8: La escribe en el dibujo del sprite
+C 0x7e38 pon_letra_e8: La escribe en el dibujo del sprite
+C 0x7e3d DE + A
+C 0x7e3f di_normal2_e8: Vuelve
+C 0x7e43 HL = A
+C 0x7e46 x2
+C 0x7e47 x4
+C 0x7e48 x8
+C 0x7e49 ocho
+C 0x7e4b b48 vram_lee_alta: Lectura de los 64 KB de arriba
+C 0x7e4e 0xD052 una letra, 8 bytes
+C 0x7e51 de la VRAM
+C 0x7e55 lee_letra2_e8: Una linea
+C 0x7e5b vram_abajo_e8: En los 64 KB de abajo
+C 0x7e5e 0xD052 una letra, 8 bytes
+C 0x7e61 ocho
+C 0x7e65 a la VRAM
+C 0x7e67 pon_letra2_e8: Una linea
+C 0x7e6b a la VRAM
+C 0x7e70 a la VRAM
+C 0x7e74 a la VRAM
+C 0x7e79 a la VRAM
+C 0x7e7b fila_sprites_e8: B sprites seguidos, de 16 en 16 puntos
+C 0x7e80 0xD05A la clasificacion: ocho pilotos
+C 0x7e84 puesto2_e8_7E8A
+C 0x7e88 puesto2_e8: Lo busca
+C 0x7e90 puesto2_e8_7E97
+C 0x7e93 puesto2_e8_7E90
+C 0x7e9e espera_vuelta3_e8: Tiempo
+C 0x7ea1 espera_vuelta2_e8: 256 veces
+C 0x7ea5 a la VRAM
+C 0x7ea8 llena_v_e8: BC veces A
+C 0x7eaa llena_v_e8: BC veces A
+C 0x7ead 0xD010 0x40: que pagina se pinta
+C 0x7eb4 0 a 7
+C 0x7eb9 R#14
+C 0x7ebe al VDP
+C 0x7ec5 al VDP
+C 0x7ec9 vram_abajo_e8: En los 64 KB de abajo
+C 0x7ece a la VRAM
+C 0x7ed0 sube_abajo2_e8: Uno
+C 0x7ed6 vram_pag2_e8: R#14 y la direccion
+C 0x7ed8 puesto2_e8_7E8C
+C 0x7edb b02 r_mando1: Jugador 1 por el mando 1
+C 0x7ee0 b02 r_teclas1: Jugador 1 por el teclado
+C 0x7ee5 espera_boton2_e8: Mando o teclado
+C 0x7ee9 di_e8: Un mensaje
+C 0x7eee di_e8: Un mensaje
+C 0x7ef5 HL + A
+C 0x7ef7 di_mejora2_e8: Cual
+C 0x7efb cambia de registros
+C 0x7f09 32
+C 0x7f0b sube_abajo_e8: B bytes de DE a los 64 KB de abajo
+C 0x7f0f 0xC800 J1: piloto, 0 a 23
+C 0x7f12 sin acarreo
+C 0x7f1e 64 veces
+C 0x7f22 b48 llena: B veces A en la pagina oculta
+C 0x7f33 vram_pag_e8: Escritura en la pagina oculta
+C 0x7f38 guarda A
+C 0x7f3e di_mejora3_e8: Sus sprites
+C 0x7f42 x2
+C 0x7f46 HL + A
+C 0x7f48 di_mejora4_e8: Uno
+C 0x7f4c a la VRAM
+C 0x7f50 a la VRAM
+C 0x7f52 guarda A
+C 0x7f54 a la VRAM
+C 0x7f56 guarda A
+C 0x7f57 a la VRAM
+C 0x7f59 di_mejora4_e8: Uno
+C 0x7f5d a la VRAM
+C 0x7f9c cambia DE y HL
+C 0x7f9d sin acarreo
+C 0x7fa0 linea_nueva3_e8: Su principio
+C 0x7fa2 ¿HL = 0?
+C 0x7fa4 linea_nueva4_e8: Vuelve
+C 0x7fa6 cambia DE y HL
+C 0x7fa8 linea_nueva2_e8: Mira en que linea esta

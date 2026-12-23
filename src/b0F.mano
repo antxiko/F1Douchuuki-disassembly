@@ -1,0 +1,4 @@
+# Modulo 0x0F, menos el final: el trafico de los 16 circuitos
+D 0x4000 0x4400 copia_d100  Otra copia de lo que va a D100, con cuatro bytes distintos. No la lee nadie
+D 0x4400 0x5C00 trafico  376 bytes por circuito, y 8 de relleno: uno cada 64 puntos. Arriba, el sitio; abajo, que coche: 0, nadie; el camion y los cuatro turismos
+F 0x4400 16

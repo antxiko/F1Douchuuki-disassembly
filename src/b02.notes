@@ -1,0 +1,302 @@
+# Modulo 0x02, primera parte: se copia de 8000 a C000 y se queda ahi toda la partida
+B 0xC000 ===== TABLA DE ENTRADAS =====
+L 0xC000 r_lee_4000  Lee el modulo A del disquete en 0x4000
+L 0xC003 r_lee_6000  Lee el modulo A en 0x6000
+L 0xC006 r_lee_8000  Lee el modulo A en 0x8000
+L 0xC009 r_lee_a000  Lee el modulo A en 0xA000
+L 0xC00C r_fila  Fila A del teclado
+L 0xC00F r_boton  Como GTTRIG: acarreo si el boton A esta suelto
+L 0xC012 r_mando  Como GTSTCK: direccion del mando A
+L 0xC015 r_busca_fm  Busca el MSX-MUSIC
+L 0xC018 r_presenta  Pantalla de "namco PRESENTS"
+L 0xC01B r_presenta2  La misma, repetida
+L 0xC01E r_mandos_inicio  Que botones vuelven a contar aunque sigan apretados
+L 0xC021 r_teclas1  Jugador 1 por el teclado
+L 0xC024 r_teclas2  Jugador 2 por el teclado
+L 0xC027 r_mando1  Jugador 1 por el mando 1
+L 0xC02A r_mando2  Jugador 2 por el mando 2
+L 0xC02D r_carrera_4000  Como C000, para la carrera: antes devuelve la interrupcion a la BIOS
+L 0xC030 r_carrera_6000  Como C003, para la carrera
+L 0xC033 r_carrera_8000  Como C006, para la carrera; nadie la llama
+L 0xC036 r_carrera_a000  Como C009, para la carrera; nadie la llama
+D 0xC039 0xC040 resto_c039  Siete bytes que nadie lee
+D 0xC040 0xC041 chip_fm  0xFF: no hay MSX-MUSIC; si no, su ranura
+D 0xC041 0xC061 p_circuitos  Los 16 circuitos
+F 0xC041 w8
+D 0xC061 0xC079 p_coches  Los 12 coches
+F 0xC061 w6
+D 0xC079 0xC07B p_pilotos  Los 24 pilotos
+D 0xC07B 0xC07C mando_repite  Botones que cuentan mientras esten apretados
+B 0xC07C ===== DISQUETE =====
+L 0xC07C sin_interrupcion  H.TIMI a `ret`, y H.KEYI como estaba: para leer el disquete
+L 0xC093 carrera_4000  Destino 4000
+L 0xC09B carrera_6000  Destino 6000
+L 0xC0A3 carrera_8000  Destino 8000
+L 0xC0AB carrera_a000  Destino A000
+L 0xC0B3 lee_4000  Destino 4000
+L 0xC0B8 lee_6000  Destino 6000
+L 0xC0BD lee_8000  Destino 8000
+L 0xC0C2 lee_a000  Destino A000
+L 0xC0C5 lee_modulo  Espera un poco, calla el PSG y lee el modulo A en DE; acarreo si ha fallado, y quien llama lo repite
+C 0xC0CA una vuelta de 256
+L 0xC0D0 lee_modulo2  Los tres volumenes a cero
+C 0xC0F1 el modulo por 16 sectores
+C 0xC0FA H = 16 sectores, L = unidad A
+L 0xC0FF bdos  Llama al BDOS con la rutina de error cambiada por la suya
+L 0xC11B bdos_error  Aqui vuelve el disco si falla: recupera la pila y pone el acarreo
+L 0xC126 bdos_bien  Sin acarreo
+L 0xC127 bdos_sale  Devuelve la rutina de error de antes
+D 0xC133 0xC135 p_bdos_error  Puntero a C11B, lo que se pone en F323
+D 0xC135 0xC13A v_bdos  Pila guardada, rutina de error guardada y codigo del error
+B 0xC13A ===== TECLADO Y MANDOS =====
+L 0xC13A fila  Elige la fila en el puerto AA y la lee del A9
+L 0xC147 boton  1 y 3, los del mando 1; 2 y 4, los del mando 2; 0, el espacio
+L 0xC152 boton_mando  El bit 4 o el 5 del registro 14
+L 0xC162 boton_mira  Acarreo si esta suelto
+L 0xC167 mando  0, los cursores; 1 y 2, los mandos
+L 0xC177 mando_psg  Cuatro bits del registro 14
+L 0xC17D mando_tabla  De los cuatro bits a la direccion, 0 a 8
+L 0xC185 psg_mando  Elige el mando en el registro 15 y lee el 14
+L 0xC195 psg_mando2  El 2
+L 0xC199 psg_mando3  Escribe el 15
+L 0xC1A0 fila8  Fila 8 del teclado: espacio y cursores
+L 0xC1AD psg_lee  Registro 14
+L 0xC1AF psg_lee_a  Registro A
+D 0xC1B4 0xC1C4 mando_dir  De los cuatro bits del mando a la direccion
+D 0xC1C4 0xC1D4 fila8_dir  De los cuatro bits de los cursores a la direccion
+L 0xC1D4 mandos_inicio  Guarda la mascara y olvida lo que estaba apretado
+L 0xC1E4 mandos_borra  Los cuatro mandos
+L 0xC1ED mando1  Direccion y dos botones del mando 1, en un byte
+L 0xC203 mando1_b  Boton 1
+L 0xC20D mando1_c  Boton 2
+L 0xC218 mando2  Lo mismo con el mando 2
+L 0xC22E mando2_b  Boton 1
+L 0xC238 mando2_c  Boton 2
+L 0xC243 teclas1  Cursores, espacio, SHIFT y ESC
+L 0xC25A teclas1_b  SHIFT
+L 0xC265 teclas1_c  ESC
+L 0xC270 teclas1_d  A la mascara
+L 0xC27B teclas2  F, T, G y V por cursores, y X y Z por botones
+L 0xC28B teclas2_b  G: derecha
+L 0xC291 teclas2_c  La fila 5
+L 0xC29C teclas2_d  V: abajo
+L 0xC2A2 teclas2_e  X
+L 0xC2A8 teclas2_f  Z
+L 0xC2AE teclas2_g  ESC, la misma tecla para los dos
+L 0xC2B9 teclas2_h  A la mascara
+L 0xC2C4 dir_bits  De la direccion 0 a 8 a un bit por sentido: 1 izquierda, 2 arriba, 4 derecha, 8 abajo
+D 0xC2CD 0xC2D6 t_dir_bits  Los nueve casos
+L 0xC2D6 recien  Se queda con lo recien apretado, mas lo que la mascara deja repetir
+D 0xC2E4 0xC2E8 v_mandos  Lo ultimo leido de cada uno de los cuatro
+B 0xC2E8 ===== CIRCUITOS, COCHES Y PILOTOS =====
+D 0xC2E8 0xC513 t_circuitos  Los 16: nombre, un byte con las poblaciones que recorre, y las poblaciones separadas por `/`, hasta un 0. En katakana, pero se pintan en hiragana
+D 0xC513 0xC60F t_coches  Los 12: 15 letras, y SPEED, GAS.C, PIT.T y B.D. SPEED solo se ensena; los otros tres los usa la carrera (b08:95D2)
+F 0xC513 21
+D 0xC60F 0xC69F t_pilotos  Los 24, a seis letras, dos por coche
+F 0xC60F 6
+B 0xC69F ===== MSX-MUSIC =====
+L 0xC69F busca_fm  Primero "APRL" y luego "PAC2", y si es uno interno le enciende los puertos (7FF6, bit 0)
+L 0xC6C0 busca_fm_ext  Segundo intento
+L 0xC6C9 busca_fm_ya  Fin
+D 0xC6B2 0xC6B5 callf_rdslt  Para CALLF: ranura 0, RDSLT
+D 0xC6BB 0xC6BE callf_wrslt  Para CALLF: ranura 0, WRSLT
+L 0xC6CA busca_texto  Busca cuatro letras de HL en 4018 de todas las ranuras; devuelve la ranura, o 0xFF
+L 0xC6D1 busca_prim  Una ranura primaria
+L 0xC6DC busca_esta  La ha encontrado
+L 0xC6E1 busca_nada  Ninguna
+L 0xC6E5 busca_exp  Expandida: sus cuatro
+L 0xC6EF busca_sec  Una secundaria
+L 0xC6FE busca_otra  La primaria siguiente, hasta la 3
+L 0xC70D compara_rom  Compara cuatro letras
+L 0xC716 compara_letra  Una, leida con RDSLT
+D 0xC71C 0xC71F callf_rdslt2  Para CALLF: ranura 0, RDSLT
+L 0xC72D compara_no  No es
+L 0xC72E compara_fin  Con acarreo si no es
+D 0xC732 0xC73A t_aprlopll  "APRLOPLL": solo mira las cuatro primeras
+D 0xC73A 0xC742 t_pac2opll  "PAC2OPLL", el FM-PAC
+D 0xC742 0xC743 v_ranura  La ranura que se prueba
+B 0xC743 ===== NAMCO PRESENTS =====
+L 0xC743 presenta  SCREEN 2 a mano: borra, pone el logotipo de Namco y "PRESENTS" y lo deja ahi mientras se carga lo demas
+L 0xC7A0 presenta_vdp  Los ocho primeros registros
+L 0xC7A6 presenta_vdp2  Uno
+D 0xC7B1 0xC7B9 presenta_r  Registros 0 a 7
+D 0xC7B9 0xC7C1 presenta_t  "PRESENTS", en casillas
+D 0xC7C1 0xC801 presenta_n  El logotipo: dos filas de 32 casillas
+F 0xC7C1 32
+D 0xC801 0xC921 presenta_d  36 casillas de 8 x 8
+F 0xC801 8
+D 0xC921 0xCC00 resto_residente  Codigo de 8086 con llamadas a MS-DOS (CD 21): restos del sector
+L 0xC0C8 lee_modulo_C0C8
+L 0xC0CA lee_modulo_C0CA
+L 0xC163 boton_mira_C163
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xc000 lee_4000: Destino 4000
+C 0xc003 lee_6000: Destino 6000
+C 0xc006 lee_8000: Destino 8000
+C 0xc009 lee_a000: Destino A000
+C 0xc00c fila: Elige la fila en el puerto AA y la lee del A9
+C 0xc00f boton: 1 y 3, los del mando 1
+C 0xc012 mando: 0, los cursores
+C 0xc015 busca_fm: Primero "APRL" y luego "PAC2", y si es uno interno le enciende los pue
+C 0xc018 presenta: SCREEN 2 a mano
+C 0xc01b presenta: SCREEN 2 a mano
+C 0xc01e mandos_inicio: Guarda la mascara y olvida lo que estaba apretado
+C 0xc021 teclas1: Cursores, espacio, SHIFT y ESC
+C 0xc024 teclas2: F, T, G y V por cursores, y X y Z por botones
+C 0xc027 mando1: Direccion y dos botones del mando 1, en un byte
+C 0xc02a mando2: Lo mismo con el mando 2
+C 0xc02d carrera_4000: Destino 4000
+C 0xc030 carrera_6000: Destino 6000
+C 0xc033 carrera_8000: Destino 8000
+C 0xc036 carrera_a000: Destino A000
+C 0xc081 0xFD9F H.TIMI
+C 0xc084 0xD04E H.KEYI de antes
+C 0xc087 0xFD9A H.KEYI
+C 0xc08a 0xD050 H.KEYI de antes, 2
+C 0xc08d 0xFD9C H.KEYI, 2
+C 0xc093 sin_interrupcion: H.TIMI a `ret`, y H.KEYI como estaba
+C 0xc099 lee_modulo: Espera un poco, calla el PSG y lee el modulo A en DE
+C 0xc09b sin_interrupcion: H.TIMI a `ret`, y H.KEYI como estaba
+C 0xc0a1 lee_modulo: Espera un poco, calla el PSG y lee el modulo A en DE
+C 0xc0a3 sin_interrupcion: H.TIMI a `ret`, y H.KEYI como estaba
+C 0xc0a9 lee_modulo: Espera un poco, calla el PSG y lee el modulo A en DE
+C 0xc0ab sin_interrupcion: H.TIMI a `ret`, y H.KEYI como estaba
+C 0xc0b1 lee_modulo: Espera un poco, calla el PSG y lee el modulo A en DE
+C 0xc0b6 lee_modulo: Espera un poco, calla el PSG y lee el modulo A en DE
+C 0xc0bb lee_modulo: Espera un poco, calla el PSG y lee el modulo A en DE
+C 0xc0c0 lee_modulo: Espera un poco, calla el PSG y lee el modulo A en DE
+C 0xc0cd lee_modulo_C0C8
+C 0xc0d3 registro del PSG
+C 0xc0d6 a 0
+C 0xc0da registro del PSG
+C 0xc0dd a 0
+C 0xc0e1 registro del PSG
+C 0xc0e4 a 0
+C 0xc0ea bdos: Llama al BDOS con la rutina de error cambiada por la suya
+C 0xc0ee HL = A
+C 0xc0f2 x4
+C 0xc0f3 x8
+C 0xc0f4 x16
+C 0xc0f9 cambia DE y HL
+C 0xc100 0xF323 rutina de error del disco
+C 0xc103 0xC137 rutina de error de antes
+C 0xc109 0xF323 rutina de error del disco
+C 0xc10c 0xC139 codigo del error
+C 0xc112 0xC135 pila guardada
+C 0xc116 BDOS
+C 0xc119 bdos_bien: Sin acarreo
+C 0xc11b 0xC135 pila guardada
+C 0xc120 0xC139 codigo del error
+C 0xc123 acarreo
+C 0xc124 bdos_sale: Devuelve la rutina de error de antes
+C 0xc128 0xC137 rutina de error de antes
+C 0xc12b 0xF323 rutina de error del disco
+C 0xc12f 0xC139 codigo del error
+C 0xc13e los cuatro bits de arriba
+C 0xc148 boton_mando: El bit 4 o el 5 del registro 14
+C 0xc14b fila8: Fila 8 del teclado
+C 0xc14e par o impar
+C 0xc150 boton_mira_C163
+C 0xc153 par o impar
+C 0xc155 psg_mando: Elige el mando en el registro 15 y lee el 14
+C 0xc15d boton_mira: Acarreo si esta suelto
+C 0xc160 32
+C 0xc168 mando_psg: Cuatro bits del registro 14
+C 0xc16b fila8: Fila 8 del teclado
+C 0xc16e entre 8
+C 0xc175 mando_tabla: De los cuatro bits a la direccion, 0 a 8
+C 0xc177 psg_mando: Elige el mando en el registro 15 y lee el 14
+C 0xc17d 0 a 15
+C 0xc17f DE = A
+C 0xc189 psg_lee_a: Registro A
+C 0xc18d psg_mando2: El 2
+C 0xc193 psg_mando3: Escribe el 15
+C 0xc19b psg_lee: Registro 14
+C 0xc1a3 los cuatro bits de arriba
+C 0xc1d4 guarda los registros
+C 0xc1d8 0xC07B botones que repiten
+C 0xc1dc 0xF3DB CLIKSW
+C 0xc1e6 mandos_borra: Los cuatro mandos
+C 0xc1f2 mando: 0, los cursores
+C 0xc1f5 dir_bits: De la direccion 0 a 8 a un bit por sentido
+C 0xc1fb boton: 1 y 3, los del mando 1
+C 0xc1ff mando1_b: Boton 1
+C 0xc205 boton: 1 y 3, los del mando 1
+C 0xc209 mando1_c: Boton 2
+C 0xc211 recien: Se queda con lo recien apretado, mas lo que la mascara deja repetir
+C 0xc21d mando: 0, los cursores
+C 0xc220 dir_bits: De la direccion 0 a 8 a un bit por sentido
+C 0xc226 boton: 1 y 3, los del mando 1
+C 0xc22a mando2_b: Boton 1
+C 0xc230 boton: 1 y 3, los del mando 1
+C 0xc234 mando2_c: Boton 2
+C 0xc23c recien: Se queda con lo recien apretado, mas lo que la mascara deja repetir
+C 0xc248 mando: 0, los cursores
+C 0xc24b dir_bits: De la direccion 0 a 8 a un bit por sentido
+C 0xc251 fila: Elige la fila en el puerto AA y la lee del A9
+C 0xc256 teclas1_b: SHIFT
+C 0xc25c fila: Elige la fila en el puerto AA y la lee del A9
+C 0xc261 teclas1_c: ESC
+C 0xc267 fila: Elige la fila en el puerto AA y la lee del A9
+C 0xc26c teclas1_d: A la mascara
+C 0xc274 recien: Se queda con lo recien apretado, mas lo que la mascara deja repetir
+C 0xc282 fila: Elige la fila en el puerto AA y la lee del A9
+C 0xc287 teclas2_b: G
+C 0xc28d teclas2_c: La fila 5
+C 0xc293 fila: Elige la fila en el puerto AA y la lee del A9
+C 0xc298 teclas2_d: V
+C 0xc29e teclas2_e: X
+C 0xc2a4 teclas2_f: Z
+C 0xc2aa teclas2_g: ESC, la misma tecla para los dos
+C 0xc2b0 fila: Elige la fila en el puerto AA y la lee del A9
+C 0xc2b5 teclas2_h: A la mascara
+C 0xc2bd recien: Se queda con lo recien apretado, mas lo que la mascara deja repetir
+C 0xc2c4 HL = A
+C 0xc2da 0xC07B botones que repiten
+C 0xc2e0 al reves
+C 0xc6a2 busca_texto: Busca cuatro letras de HL en 4018 de todas las ranuras
+C 0xc6a5 0xC040 0xFF: sin MSX-MUSIC
+C 0xc6b1 CALLF: detras, ranura y direccion
+C 0xc6ba CALLF: detras, ranura y direccion
+C 0xc6be busca_fm_ya: Fin
+C 0xc6c0 0xC732 tinta
+C 0xc6c3 busca_texto: Busca cuatro letras de HL en 4018 de todas las ranuras
+C 0xc6c6 0xC040 0xFF: sin MSX-MUSIC
+C 0xc6cb 0xC742 ranura que se prueba
+C 0xc6ce 0xFCC1 EXPTBL
+C 0xc6d3 el bit 7
+C 0xc6d5 busca_exp: Expandida
+C 0xc6d7 compara_rom: Compara cuatro letras
+C 0xc6da busca_otra: La primaria siguiente, hasta la 3
+C 0xc6dc 0xC742 ranura que se prueba
+C 0xc6e3 acarreo
+C 0xc6e5 0xC742 ranura que se prueba
+C 0xc6ea 0xC742 ranura que se prueba
+C 0xc6ef compara_rom: Compara cuatro letras
+C 0xc6f2 busca_esta: La ha encontrado
+C 0xc6f4 0xC742 ranura que se prueba
+C 0xc6f9 0xC742 ranura que se prueba
+C 0xc6fc busca_sec: Una secundaria
+C 0xc6fe 0xC742 ranura que se prueba
+C 0xc701 0 a 3
+C 0xc705 busca_nada: Ninguna
+C 0xc708 0xC742 ranura que se prueba
+C 0xc70b busca_prim: Una ranura primaria
+C 0xc710 cambia DE y HL
+C 0xc716 0xC742 ranura que se prueba
+C 0xc71b CALLF: detras, ranura y direccion
+C 0xc724 compara_no: No es
+C 0xc728 y otro
+C 0xc72b compara_fin: Con acarreo si no es
+C 0xc72d acarreo
+C 0xc743 presenta_vdp: Los ocho primeros registros
+C 0xc74d FILVRM
+C 0xc757 FILVRM
+C 0xc762 FILVRM
+C 0xc76e LDIRVM
+C 0xc77a LDIRVM
+C 0xc786 LDIRVM
+C 0xc791 FILVRM
+C 0xc79c FILVRM
+C 0xc7a8 WRTVDP
+C 0xc7ae presenta_vdp2: Uno

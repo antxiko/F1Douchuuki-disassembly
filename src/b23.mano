@@ -1,0 +1,85 @@
+# Modulo 0x23: la segunda mitad de la estampa 8, y el programa de su pantalla
+D 0x6000 0x751D dib_e8b  Sigue el dibujo
+L 0x7A00 entrada_e8  GP a dos: los premios del primero y del segundo
+L 0x7A03 entrada2_e8  Aqui no hay aviso
+L 0x7A06 premia_e8  El primero
+L 0x7A40 premia2_e8  Y el segundo
+L 0x7A7B premia_fin_e8  Espera, y vuelve con acarreo
+L 0x7A82 premia_fin2_e8  Vuelve
+L 0x7A83 compara_e8  Quien de los dos va mejor
+L 0x7AA5 compara2_e8  «Pero...» delante del consejo
+L 0x7AAA consejo_e8  Un consejo al azar
+L 0x7AB3 consejo2_e8  Otro numero
+L 0x7ABE consejo3_e8  De cuatro en cuatro
+L 0x7AC4 consejo4_e8  Lo dice
+L 0x7ACA mejora_e8  Si los puntos llegan al liston de su equipo, una mejora
+L 0x7AD8 mejora_equipo_e8  La lista de su equipo
+L 0x7AE1 mejora_nivel_e8  Segun las que lleva
+L 0x7AE7 mejora_mira_e8  El liston
+L 0x7AF7 mejora_da_e8  La tercera, siempre el motor: deja de gastarse
+L 0x7B11 mejora_neumaticos_e8  Neumaticos, hasta cuatro
+L 0x7B25 mejora_volante_e8  Volante, hasta cuatro
+L 0x7B35 mejora_motor_e8  5 km/h mas de maxima, si no pasa de 350
+L 0x7B4E mejora_motor2_e8  La guarda
+L 0x7B56 mejora_nitro_e8  Mas nitro. Vuelve con A = 0, el mensaje «desde la proxima carrera», y no con 1, el del nitro: el 1 no sale nunca
+L 0x7B88 azar_b_e8  Azar por debajo de B
+L 0x7B93 azar_b2_e8  Parte por dos
+L 0x7B9E premio_e8  Los puntos de mejora: 4 por ganar, 2 por puntuar y 1 por llegar
+L 0x7BB9 premio_llega_e8  Ha llegado sin puntuar
+L 0x7BBE premio_puntua_e8  Del segundo al sexto
+L 0x7BC5 premio_gana_e8  El primero
+L 0x7D93 di_e8  Un mensaje
+L 0x7DA1 hueco_e8  La rejilla de sprites donde se escriben las letras: DE, el sitio
+L 0x7DAD hueco_fila_e8  Una fila
+L 0x7DBF hueco_fin_e8  Fin de la lista de sprites
+L 0x7DC4 papel_e8  Limpia y prepara el sitio del texto
+L 0x7DD5 papel_borra_e8  Colores de los sprites, y sus dibujos en blanco
+L 0x7DF1 mensaje_e8  DE, el mensaje A
+L 0x7DF4 mensaje2_e8  Se salta uno
+L 0x7DFC di_nombre_e8  Las doce letras del nombre
+L 0x7DFE di_nombre2_e8  Una
+L 0x7E08 di_texto_e8  Hasta un codigo menor de 0x20
+L 0x7E12 di_letra_e8  Letra, fin de linea (0D) o final
+L 0x7E1E di_letra2_e8  Una letra
+L 0x7E2B di_dakuten_e8  El dakuten, 24 bytes antes
+L 0x7E33 di_dakuten2_e8  Lo pinta
+L 0x7E38 di_normal_e8  La pinta y avanza 16 bytes
+L 0x7E42 di_normal2_e8  Vuelve
+L 0x7E43 lee_letra_e8  Lee el dibujo de la letra de la VRAM
+L 0x7E51 lee_letra2_e8  Una linea
+L 0x7E58 pon_letra_e8  La escribe en el dibujo del sprite
+L 0x7E63 pon_letra2_e8  Una linea
+L 0x7E6A fila_sprites_e8  B sprites seguidos, de 16 en 16 puntos
+L 0x7E7E puesto_e8  En que puesto del Mundial va el piloto A
+L 0x7E83 puesto2_e8  Lo busca
+L 0x7E9A espera_vuelta2_e8  256 veces
+L 0x7E9C espera_vuelta3_e8  Tiempo
+L 0x7EA5 llena_v_e8  BC veces A
+L 0x7EAD vram_pag_e8  Escritura en la pagina oculta
+L 0x7EB1 vram_pag2_e8  R#14 y la direccion
+L 0x7EC8 sube_abajo_e8  B bytes de DE a los 64 KB de abajo
+L 0x7ECC sube_abajo2_e8  Uno
+L 0x7ED4 vram_abajo_e8  En los 64 KB de abajo
+L 0x7ED8 espera_boton_e8  Una pausa, y espera un boton
+L 0x7EDB espera_boton2_e8  Mando o teclado
+L 0x7EFA di_mejora2_e8  Cual
+L 0x7F42 di_mejora3_e8  Sus sprites
+L 0x7F4B di_mejora4_e8  Uno
+L 0x7F94 linea_nueva_e8  A la linea siguiente
+L 0x7F97 linea_nueva2_e8  Mira en que linea esta
+L 0x7FAA linea_nueva3_e8  Su principio
+L 0x7FAE linea_nueva4_e8  Vuelve
+D 0x7B5E 0x7B6A listones_equipo_e8  Que lista de listones usa cada equipo
+D 0x7B6A 0x7B88 listones_e8  Las tres listas: puntos que hacen falta para cada mejora
+D 0x7BCC 0x7D93 textos_e8  Los mensajes
+D 0x7F61 0x7F94 dib_mejora_e8  Que dibujo va con cada mejora, y sus 32 bytes
+D 0x7FB0 0x7FC4 lineas_e8  Donde empieza cada linea
+D 0x751D 0x7A00 resto_e8b1  Lo que hubiera en el sector. Nadie lo lee
+D 0x7E11 0x7E12 resto_e8b2  Lo que hubiera en el sector. Nadie lo lee
+D 0x7FC4 0x8000 resto_e8b3  FF
+L 0x7B99 azar_b2_e8_7B99
+L 0x7E8A puesto2_e8_7E8A
+L 0x7E8C puesto2_e8_7E8C
+L 0x7E90 puesto2_e8_7E90
+L 0x7E97 puesto2_e8_7E97
+L 0x7EE8 espera_boton2_e8_7EE8

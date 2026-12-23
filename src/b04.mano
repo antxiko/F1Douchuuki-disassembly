@@ -1,0 +1,120 @@
+# Modulo 0x04: el mismo motor de b03 con otras musicas
+D 0xA23E 0xA255 l_pitido1_4  Periodo 0xFE y el volumen bajando
+F 0xA23E 3
+D 0xA255 0xA26C l_pitido2_4  Periodo 0x7F, una octava mas alto
+F 0xA255 3
+D 0xA2F1 0xA306 l_ritmo_4  Registro y valor, hasta 0xFF
+F 0xA2F1 2
+D 0xA37A 0xA38A p_ordenes_s_4  Donde guarda su valor cada orden de 33 en adelante
+F 0xA37A w8
+D 0xA84B 0xA94B volumenes_s_4  Volumen por volumen: 16 x 16
+F 0xA84B 16
+D 0xA94B 0xA96B p_instr_4  Los instrumentos del PSG: 16 punteros
+F 0xA94B w8
+D 0xA96B 0xA971 envs_4  Dos envolventes: tope, subida y bajada
+F 0xA96B 3
+D 0xA971 0xA982 instrs_4  Sus ordenes: 1, envolvente; 2, vibrato; 0, fin
+D 0xA982 0xAA00 resto_a982_4  Un trozo del motor ensamblado antes. Nadie lo lee
+D 0xAA00 0xAA04 p_musicas_4  Donde empieza cada musica
+D 0xAA04 0xB391 musica_4_0  La partitura: bits 7 y 6 a 1, orden; si no, voz y nota. C0, espera; FE, fin
+D 0xB391 0xBF72 musica_4_1  La partitura: bits 7 y 6 a 1, orden; si no, voz y nota. C0, espera; FE, fin
+D 0xBF72 0xC000 cola_4  Detras de la partitura: lo que hubiera en el sector. Nadie lo lee
+B 0xA000 --- copia de b03:A000 ---
+L 0xA000 s_toca_4  Musica A en el proximo cuadro: de 0x80 en adelante, la de ese numero; 0xFF, calla; 1 y 2, los pitidos del semaforo
+L 0xA003 s_empieza_4  Borra las variables y se pone en H.TIMI
+L 0xA006 s_fuera_4  Quita el `jp` de H.TIMI
+L 0xA009 s_cuadro_4  Lo de cada cuadro
+L 0xA00C s_motor_4  El ruido del motor: A, el canal; HL, la velocidad en BCD
+L 0xA00F s_motor_no_4  Calla un motor
+L 0xA012 s_toca_fm_4  Toca la musica solo si hay MSX-MUSIC
+L 0xA015 motor_4  El periodo del PSG es 1200 menos cuatro veces la velocidad: canal A, el jugador 1, y canal B, el otro
+L 0xA050 motor_b_4  El canal B
+L 0xA06E motor_fin_4  Vuelve
+L 0xA072 motor_no_4  Volumen a 0
+L 0xA080 motor_no_b_4  El del canal B
+L 0xA087 motor_no_fin_4  Vuelve
+L 0xA08A de_bcd_4  HL, de BCD a binario
+L 0xA097 de_bcd2_4  Doscientos
+L 0xA09E de_bcd3_4  Trescientos
+L 0xA0A5 de_bcd4_4  Cuatrocientos
+L 0xA0AC de_bcd_dos_4  Las dos cifras de abajo
+L 0xA0B7 bcd_byte_4  A, de BCD a binario
+L 0xA0CB por10_4  A por diez
+L 0xA0D1 fm_pon_4  Registro D + canal, valor E; guarda copia
+L 0xA0E9 fm_copia_4  Lee la copia
+L 0xA0FA fm_escribe_4  Registro A, valor E
+L 0xA102 toca_fm_4  ¿Hay MSX-MUSIC?
+L 0xA10B toca_fm2_4  Lo hay
+L 0xA10C toca_4  Apunta la musica
+L 0xA11B empieza_4  H.TIMI a A1A2
+L 0xA12C borra_todo_4  Variables a 0, y todos los canales callados
+L 0xA14E fuera_4  H.TIMI a `ret`
+L 0xA156 canal_chip_4  A que canal del chip va esta voz
+L 0xA159 lee_voz_4  El byte de la voz D508 en la lista HL
+L 0xA166 lee_voz2_4  La palabra
+L 0xA178 pon_voz_4  Guarda el byte
+L 0xA185 pon_voz2_4  Guarda la palabra
+L 0xA196 sube_voz_4  Le suma uno
+L 0xA19C baja_voz_4  Le quita uno
+L 0xA1A2 cuadro_s_4  Lo que se haya pedido; luego, un cuadro notas y otro envolventes
+L 0xA1A8 cuadro_s2_4  ¿Callar?
+L 0xA1C2 cuadro_s3_4  Las envolventes del PSG
+L 0xA1C5 cuadro_s4_4  Cambia de turno
+L 0xA1CD cuadro_s5_4  El pitido
+L 0xA1D5 pitido_4  Tres bytes cada ocho cuadros: periodo y volumen
+L 0xA1F7 pitido2_4  Lo escribe
+L 0xA217 pitido_fin_4  Vuelve
+L 0xA218 pitido_rojo_4  1: el del semaforo en rojo
+L 0xA22B pitido_verde_4  2: el del verde
+L 0xA26C calla_musica_4  Para la musica
+L 0xA276 calla_musica2_4  Una voz
+L 0xA283 pide_4  Que se ha pedido
+L 0xA290 empieza_musica_4  La direccion de la musica, y desde el principio
+L 0xA2C0 empieza_voces_4  Las siete voces
+L 0xA2C4 empieza_voz_4  Una
+L 0xA2D1 limpia_voz_4  Sin envolvente ni transporte
+L 0xA2DB pon_ritmo_4  Enciende los tambores del MSX-MUSIC
+L 0xA2E3 pon_ritmo2_4  Un registro
+L 0xA306 tiempo_4  Resta el tempo; al pasar de 0 toca lee otro paso
+L 0xA326 paso_4  Lee ordenes y notas hasta la espera (0xC0) o el final (0xFE). Los dos bits de arriba dicen que es
+L 0xA356 orden_s_4  Es una orden
+L 0xA38A bucle_si_4  Al acabar, vuelve a empezar
+L 0xA391 espera_s_4  Lo que dura el paso
+L 0xA3A2 pon_tempo_4  El tempo
+L 0xA3B5 pon_instrumento_4  El instrumento de una voz
+L 0xA3C4 pon_valor_4  Numero de voz y valor
+L 0xA3D6 instrumento_4  Sin MSX-MUSIC: las ordenes del instrumento, para el PSG
+L 0xA3EA instrumento_orden_4  1, la envolvente; 2, el vibrato
+L 0xA3F7 pon_envolvente_4  Tres bytes: volumen, subida y bajada
+L 0xA443 pon_vibrato_4  Retraso, velocidad y ancho
+L 0xA464 sin_instrumento_4  Ninguno
+L 0xA473 fin_musica_4  0xFE: calla, y si hay bucle, desde el principio
+L 0xA47A fin_voz_4  Una voz
+L 0xA4A7 fin_musica2_4  Vuelve
+L 0xA4A8 suelta_4  0x3F: silencio
+L 0xA4AE calla_voz_4  Suelta la tecla en el MSX-MUSIC, o volumen 0 en el PSG
+L 0xA4CD calla_voz_psg_4  En el PSG solo suenan las tres primeras
+L 0xA4DB nota_s_4  Toca la nota A
+L 0xA52B psg_escribe_4  Registro A, valor E
+L 0xA533 reinicia_env_4  La envolvente, desde el principio
+L 0xA540 reinicia_vib_4  Y el vibrato
+L 0xA54D reinicia_fin_4  Vuelve
+L 0xA54E nota_fm_4  Por el MSX-MUSIC: octava y tono de las tablas de D680, tecla e instrumento
+L 0xA5B3 tambor_s_4  La voz 6 son los tambores: cual, segun la nota
+L 0xA617 tambor_plato_4  Charles: volumen, y suelta y aprieta su bit
+L 0xA642 tambor_bombo_4  Bombo
+L 0xA665 tambor_caja_4  Caja
+L 0xA690 tambor_plato2_4  Plato
+L 0xA6BB envolventes_4  Solo sin MSX-MUSIC
+L 0xA6C4 envolvente_4  Una voz que este sonando
+L 0xA6DD envolvente_otra_4  La siguiente
+L 0xA6E7 volumen_s_4  Volumen: arranca, sube hasta el tope y baja hasta 0
+L 0xA711 volumen_sube_4  Subiendo
+L 0xA73C volumen_baja_4  Bajando
+L 0xA75F volumen_pon_4  Lo escribe
+L 0xA773 vibrato_s_4  Vibrato: espera, sube el periodo y lo baja
+L 0xA797 vibrato_espera_4  El retraso
+L 0xA7B8 vibrato_mas_4  Subiendo
+L 0xA7F5 vibrato_menos_4  Bajando
+L 0xA832 periodo_pon_4  Escribe el periodo
+L 0xA846 por16_4  HL x 16

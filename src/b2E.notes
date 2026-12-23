@@ -1,0 +1,5 @@
+D 0x8000 0x8E00 shogi_letras  Letras de 8 x 16, con los numeros en kanji de las jugadas
+F 0x8000 16
+D 0x8E00 0xA000 shogi_titulo_a  La pantalla del titulo, 640 x 400 a un bit: el samurai a caballo
+F 0x8E00 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

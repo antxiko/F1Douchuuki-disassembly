@@ -1,0 +1,7 @@
+# Sectores 1 a 15: la FAT y el directorio que dejo el formateo, y dos sectores sueltos
+D 0x0000 0x0600 fat1  Primera FAT: F9 FF FF y nada mas; el disquete no tiene ficheros
+D 0x0600 0x0C00 fat2  Segunda FAT, igual
+D 0x0C00 0x1A00 directorio  Directorio vacio: entradas a 00 con 0xE5 de relleno, como las deja un formateo de NEC
+D 0x1A00 0x1C00 suelto14  Sector 14: ocho palabras y ceros. Nadie lo lee
+D 0x1C00 0x1E00 suelto15  Sector 15: una lista 01 11, 01 12, 01 13... Nadie lo lee
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

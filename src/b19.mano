@@ -1,0 +1,79 @@
+# Modulo 0x19: la segunda mitad de la estampa 3, y el programa de su pantalla
+L 0x7A00 entrada_e3  Se ha quedado fuera de los puntos del Mundial
+L 0x7A03 entrada2_e3  El aviso de la mitad del campeonato
+L 0x7A06 animo_e3  Un consejo; pero desde la novena carrera, si no va entre los seis primeros, fin de la partida
+L 0x7A40 animo_sigue_e3  Sigue: un consejo
+L 0x7A43 animo_fin_e3  Espera, y vuelve con acarreo
+L 0x7A4B aviso_e3  Tras la octava: a partir de ahora hay que puntuar
+L 0x7A65 fin_partida_e3  GAME OVER en nueve sprites que se mueven
+L 0x7A97 fin_baja_e3  Se separan
+L 0x7A9C fin_baja2_e3  Uno
+L 0x7AA2 fin_baja3_e3  El siguiente
+L 0x7AB2 fin_cruza_e3  Cruzan la pantalla
+L 0x7AB7 fin_cruza2_e3  Uno
+L 0x7B25 fin_abajo_e3  C pasos hacia abajo
+L 0x7B2A fin_abajo2_e3  Uno
+L 0x7B3C fin_arriba_e3  C pasos hacia arriba: cada bote, menos
+L 0x7B41 fin_arriba2_e3  Uno
+L 0x7B53 fin_pinta_e3  Sube los nueve sprites
+L 0x7B8A consejo_e3  Segun la carrera, o al azar
+L 0x7B93 consejo2_e3  Otro numero
+L 0x7B9E consejo3_e3  De cuatro en cuatro
+L 0x7BA4 consejo4_e3  Lo dice
+L 0x7BA8 azar_b_e3  Azar por debajo de B
+L 0x7BB3 azar_b2_e3  Parte por dos
+L 0x7BB9 azar_b3_e3  Lo guarda
+L 0x7D71 di_e3  Un mensaje: el A de la lista
+L 0x7D7F hueco_e3  La rejilla de sprites donde se escriben las letras: DE, el sitio
+L 0x7D8B hueco_fila_e3  Una fila
+L 0x7D9D hueco_fin_e3  Fin de la lista de sprites
+L 0x7DA2 papel_e3  Limpia y prepara el sitio del texto
+L 0x7DB3 papel_borra_e3  Colores de los sprites, y sus dibujos en blanco
+L 0x7DCF mensaje_e3  DE, el mensaje A
+L 0x7DD2 mensaje2_e3  Se salta uno
+L 0x7DDA di_nombre_e3  Las doce letras del nombre
+L 0x7DDC di_nombre2_e3  Una
+L 0x7DE6 di_texto_e3  Hasta un codigo menor de 0x20
+L 0x7DF0 di_gameover_e3  Las letras de GAME OVER, cada una en su sprite
+L 0x7DF3 di_gameover2_e3  Una
+L 0x7DFF di_gameover3_e3  32 bytes mas alla
+L 0x7E0E di_gameover4_e3  Vuelve
+L 0x7E0F di_letra_e3  Letra, fin de linea (0D) o final
+L 0x7E1B di_letra2_e3  Una letra
+L 0x7E28 di_dakuten_e3  El dakuten, 24 bytes antes
+L 0x7E30 di_dakuten2_e3  Lo pinta
+L 0x7E35 di_normal_e3  La pinta y avanza 16 bytes
+L 0x7E3F di_normal2_e3  Vuelve
+L 0x7E40 lee_letra_e3  Lee el dibujo de la letra de la VRAM
+L 0x7E4E lee_letra2_e3  Una linea
+L 0x7E55 pon_letra_e3  La escribe en el dibujo del sprite
+L 0x7E60 pon_letra2_e3  Una linea
+L 0x7E67 fila_sprites_e3  B sprites seguidos, de 16 en 16 puntos
+L 0x7E7B puesto_e3  En que puesto del Mundial va el piloto A
+L 0x7E80 puesto2_e3  Lo busca
+L 0x7E87 puesto3_e3  En A
+L 0x7E89 espera_larga_e3  Una pausa
+L 0x7E8D espera_larga2_e3  Una vuelta
+L 0x7E94 espera_vuelta_e3  Tiempo
+L 0x7E97 espera_vuelta2_e3  256 veces
+L 0x7E99 espera_vuelta3_e3  Tiempo
+L 0x7EA2 llena_v_e3  BC veces A
+L 0x7EAA vram_pag_e3  Escritura en la pagina oculta
+L 0x7EAE vram_pag2_e3  R#14 y la direccion
+L 0x7ED1 vram_abajo_e3  En los 64 KB de abajo
+L 0x7ED5 espera_boton_e3  Una pausa, y espera un boton
+L 0x7ED8 espera_boton2_e3  Mando o teclado
+L 0x7EE5 linea_nueva_e3  A la linea siguiente
+L 0x7EE8 linea_nueva2_e3  Mira en que linea esta
+L 0x7EFB linea_nueva3_e3  Su principio
+L 0x7EFF linea_nueva4_e3  Vuelve
+D 0x7B65 0x7B8A fin_sprites_e3  Los nueve: Y, X, dibujo y color
+D 0x7BBE 0x7D5C textos_e3  Los mensajes
+D 0x7D5C 0x7D66 t_gameover_e3  GAME OVER
+D 0x7D66 0x7D71 textos2_e3  El ultimo mensaje
+D 0x7F01 0x7F15 lineas_e3  Donde empieza cada linea
+D 0x6000 0x7A00 resto_e3b1  Lo que hubiera en el sector. Nadie lo lee
+D 0x7DEF 0x7DF0 resto_e3b2  Lo que hubiera en el sector. Nadie lo lee
+D 0x7DFE 0x7DFF resto_e3b3  Lo que hubiera en el sector. Nadie lo lee
+D 0x7EC5 0x7ED1 resto_e3b4  Lo que hubiera en el sector. Nadie lo lee
+D 0x7F15 0x8000 resto_e3b5  Lo que hubiera en el sector. Nadie lo lee

@@ -1,0 +1,27 @@
+# Sector 0: el arranque que lee la BIOS del disco. Igual que el de los Disk NG hasta en los restos de MS-DOS de detras
+B 0xC000 ===== SECTOR DE ARRANQUE =====
+D 0xC000 0xC01E bpb  Salto, "MSX IPL1" y la descripcion del disquete: 1.440 sectores, 9 por pista, dos caras
+L 0xC01E arranque  Entra dos veces: la primera sin acarreo y la segunda con el BDOS listo. Prepara la llamada y la RAM
+C 0xC01E codigo de `jp`
+D 0xC096 0xC0B3 t_boot_error  "Boot Error!! Please Reset." y el fin de linea; no lleva `$`, asi que la funcion 9 sigue escribiendo lo que haya detras
+D 0xC0B3 0xC200 resto_msdos  Codigo de 8086 que se quedo en el sector: es del programa con el que se preparo el disquete en un PC-98
+D 0xC036 0xC046 parche1  Lo que se salta el `jr` de C034: ponia RAM en 4000 y 8000, como hacen los Disk NG. Aqui lo hace el segundo arranque
+D 0xC05F 0xC067 parche2  Otro trozo sin uso: ponia la BIOS en la pagina 0 y saltaba a 4000
+L 0xC072 ranura_ram  Busca una ranura con RAM escribiendo en ella. Nadie la llama
+L 0xC046 arranque_C046
+L 0xC067 arranque_C067
+L 0xC070 arranque_C070
+L 0xC078 ranura_ram_C078
+L 0xC092 ranura_ram_C092
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xc024 0xDC00 `jp F37D`
+C 0xc02a 0xDC00 `jp F37D`
+C 0xc02d 0xDA00 `jp DC00`, la llamada al BDOS
+C 0xc04b BDOS
+C 0xc056 BDOS
+C 0xc06c BDOS
+C 0xc070 arranque_C070
+C 0xc07b WRSLT
+C 0xc084 RDSLT
+C 0xc089 ranura_ram_C092
+C 0xc090 ranura_ram_C078

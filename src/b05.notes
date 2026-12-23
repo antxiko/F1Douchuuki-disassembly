@@ -1,0 +1,623 @@
+# Modulo 0x05: el mismo motor de b03 con otras musicas
+D 0xA23E 0xA255 l_pitido1_5  Periodo 0xFE y el volumen bajando
+F 0xA23E 3
+D 0xA255 0xA26C l_pitido2_5  Periodo 0x7F, una octava mas alto
+F 0xA255 3
+D 0xA2F1 0xA306 l_ritmo_5  Registro y valor, hasta 0xFF
+F 0xA2F1 2
+D 0xA37A 0xA38A p_ordenes_s_5  Donde guarda su valor cada orden de 33 en adelante
+F 0xA37A w8
+D 0xA84B 0xA94B volumenes_s_5  Volumen por volumen: 16 x 16
+F 0xA84B 16
+D 0xA94B 0xA96B p_instr_5  Los instrumentos del PSG: 16 punteros
+F 0xA94B w8
+D 0xA96B 0xA971 envs_5  Dos envolventes: tope, subida y bajada
+F 0xA96B 3
+D 0xA971 0xA982 instrs_5  Sus ordenes: 1, envolvente; 2, vibrato; 0, fin
+D 0xA982 0xAA00 resto_a982_5  Un trozo del motor ensamblado antes. Nadie lo lee
+D 0xAA00 0xAA02 p_musicas_5  Donde empieza cada musica
+D 0xAA02 0xBDEC musica_5_0  La partitura: bits 7 y 6 a 1, orden; si no, voz y nota. C0, espera; FE, fin
+D 0xBDEC 0xC000 cola_5  Detras de la partitura: lo que hubiera en el sector. Nadie lo lee
+B 0xA000 --- copia de b03:A000 ---
+L 0xA000 s_toca_5  Musica A en el proximo cuadro: de 0x80 en adelante, la de ese numero; 0xFF, calla; 1 y 2, los pitidos del semaforo
+L 0xA003 s_empieza_5  Borra las variables y se pone en H.TIMI
+L 0xA006 s_fuera_5  Quita el `jp` de H.TIMI
+L 0xA009 s_cuadro_5  Lo de cada cuadro
+L 0xA00C s_motor_5  El ruido del motor: A, el canal; HL, la velocidad en BCD
+L 0xA00F s_motor_no_5  Calla un motor
+L 0xA012 s_toca_fm_5  Toca la musica solo si hay MSX-MUSIC
+L 0xA015 motor_5  El periodo del PSG es 1200 menos cuatro veces la velocidad: canal A, el jugador 1, y canal B, el otro
+L 0xA050 motor_b_5  El canal B
+L 0xA06E motor_fin_5  Vuelve
+L 0xA072 motor_no_5  Volumen a 0
+L 0xA080 motor_no_b_5  El del canal B
+L 0xA087 motor_no_fin_5  Vuelve
+L 0xA08A de_bcd_5  HL, de BCD a binario
+L 0xA097 de_bcd2_5  Doscientos
+L 0xA09E de_bcd3_5  Trescientos
+L 0xA0A5 de_bcd4_5  Cuatrocientos
+L 0xA0AC de_bcd_dos_5  Las dos cifras de abajo
+L 0xA0B7 bcd_byte_5  A, de BCD a binario
+L 0xA0CB por10_5  A por diez
+L 0xA0D1 fm_pon_5  Registro D + canal, valor E; guarda copia
+L 0xA0E9 fm_copia_5  Lee la copia
+L 0xA0FA fm_escribe_5  Registro A, valor E
+L 0xA102 toca_fm_5  ¿Hay MSX-MUSIC?
+L 0xA10B toca_fm2_5  Lo hay
+L 0xA10C toca_5  Apunta la musica
+L 0xA11B empieza_5  H.TIMI a A1A2
+L 0xA12C borra_todo_5  Variables a 0, y todos los canales callados
+L 0xA14E fuera_5  H.TIMI a `ret`
+L 0xA156 canal_chip_5  A que canal del chip va esta voz
+L 0xA159 lee_voz_5  El byte de la voz D508 en la lista HL
+L 0xA166 lee_voz2_5  La palabra
+L 0xA178 pon_voz_5  Guarda el byte
+L 0xA185 pon_voz2_5  Guarda la palabra
+L 0xA196 sube_voz_5  Le suma uno
+L 0xA19C baja_voz_5  Le quita uno
+L 0xA1A2 cuadro_s_5  Lo que se haya pedido; luego, un cuadro notas y otro envolventes
+L 0xA1A8 cuadro_s2_5  ¿Callar?
+L 0xA1C2 cuadro_s3_5  Las envolventes del PSG
+L 0xA1C5 cuadro_s4_5  Cambia de turno
+L 0xA1CD cuadro_s5_5  El pitido
+L 0xA1D5 pitido_5  Tres bytes cada ocho cuadros: periodo y volumen
+L 0xA1F7 pitido2_5  Lo escribe
+L 0xA217 pitido_fin_5  Vuelve
+L 0xA218 pitido_rojo_5  1: el del semaforo en rojo
+L 0xA22B pitido_verde_5  2: el del verde
+L 0xA26C calla_musica_5  Para la musica
+L 0xA276 calla_musica2_5  Una voz
+L 0xA283 pide_5  Que se ha pedido
+L 0xA290 empieza_musica_5  La direccion de la musica, y desde el principio
+L 0xA2C0 empieza_voces_5  Las siete voces
+L 0xA2C4 empieza_voz_5  Una
+L 0xA2D1 limpia_voz_5  Sin envolvente ni transporte
+L 0xA2DB pon_ritmo_5  Enciende los tambores del MSX-MUSIC
+L 0xA2E3 pon_ritmo2_5  Un registro
+L 0xA306 tiempo_5  Resta el tempo; al pasar de 0 toca lee otro paso
+L 0xA326 paso_5  Lee ordenes y notas hasta la espera (0xC0) o el final (0xFE). Los dos bits de arriba dicen que es
+L 0xA356 orden_s_5  Es una orden
+L 0xA38A bucle_si_5  Al acabar, vuelve a empezar
+L 0xA391 espera_s_5  Lo que dura el paso
+L 0xA3A2 pon_tempo_5  El tempo
+L 0xA3B5 pon_instrumento_5  El instrumento de una voz
+L 0xA3C4 pon_valor_5  Numero de voz y valor
+L 0xA3D6 instrumento_5  Sin MSX-MUSIC: las ordenes del instrumento, para el PSG
+L 0xA3EA instrumento_orden_5  1, la envolvente; 2, el vibrato
+L 0xA3F7 pon_envolvente_5  Tres bytes: volumen, subida y bajada
+L 0xA443 pon_vibrato_5  Retraso, velocidad y ancho
+L 0xA464 sin_instrumento_5  Ninguno
+L 0xA473 fin_musica_5  0xFE: calla, y si hay bucle, desde el principio
+L 0xA47A fin_voz_5  Una voz
+L 0xA4A7 fin_musica2_5  Vuelve
+L 0xA4A8 suelta_5  0x3F: silencio
+L 0xA4AE calla_voz_5  Suelta la tecla en el MSX-MUSIC, o volumen 0 en el PSG
+L 0xA4CD calla_voz_psg_5  En el PSG solo suenan las tres primeras
+L 0xA4DB nota_s_5  Toca la nota A
+L 0xA52B psg_escribe_5  Registro A, valor E
+L 0xA533 reinicia_env_5  La envolvente, desde el principio
+L 0xA540 reinicia_vib_5  Y el vibrato
+L 0xA54D reinicia_fin_5  Vuelve
+L 0xA54E nota_fm_5  Por el MSX-MUSIC: octava y tono de las tablas de D680, tecla e instrumento
+L 0xA5B3 tambor_s_5  La voz 6 son los tambores: cual, segun la nota
+L 0xA617 tambor_plato_5  Charles: volumen, y suelta y aprieta su bit
+L 0xA642 tambor_bombo_5  Bombo
+L 0xA665 tambor_caja_5  Caja
+L 0xA690 tambor_plato2_5  Plato
+L 0xA6BB envolventes_5  Solo sin MSX-MUSIC
+L 0xA6C4 envolvente_5  Una voz que este sonando
+L 0xA6DD envolvente_otra_5  La siguiente
+L 0xA6E7 volumen_s_5  Volumen: arranca, sube hasta el tope y baja hasta 0
+L 0xA711 volumen_sube_5  Subiendo
+L 0xA73C volumen_baja_5  Bajando
+L 0xA75F volumen_pon_5  Lo escribe
+L 0xA773 vibrato_s_5  Vibrato: espera, sube el periodo y lo baja
+L 0xA797 vibrato_espera_5  El retraso
+L 0xA7B8 vibrato_mas_5  Subiendo
+L 0xA7F5 vibrato_menos_5  Bajando
+L 0xA832 periodo_pon_5  Escribe el periodo
+L 0xA846 por16_5  HL x 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xa000 toca_5: Apunta la musica
+C 0xa003 empieza_5: H.TIMI a A1A2
+C 0xa006 fuera_5: H.TIMI a `ret`
+C 0xa009 cuadro_s_5: Lo que se haya pedido
+C 0xa00c motor_5: El periodo del PSG es 1200 menos cuatro veces la velocidad
+C 0xa00f motor_no_5: Volumen a 0
+C 0xa012 toca_fm_5: ¿Hay MSX-MUSIC?
+C 0xa018 de_bcd_5: HL, de BCD a binario
+C 0xa01f x2
+C 0xa020 x2
+C 0xa021 cambia DE y HL
+C 0xa025 sin acarreo
+C 0xa02b sin acarreo
+C 0xa02f motor_b_5: El canal B
+C 0xa033 registro del PSG
+C 0xa037 su valor
+C 0xa03b registro del PSG
+C 0xa03f su valor
+C 0xa042 registro del PSG
+C 0xa045 su valor
+C 0xa049 registro del PSG
+C 0xa04c su valor
+C 0xa04e motor_fin_5: Vuelve
+C 0xa052 registro del PSG
+C 0xa056 su valor
+C 0xa05a registro del PSG
+C 0xa05e su valor
+C 0xa062 registro del PSG
+C 0xa065 su valor
+C 0xa069 registro del PSG
+C 0xa06c su valor
+C 0xa075 motor_no_b_5: El del canal B
+C 0xa079 registro del PSG
+C 0xa07c a 0
+C 0xa07e motor_no_fin_5: Vuelve
+C 0xa082 registro del PSG
+C 0xa085 a 0
+C 0xa092 de_bcd2_5: Doscientos
+C 0xa099 de_bcd3_5: Trescientos
+C 0xa0a0 de_bcd4_5: Cuatrocientos
+C 0xa0a7 de_bcd_dos_5: Las dos cifras de abajo
+C 0xa0ad bcd_byte_5: A, de BCD a binario
+C 0xa0b0 HL = A
+C 0xa0b9 la cifra alta
+C 0xa0c1 por10_5: A por diez
+C 0xa0c6 0 a 15
+C 0xa0cb x2
+C 0xa0cd x2
+C 0xa0ce x4
+C 0xa0d4 canal_chip_5: A que canal del chip va esta voz
+C 0xa0d8 BC = A
+C 0xa0db 0xD5D9 copia del MSX-MUSIC
+C 0xa0e0 registro del MSX-MUSIC
+C 0xa0e3 su valor
+C 0xa0eb canal_chip_5: A que canal del chip va esta voz
+C 0xa0ef BC = A
+C 0xa0f2 0xD5D9 copia del MSX-MUSIC
+C 0xa0fb registro del MSX-MUSIC
+C 0xa0fe su valor
+C 0xa103 0xC040 0xFF: sin MSX-MUSIC
+C 0xa107 toca_fm2_5: Lo hay
+C 0xa10d 0xD509 lo pedido
+C 0xa111 0xD613 turno: notas o envolventes
+C 0xa115 ¿el final?
+C 0xa117 cuadro_s2_5: ¿Callar?
+C 0xa11c borra_todo_5: Variables a 0, y todos los canales callados
+C 0xa122 0xFDA0 a donde salta H.TIMI
+C 0xa127 0xFD9F H.TIMI
+C 0xa12c 0xD500 por donde va
+C 0xa137 copia
+C 0xa139 0xD56D callada
+C 0xa13f 0x0006 puerto de lectura del VDP
+C 0xa144 copia
+C 0xa147 0xD611 suena musica
+C 0xa14a 0xD614 suena un pitido
+C 0xa151 0xFD9F H.TIMI
+C 0xa156 0xD527 canal del chip
+C 0xa15b 0xD508 voz
+C 0xa169 0xD508 voz
+C 0xa16e x2
+C 0xa16f cambia DE y HL
+C 0xa17a 0xD508 voz
+C 0xa189 0xD508 voz
+C 0xa18e x2
+C 0xa196 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa19a pon_voz_5: Guarda el byte
+C 0xa19c lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa1a0 pon_voz_5: Guarda el byte
+C 0xa1a2 0xD509 lo pedido
+C 0xa1a8 ¿el final?
+C 0xa1aa calla_musica_5: Para la musica
+C 0xa1ae pide_5: Que se ha pedido
+C 0xa1b1 0xD611 suena musica
+C 0xa1b5 cuadro_s5_5: El pitido
+C 0xa1b7 0xD613 turno: notas o envolventes
+C 0xa1bb cuadro_s3_5: Las envolventes del PSG
+C 0xa1bd tiempo_5: Resta el tempo
+C 0xa1c0 cuadro_s4_5: Cambia de turno
+C 0xa1c2 envolventes_5: Solo sin MSX-MUSIC
+C 0xa1c5 0xD613 turno: notas o envolventes
+C 0xa1ca 0xD613 turno: notas o envolventes
+C 0xa1cd 0xD614 suena un pitido
+C 0xa1d1 pitido_5: Tres bytes cada ocho cuadros
+C 0xa1d5 0xD616 pitido: cuadros
+C 0xa1d9 pitido_fin_5: Vuelve
+C 0xa1dd 0xD617 pitido: por donde va
+C 0xa1e4 ¿DE = 0?
+C 0xa1e6 pitido2_5: Lo escribe
+C 0xa1e9 0xD614 suena un pitido
+C 0xa1ec 0xD615 pitido: canal
+C 0xa1f1 registro del PSG
+C 0xa1f4 a 0
+C 0xa1f7 0xD615 pitido: canal
+C 0xa1fa x2
+C 0xa1fc registro del PSG
+C 0xa1ff su valor
+C 0xa203 registro del PSG
+C 0xa206 su valor
+C 0xa20a 0xD615 pitido: canal
+C 0xa20f registro del PSG
+C 0xa212 su valor
+C 0xa214 0xD617 pitido: por donde va
+C 0xa21a 0xD615 pitido: canal
+C 0xa21e 0xD614 suena un pitido
+C 0xa221 0xD616 pitido: cuadros
+C 0xa227 0xD617 pitido: por donde va
+C 0xa22d 0xD615 pitido: canal
+C 0xa231 0xD614 suena un pitido
+C 0xa234 0xD616 pitido: cuadros
+C 0xa23a 0xD617 pitido: por donde va
+C 0xa26d 0xD612 se repite
+C 0xa270 0xD611 suena musica
+C 0xa273 0xD508 voz
+C 0xa276 calla_voz_5: Suelta la tecla en el MSX-MUSIC, o volumen 0 en el PSG
+C 0xa279 0xD508 voz
+C 0xa280 calla_musica2_5: Una voz
+C 0xa284 empieza_musica_5: La direccion de la musica, y desde el principio
+C 0xa292 HL = A
+C 0xa295 x2
+C 0xa29d 0xD500 por donde va
+C 0xa2a1 0xD502 principio
+C 0xa2a8 0xD504 tiempo
+C 0xa2ae 0xD506 tempo
+C 0xa2b1 0xC040 0xFF: sin MSX-MUSIC
+C 0xa2b5 pon_ritmo_5: Enciende los tambores del MSX-MUSIC
+C 0xa2b9 0xD612 se repite
+C 0xa2bd 0xD611 suena musica
+C 0xa2c1 0xD508 voz
+C 0xa2c4 limpia_voz_5: Sin envolvente ni transporte
+C 0xa2c7 0xD508 voz
+C 0xa2ce empieza_voz_5: Una
+C 0xa2d1 sin_instrumento_5: Ninguno
+C 0xa2d5 0xD519 transporte
+C 0xa2d8 pon_voz_5: Guarda el byte
+C 0xa2dd 0xD5D8 tambores: registro 0E
+C 0xa2e5 ¿el final?
+C 0xa2eb fm_escribe_5: Registro A, valor E
+C 0xa2ef pon_ritmo2_5: Un registro
+C 0xa306 0xD504 tiempo
+C 0xa309 0xD506 tempo
+C 0xa30d sin acarreo
+C 0xa310 0xD504 tiempo
+C 0xa315 0xD500 por donde va
+C 0xa319 paso_5: Lee ordenes y notas hasta la espera
+C 0xa31c 0xD500 por donde va
+C 0xa322 0xD504 tiempo
+C 0xa326 +0x00 el byte de la partitura
+C 0xa32d fin_musica_5: 0xFE
+C 0xa333 ¿192?
+C 0xa335 orden_s_5: Es una orden
+C 0xa338 0 a 31
+C 0xa33a 0xD508 voz
+C 0xa33d +0x00 el byte de la partitura
+C 0xa344 suelta_5: 0x3F
+C 0xa34a 0xD519 transporte
+C 0xa34d lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa351 nota_s_5: Toca la nota A
+C 0xa354 paso_5: Lee ordenes y notas hasta la espera
+C 0xa369 HL = A
+C 0xa36c x2
+C 0xa370 a la tabla
+C 0xa371 el puntero
+C 0xa375 pon_valor_5: Numero de voz y valor
+C 0xa378 paso_5: Lee ordenes y notas hasta la espera
+C 0xa38c 0xD612 se repite
+C 0xa391 +0x00 el byte de la partitura
+C 0xa399 DE entre 64
+C 0xa3a2 0xD506 tempo
+C 0xa3a5 +0x00 el byte de la partitura
+C 0xa3ac +0x00 el byte de la partitura
+C 0xa3b2 paso_5: Lee ordenes y notas hasta la espera
+C 0xa3b5 0xD50B instrumento
+C 0xa3b8 pon_valor_5: Numero de voz y valor
+C 0xa3bb 0xC040 0xFF: sin MSX-MUSIC
+C 0xa3bf instrumento_5: Sin MSX-MUSIC
+C 0xa3c1 paso_5: Lee ordenes y notas hasta la espera
+C 0xa3c4 +0x00 el byte de la partitura
+C 0xa3cb 0xD508 voz
+C 0xa3ce +0x00 el byte de la partitura
+C 0xa3d3 pon_voz_5: Guarda el byte
+C 0xa3d6 sin_instrumento_5: Ninguno
+C 0xa3d9 0xD50B instrumento
+C 0xa3dc lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa3df HL = A
+C 0xa3e2 x2
+C 0xa3ee pon_envolvente_5: Tres bytes
+C 0xa3f2 pon_vibrato_5: Retraso, velocidad y ancho
+C 0xa3f4 paso_5: Lee ordenes y notas hasta la espera
+C 0xa3f8 0xD574 envolvente: fase
+C 0xa3fb pon_voz_5: Guarda el byte
+C 0xa400 HL = A
+C 0xa405 x2
+C 0xa40e 0xD512 volumen
+C 0xa411 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa414 0xD551 envolvente: tope
+C 0xa417 pon_voz_5: Guarda el byte
+C 0xa41d por16_5: HL x 16
+C 0xa420 DE = A
+C 0xa429 0xD54A envolvente: volumen inicial
+C 0xa42c pon_voz_5: Guarda el byte
+C 0xa433 0xD558 envolvente: subida
+C 0xa436 pon_voz_5: Guarda el byte
+C 0xa43b 0xD55F envolvente: bajada
+C 0xa43e pon_voz_5: Guarda el byte
+C 0xa441 instrumento_orden_5: 1, la envolvente
+C 0xa444 0xD59E vibrato: fase
+C 0xa447 pon_voz_5: Guarda el byte
+C 0xa44c 0xD57B vibrato: retraso
+C 0xa44f pon_voz_5: Guarda el byte
+C 0xa454 0xD582 vibrato: velocidad
+C 0xa457 pon_voz_5: Guarda el byte
+C 0xa45c 0xD589 vibrato: ancho
+C 0xa45f pon_voz_5: Guarda el byte
+C 0xa462 instrumento_orden_5: 1, la envolvente
+C 0xa466 0xD574 envolvente: fase
+C 0xa469 pon_voz_5: Guarda el byte
+C 0xa46c 0xD59E vibrato: fase
+C 0xa46f pon_voz_5: Guarda el byte
+C 0xa474 0xD611 suena musica
+C 0xa477 0xD508 voz
+C 0xa47a calla_voz_5: Suelta la tecla en el MSX-MUSIC, o volumen 0 en el PSG
+C 0xa47d 0xD508 voz
+C 0xa484 fin_voz_5: Una voz
+C 0xa486 0xD612 se repite
+C 0xa48a fin_musica2_5: Vuelve
+C 0xa48c 0xD502 principio
+C 0xa48f 0xD500 por donde va
+C 0xa495 0xD504 tiempo
+C 0xa49a 0xD611 suena musica
+C 0xa49d empieza_voces_5: Las siete voces
+C 0xa4a0 0xD500 por donde va
+C 0xa4a4 paso_5: Lee ordenes y notas hasta la espera
+C 0xa4a8 calla_voz_5: Suelta la tecla en el MSX-MUSIC, o volumen 0 en el PSG
+C 0xa4ab paso_5: Lee ordenes y notas hasta la espera
+C 0xa4b0 0xD56D callada
+C 0xa4b3 pon_voz_5: Guarda el byte
+C 0xa4b6 0xC040 0xFF: sin MSX-MUSIC
+C 0xa4ba calla_voz_psg_5: En el PSG solo suenan las tres primeras
+C 0xa4bc canal_chip_5: A que canal del chip va esta voz
+C 0xa4bf ¿seis?
+C 0xa4c2 20 a 28: octava y tecla
+C 0xa4c4 fm_copia_5: Lee la copia
+C 0xa4ca fm_pon_5: Registro D + canal, valor E
+C 0xa4cd canal_chip_5: A que canal del chip va esta voz
+C 0xa4d5 registro del PSG
+C 0xa4d8 a 0
+C 0xa4db 0xD50A nota
+C 0xa4df 0xD56D callada
+C 0xa4e2 pon_voz_5: Guarda el byte
+C 0xa4e5 0xC040 0xFF: sin MSX-MUSIC
+C 0xa4e9 nota_fm_5: Por el MSX-MUSIC
+C 0xa4eb canal_chip_5: A que canal del chip va esta voz
+C 0xa4f1 reinicia_env_5: La envolvente, desde el principio
+C 0xa4f8 psg_escribe_5: Registro A, valor E
+C 0xa4fb 0xD50A nota
+C 0xa500 x2
+C 0xa501 0xD758 periodos del PSG
+C 0xa506 canal_chip_5: A que canal del chip va esta voz
+C 0xa509 x2
+C 0xa50e psg_escribe_5: Registro A, valor E
+C 0xa514 psg_escribe_5: Registro A, valor E
+C 0xa517 0xD5A5 periodo
+C 0xa51a pon_voz2_5: Guarda la palabra
+C 0xa51d 0xD512 volumen
+C 0xa520 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa526 canal_chip_5: A que canal del chip va esta voz
+C 0xa52c registro del PSG
+C 0xa52f su valor
+C 0xa533 0xD574 envolvente: fase
+C 0xa536 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa53a reinicia_vib_5: Y el vibrato
+C 0xa53d pon_voz_5: Guarda el byte
+C 0xa540 0xD59E vibrato: fase
+C 0xa543 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa547 reinicia_fin_5: Vuelve
+C 0xa54a pon_voz_5: Guarda el byte
+C 0xa54e canal_chip_5: A que canal del chip va esta voz
+C 0xa551 ¿seis?
+C 0xa553 tambor_s_5: La voz 6 son los tambores
+C 0xa555 0xD50A nota
+C 0xa55a x2
+C 0xa55b 0xD680 nota a octava y tono
+C 0xa564 x2
+C 0xa565 0xD740 los doce tonos
+C 0xa56b registros 10 a 18: tono
+C 0xa56e fm_pon_5: Registro D + canal, valor E
+C 0xa576 20 a 28: octava y tecla
+C 0xa579 fm_pon_5: Registro D + canal, valor E
+C 0xa57f 20 a 28: octava y tecla
+C 0xa582 fm_pon_5: Registro D + canal, valor E
+C 0xa585 0xD50B instrumento
+C 0xa588 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa58b x2
+C 0xa58d x4
+C 0xa58f x8
+C 0xa591 x16
+C 0xa594 0xD512 volumen
+C 0xa597 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa59b 0xD543 volumen que se suma
+C 0xa59e lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa5a2 0 a 15
+C 0xa5a6 pon_voz_5: Guarda el byte
+C 0xa5ad 30 a 38: instrumento y volumen
+C 0xa5b0 fm_pon_5: Registro D + canal, valor E
+C 0xa5b3 0xD512 volumen
+C 0xa5b6 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa5ba 0xD543 volumen que se suma
+C 0xa5bd lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa5c3 pon_voz_5: Guarda el byte
+C 0xa5c7 0 a 15
+C 0xa5c9 cambia el signo
+C 0xa5ce x2
+C 0xa5d0 x4
+C 0xa5d2 x8
+C 0xa5d4 x16
+C 0xa5d7 0xD50A nota
+C 0xa5dc tambor_plato_5: Charles
+C 0xa5de ¿recto?
+C 0xa5e0 tambor_caja_5: Caja
+C 0xa5e5 tambor_bombo_5: Bombo
+C 0xa5e7 ¿la barra?
+C 0xa5e9 tambor_plato2_5: Plato
+C 0xa5ec 0xD5D8 tambores: registro 0E
+C 0xa5f1 0xD5D8 tambores: registro 0E
+C 0xa5f7 fm_escribe_5: Registro A, valor E
+C 0xa5fa 0xD5D7 volumen de tambor y plato
+C 0xa5fe 0 a 15
+C 0xa605 fm_escribe_5: Registro A, valor E
+C 0xa608 0xD5D8 tambores: registro 0E
+C 0xa60d 0xD5D8 tambores: registro 0E
+C 0xa613 fm_escribe_5: Registro A, valor E
+C 0xa617 0xD5D8 tambores: registro 0E
+C 0xa61c 0xD5D8 tambores: registro 0E
+C 0xa622 fm_escribe_5: Registro A, valor E
+C 0xa625 0xD5D6 volumen de caja y charles
+C 0xa629 0 a 15
+C 0xa630 fm_escribe_5: Registro A, valor E
+C 0xa633 0xD5D8 tambores: registro 0E
+C 0xa638 0xD5D8 tambores: registro 0E
+C 0xa63e fm_escribe_5: Registro A, valor E
+C 0xa642 0xD5D8 tambores: registro 0E
+C 0xa647 0xD5D8 tambores: registro 0E
+C 0xa64d fm_escribe_5: Registro A, valor E
+C 0xa653 fm_escribe_5: Registro A, valor E
+C 0xa656 0xD5D8 tambores: registro 0E
+C 0xa65b 0xD5D8 tambores: registro 0E
+C 0xa661 fm_escribe_5: Registro A, valor E
+C 0xa665 0xD5D8 tambores: registro 0E
+C 0xa66a 0xD5D8 tambores: registro 0E
+C 0xa670 fm_escribe_5: Registro A, valor E
+C 0xa673 0xD5D6 volumen de caja y charles
+C 0xa677 los cuatro bits de arriba
+C 0xa67e fm_escribe_5: Registro A, valor E
+C 0xa681 0xD5D8 tambores: registro 0E
+C 0xa686 0xD5D8 tambores: registro 0E
+C 0xa68c fm_escribe_5: Registro A, valor E
+C 0xa690 0xD5D8 tambores: registro 0E
+C 0xa695 0xD5D8 tambores: registro 0E
+C 0xa69b fm_escribe_5: Registro A, valor E
+C 0xa69e 0xD5D7 volumen de tambor y plato
+C 0xa6a2 los cuatro bits de arriba
+C 0xa6a9 fm_escribe_5: Registro A, valor E
+C 0xa6ac 0xD5D8 tambores: registro 0E
+C 0xa6b1 0xD5D8 tambores: registro 0E
+C 0xa6b7 fm_escribe_5: Registro A, valor E
+C 0xa6bb 0xC040 0xFF: sin MSX-MUSIC
+C 0xa6c1 0xD508 voz
+C 0xa6c4 0xD56D callada
+C 0xa6c7 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa6cb envolvente_otra_5: La siguiente
+C 0xa6cd 0xD527 canal del chip
+C 0xa6d0 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa6d5 envolvente_otra_5: La siguiente
+C 0xa6d7 volumen_s_5: Volumen
+C 0xa6da vibrato_s_5: Vibrato
+C 0xa6dd 0xD508 voz
+C 0xa6e4 envolvente_5: Una voz que este sonando
+C 0xa6e7 0xD574 envolvente: fase
+C 0xa6ea lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa6ef volumen_sube_5: Subiendo
+C 0xa6f3 volumen_baja_5: Bajando
+C 0xa6f5 0xD54A envolvente: volumen inicial
+C 0xa6f8 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa6fb 0xD512 volumen
+C 0xa6fe pon_voz_5: Guarda el byte
+C 0xa701 volumen_pon_5: Lo escribe
+C 0xa704 0xD574 envolvente: fase
+C 0xa707 sube_voz_5: Le suma uno
+C 0xa70b 0xD566 envolvente: cuenta
+C 0xa70e pon_voz_5: Guarda el byte
+C 0xa711 0xD558 envolvente: subida
+C 0xa714 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa718 0xD566 envolvente: cuenta
+C 0xa71b sube_voz_5: Le suma uno
+C 0xa721 pon_voz_5: Guarda el byte
+C 0xa724 0xD512 volumen
+C 0xa727 sube_voz_5: Le suma uno
+C 0xa72b volumen_pon_5: Lo escribe
+C 0xa72e 0xD551 envolvente: tope
+C 0xa731 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa736 0xD574 envolvente: fase
+C 0xa739 sube_voz_5: Le suma uno
+C 0xa73c 0xD55F envolvente: bajada
+C 0xa73f lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa743 0xD566 envolvente: cuenta
+C 0xa746 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa74a pon_voz_5: Guarda el byte
+C 0xa750 pon_voz_5: Guarda el byte
+C 0xa753 0xD512 volumen
+C 0xa756 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa75a nada que hacer
+C 0xa75c pon_voz_5: Guarda el byte
+C 0xa762 0 a 15
+C 0xa765 canal_chip_5: A que canal del chip va esta voz
+C 0xa76a registro del PSG
+C 0xa76d su valor
+C 0xa773 0xD59E vibrato: fase
+C 0xa776 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa77b vibrato_espera_5: El retraso
+C 0xa77f vibrato_mas_5: Subiendo
+C 0xa783 vibrato_menos_5: Bajando
+C 0xa785 0xD57B vibrato: retraso
+C 0xa788 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa78b 0xD597 vibrato: cuenta
+C 0xa78e pon_voz_5: Guarda el byte
+C 0xa791 0xD59E vibrato: fase
+C 0xa794 sube_voz_5: Le suma uno
+C 0xa797 0xD597 vibrato: cuenta
+C 0xa79a baja_voz_5: Le quita uno
+C 0xa79f 0xD59E vibrato: fase
+C 0xa7a2 sube_voz_5: Le suma uno
+C 0xa7a5 0xD582 vibrato: velocidad
+C 0xa7a8 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa7ab 0xD597 vibrato: cuenta
+C 0xa7ae pon_voz_5: Guarda el byte
+C 0xa7b2 0xD590 vibrato: paso
+C 0xa7b5 pon_voz_5: Guarda el byte
+C 0xa7b8 0xD597 vibrato: cuenta
+C 0xa7bb baja_voz_5: Le quita uno
+C 0xa7c0 0xD582 vibrato: velocidad
+C 0xa7c3 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa7c6 0xD597 vibrato: cuenta
+C 0xa7c9 pon_voz_5: Guarda el byte
+C 0xa7cc 0xD5A5 periodo
+C 0xa7cf lee_voz2_5: La palabra
+C 0xa7d3 pon_voz2_5: Guarda la palabra
+C 0xa7d6 periodo_pon_5: Escribe el periodo
+C 0xa7d9 0xD590 vibrato: paso
+C 0xa7dc sube_voz_5: Le suma uno
+C 0xa7e0 0xD589 vibrato: ancho
+C 0xa7e3 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa7e9 0xD590 vibrato: paso
+C 0xa7ec pon_voz_5: Guarda el byte
+C 0xa7ef 0xD59E vibrato: fase
+C 0xa7f2 sube_voz_5: Le suma uno
+C 0xa7f5 0xD597 vibrato: cuenta
+C 0xa7f8 baja_voz_5: Le quita uno
+C 0xa7fd 0xD582 vibrato: velocidad
+C 0xa800 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa803 0xD597 vibrato: cuenta
+C 0xa806 pon_voz_5: Guarda el byte
+C 0xa809 0xD5A5 periodo
+C 0xa80c lee_voz2_5: La palabra
+C 0xa810 pon_voz2_5: Guarda la palabra
+C 0xa813 periodo_pon_5: Escribe el periodo
+C 0xa816 0xD590 vibrato: paso
+C 0xa819 sube_voz_5: Le suma uno
+C 0xa81d 0xD589 vibrato: ancho
+C 0xa820 lee_voz_5: El byte de la voz D508 en la lista HL
+C 0xa826 0xD590 vibrato: paso
+C 0xa829 pon_voz_5: Guarda el byte
+C 0xa82c 0xD59E vibrato: fase
+C 0xa82f baja_voz_5: Le quita uno
+C 0xa832 canal_chip_5: A que canal del chip va esta voz
+C 0xa835 x2
+C 0xa838 registro del PSG
+C 0xa83b su valor
+C 0xa840 registro del PSG
+C 0xa843 su valor
+C 0xa846 x2
+C 0xa847 x4
+C 0xa848 x8
+C 0xa849 x16

@@ -1,0 +1,51 @@
+# Modulo 0x17: la segunda mitad de la estampa 2, y el programa de su pantalla
+D 0x6000 0x6B26 dib_e2b  Sigue el dibujo
+L 0x7A00 prueba_e2  TESTING ha llegado a la meta: que tal lo ha hecho, segun el puesto
+L 0x7A19 prueba2_e2  Su puesto
+L 0x7A2B prueba3_e2  El mensaje
+L 0x7B03 di_e2  El mensaje A, del 0 al 6
+L 0x7B11 hueco_e2  La rejilla de sprites donde se escriben las letras: DE, el sitio
+L 0x7B49 papel_borra_e2  Colores de los sprites, y sus dibujos en blanco
+L 0x7B64 mensaje_e2  DE, el mensaje A
+L 0x7B67 mensaje2_e2  Se salta uno
+L 0x7B99 di_letra2_e2  Una letra
+L 0x7BA6 di_dakuten_e2  El dakuten, 24 bytes antes
+L 0x7BAE di_dakuten2_e2  Lo pinta
+L 0x7BB3 di_normal_e2  La pinta y avanza 16 bytes
+L 0x7BBD di_normal2_e2  Vuelve
+L 0x7BBE lee_letra_e2  Lee el dibujo de la letra de la VRAM
+L 0x7BCC lee_letra2_e2  Una linea
+L 0x7BD3 pon_letra_e2  La escribe en el dibujo del sprite
+L 0x7BDE pon_letra2_e2  Una linea
+L 0x7BE5 fila_sprites_e2  B sprites seguidos, de 16 en 16 puntos
+L 0x7BF9 puesto_e2  En que puesto del Mundial va el piloto A
+L 0x7BFE puesto2_e2  Lo busca
+L 0x7C15 espera_vuelta2_e2  256 veces
+L 0x7C17 espera_vuelta3_e2  Tiempo
+L 0x7C20 espera_boton_e2  Una pausa, y espera un boton
+L 0x7C23 espera_boton2_e2  Mando o teclado
+D 0x7A32 0x7B03 textos_e2  Siete mensajes, del primero al septimo
+D 0x6B26 0x7A00 resto_e2b1  Lo que hubiera en el sector. Nadie lo lee
+D 0x7B6F 0x7B85 resto_e2b2  Lo que hubiera en el sector. Nadie lo lee
+D 0x7B91 0x7B92 resto_e2b3  Lo que hubiera en el sector. Nadie lo lee
+D 0x7CD3 0x8000 resto_e2b4  Lo que hubiera en el sector. Nadie lo lee
+L 0x7B1D hueco_e2_7B1D
+L 0x7B2F hueco_e2_7B2F
+L 0x7B3B hueco_e2_7B3B
+L 0x7B85 mensaje2_e2_7B85
+L 0x7B92 mensaje2_e2_7B92
+L 0x7C05 puesto2_e2_7C05
+L 0x7C07 puesto2_e2_7C07
+L 0x7C0B puesto2_e2_7C0B
+L 0x7C12 puesto2_e2_7C12
+L 0x7C30 espera_boton2_e2_7C30
+L 0x7C48 espera_boton2_e2_7C48
+L 0x7C56 espera_boton2_e2_7C56
+L 0x7C5C espera_boton2_e2_7C5C
+L 0x7C73 espera_boton2_e2_7C73
+L 0x7C7C espera_boton2_e2_7C7C
+L 0x7C86 espera_boton2_e2_7C86
+L 0x7CB4 espera_boton2_e2_7CB4
+L 0x7CBC espera_boton2_e2_7CBC
+L 0x7CC1 espera_boton2_e2_7CC1
+L 0x7CC9 espera_boton2_e2_7CC9

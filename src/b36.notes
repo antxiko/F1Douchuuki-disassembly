@@ -1,0 +1,6 @@
+D 0x8000 0x8700 shogi_caballo_e  Y acaba
+F 0x8000 16
+D 0x8700 0x8800 shogi_raya  Trama
+D 0x8800 0x9E00 sin_escribir1  0xE5: sectores sin escribir
+D 0x9E00 0xA000 master_disk  El final de un fichero de texto, "S MASTER_DISK" con su fin de fichero (1A), y mas trama
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

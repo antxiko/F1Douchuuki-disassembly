@@ -1,0 +1,1323 @@
+# Modulo 0x0B: la pista, en 0x6000. Datos de los tramos y las rutinas de choque, desgaste y sprites
+B 0x6000 ===== DIBUJOS DEL PANEL Y PIEZAS DE LA PISTA =====
+D 0x6000 0x6309 panel_dibujos  Dibujos y colores del panel, comprimidos: empiezan en 0A (5BB0, 5CFC, 5E2E y 5F96) y siguen aqui (6082 y 61DC)
+D 0x6309 0x63C9 panel_casillas  El panel: 24 filas de ocho casillas
+F 0x6309 8
+D 0x63C9 0x647A tramo_centro  Para cada tipo de fila, donde cae el centro de la pista (abajo) y lo ancha que es (arriba)
+F 0x63C9 16
+D 0x647A 0x648C pieza_limites  Los limites de los codigos: once lisas y siete series
+D 0x648C 0x649A p_series  Las siete series de casillas
+F 0x648C w7
+D 0x649A 0x64A5 lisas  La casilla de cada pieza lisa
+D 0x64A5 0x6712 series  Las casillas de las series
+D 0x6712 0x6C9A filas  Los tipos de fila: hasta ocho piezas cada uno
+F 0x6712 8
+D 0x6C9A 0x6CA2 p_decorados  Los dos juegos de decorado, segun el fotograma
+F 0x6C9A w4
+D 0x6CA2 0x6CE0 decorados  Que casilla es cada codigo 0xC0 a 0xFF
+D 0x6CE0 0x6D44 p_tramos  Los 50 tramos
+F 0x6CE0 w8
+D 0x6D44 0x6E44 tramos  Cuantas filas tiene cada uno, y sus tipos
+B 0x6E44 ===== LAS DOS VENTANAS =====
+L 0x6E44 ventana1  La del jugador 1, en la columna 20
+L 0x6E70 ventana1_b  Su decorado
+L 0x6E8F ventana2  La del otro, en la columna 0
+L 0x6EBC ventana2_b  Su decorado
+L 0x6ED9 ventana  La pinta, y sube a la VRAM los dibujos que hagan falta para lo que se ve
+L 0x6F03 ventana_limpia  ¿Quedan rotulos de publicidad a la vista?
+L 0x6F0E tercio_dibujos  Ocho filas: los dibujos de su tercio, sin repetir ninguno
+L 0x6F16 tercio_dibujos2  Aun no se ha subido nada
+L 0x6F1B tercio_fila  Una fila
+L 0x6F28 tercio_busca  Que clase de fila es
+L 0x6F2F tercio_sigue  Las lineas de la carretera, que van siempre
+L 0x6F41 tercio_salta  A la rutina de su clase
+D 0x6F51 0x6F6D fila_limites  Los limites de las 27 clases
+D 0x6F6D 0x6FA3 p_clases  Y la rutina de cada una
+F 0x6F6D w9
+B 0x6FA3 ===== DIBUJOS SEGUN LO QUE SE VE =====
+L 0x6FA3 dib_siempre  Lo de siempre: el borde de la carretera
+L 0x6FB4 dib_recta  Lineas de la recta
+L 0x6FCE dib_recta2  Y el arcen
+L 0x6FED dib_arboles  Los arboles
+L 0x700C dib_anuncio1  Un letrero grande, de cuatro columnas
+L 0x704D dib_casas  Casas
+L 0x706C dib_anuncio2  De siete columnas
+L 0x70AA dib_anuncio3  Las otras siete
+L 0x70E8 dib_columna  Una columna del letrero, en dibujo y en color
+L 0x710F dib_curva  El borde de una curva
+L 0x711E dib_curva2  Sigue
+L 0x712C dib_curva3  Y su color
+L 0x7146 dib_izq  Curva suave a la izquierda
+L 0x716C dib_izq2  Resta el desplazamiento
+L 0x7171 dib_izq3  Lo sube
+L 0x7180 dib_izq_b  Sin la mediana
+L 0x7198 dib_izq_b2  Resta
+L 0x719D dib_izq_b3  Lo sube
+L 0x71B7 dib_izq_b4  Sigue
+L 0x71BF dib_izq2x  Curva fuerte a la izquierda
+L 0x71E3 dib_izq2x2  Resta
+L 0x71E8 dib_izq2x3  Lo sube
+L 0x71F7 dib_der2x  Curva fuerte a la derecha
+L 0x7219 dib_der2x2  Resta
+L 0x721E dib_der2x3  Lo sube
+L 0x7234 dib_der  Curva suave a la derecha
+L 0x7258 dib_der2  Resta
+L 0x725D dib_der3  Lo sube
+L 0x7273 dib_der_b  Sin la mediana
+L 0x7289 dib_der_b2  Resta
+L 0x728E dib_der_b3  Lo sube
+L 0x72A4 dib_der_c  Con el arcen
+L 0x72BA dib_der_c2  Resta
+L 0x72BF dib_der_c3  Lo sube
+L 0x72E0 dib_der_c4  Sigue
+L 0x72EE dib_puente  El mar a los lados
+L 0x7303 dib_izq_c  A la izquierda, con el arcen
+L 0x731B dib_izq_c2  Resta
+L 0x7320 dib_izq_c3  Lo sube
+L 0x7341 dib_izq_c4  Sigue
+L 0x734F dib_ciudad  Ciudad: 24 casillas y sus colores
+L 0x736E dib_box1  Entrada de boxes, un lado
+L 0x738F dib_box2  El otro
+L 0x73B0 dib_box3  Salida de boxes
+L 0x73D1 dib_box4  El otro lado
+L 0x73F2 dib_box_a  Las esquinas
+L 0x7409 dib_box_b  Las otras esquinas
+L 0x7420 dib_box5  Carril de boxes
+L 0x7458 dib_box6  El otro lado
+L 0x7490 dib_seis  Dos tiras de 24 bytes
+L 0x749D dib_seis2  La segunda
+L 0x74A5 dib_seis3  La sube
+D 0x74AB 0x74E0 resto_74ab  Otra rutina de dibujo, en codigo que nadie alcanza
+L 0x74E0 dib_mediana  La mediana de las curvas
+L 0x74FA dib_mediana2  Su color
+L 0x7503 dib_raya  Las rayas blancas, medio punto mas abajo en los cuadros impares
+L 0x751D dib_raya2  Sigue
+L 0x752F dib_raya3  Dibujo
+L 0x7541 dib_raya4  Color
+L 0x754A dib_plaza1  Las plazas de la P
+L 0x75A4 dib_plaza2  Las del otro lado
+L 0x75FE dib_corre  Ocho lineas, corridas lo que diga el desplazamiento
+L 0x7607 dib_corre2  Las sube
+L 0x760E dib_paisaje  El paisaje, segun los dos bits de arriba del tramo
+L 0x7622 dib_paisaje2  80 bytes por paisaje
+L 0x7626 dib_paisaje3  Lo sube
+L 0x762E dib_paisaje_color  Y sus dos colores, que alternan cada cuatro u ocho lineas
+L 0x7637 dib_paisaje_color2  Los dos
+L 0x7649 dib_color_a  Uno
+L 0x7653 dib_color_b  El otro
+L 0x765F dib_color_c  Sigue
+L 0x7667 dib_color_d  Lo que falta
+L 0x766D dib_color16  16 bytes del segundo
+L 0x7670 dib_color16_b  Uno
+D 0x7675 0x767F paisaje_colores  Dos colores por paisaje
+F 0x7675 2
+L 0x767F dib_salida  La parrilla: los corchetes de cada plaza
+L 0x76A5 dib_salida2  Su color
+L 0x76AB dib_meta  La linea de meta
+L 0x76BF dib_fondo  El fondo liso, con las lineas corridas
+L 0x76CB dib_fondo2  El otro fotograma
+L 0x76CE dib_fondo3  Resta el desplazamiento
+L 0x76D7 dib_fondo4  A los tres tercios
+B 0x76E5 ===== DIBUJO DEL COCHE =====
+L 0x76E5 coche_der  Ruedas a la derecha
+L 0x76F1 coche_recto  Rectas
+L 0x76FD coche_izq  A la izquierda
+L 0x7707 coche_quieto  Si esta fijo, no cambia: quita la vuelta de la pila
+D 0x770E 0x7717 resto_770e  Codigo que nadie alcanza
+L 0x7717 vent_colores  A la VRAM 0240, 80 bytes
+L 0x771C vent_sube  B bytes de D013 + DE
+B 0x7727 ===== EMPEZAR UN CIRCUITO =====
+L 0x7727 empieza_pista  Paleta, dibujo del recorrido y principio de la lista de tramos
+L 0x773A empieza_pista2  La paleta
+L 0x7746 empieza_pista3  0x11C bytes del circuito, desde 8000 + 0x180 x n: el trafico
+L 0x775D empieza_pista4  Uno
+L 0x7766 empieza_pista5  Donde empieza y donde acaba
+L 0x776F empieza_pista6  Y la primera cuenta
+D 0x7790 0x77A0 pista_paleta  Que paleta lleva cada circuito: 00, 20 o 40
+B 0x77A0 ===== CHOQUES =====
+L 0x77A0 roza  Mira en la VRAM que hay a los lados del coche: contra lo que no es carretera, golpe
+L 0x77BD roza_der  Va a la derecha
+L 0x77D3 roza_coche  ¿Le ha tocado otro coche?
+L 0x77E0 roza_coche2  Sale despedido
+L 0x77E7 roza_no  Nada
+L 0x77EC roza_izq  La casilla de la izquierda
+L 0x77FB roza_izq2  Sin la variante
+L 0x7808 roza_izq3  Con letreros a la vista el limite es otro
+L 0x780C roza_dcha  La de la derecha
+L 0x781B roza_dcha2  Sin la variante
+L 0x7828 roza_dcha3  El otro limite
+L 0x782C sale_despacio  Fuera de la pista: derrapa y pierde 14 km/h por cuadro, o A si va a menos de 100
+L 0x783B sale_despacio2  Desgasta neumaticos
+L 0x7842 mira_fila  Que tipo de fila hay debajo del coche, y donde empieza
+L 0x7865 mira_choque  Que hay justo delante: cero, carretera; acarreo, un golpe
+L 0x786C mira_nada  Nada
+L 0x786E mira_choque2  Lee dos casillas
+L 0x787F mira_choque3  La otra
+L 0x788A mira_choque4  La mayor
+L 0x788E mira_choque5  Sin la variante
+L 0x7894 mira_choque6  Hierba, 1C y 1D
+L 0x78A1 mira_hierba  Pisa la hierba
+L 0x78A3 mira_duro  Algo duro
+L 0x78B3 mira_golpe  Se para en seco
+L 0x78C9 mira_duro2  Distintas: solo la mitad
+L 0x78CD mira_boxes  ¿Ha entrado en el area de servicio? Si va por la izquierda del todo, el juego toma el mando
+L 0x78F7 mira_boxes2  Donde acaba
+L 0x7907 mira_boxes3  El paso en el que esta
+B 0x790C ===== HACIA DONDE VA UN RIVAL =====
+L 0x790C esquiva  Que trafico hay en el sitio al que va
+L 0x791D esquiva2  Delante de la ventana
+L 0x792F esquiva3  La siguiente
+L 0x794E esquiva4  Lo justo
+L 0x7951 esquiva_recto  Recto
+L 0x7954 esquiva_algo  Hay algo: cuanto ocupa
+L 0x7964 esquiva_algo2  Por que lado
+L 0x7970 esquiva_algo3  Cabe
+L 0x7977 esquiva_algo4  Segun el sitio
+L 0x7984 esquiva_der  A la derecha
+L 0x7986 esquiva_fin  Si no puede, frena
+D 0x7991 0x79C0 boxes_centros  El centro del carril en cada fila de un area de servicio
+L 0x79C0 timon  B: 1 a la izquierda, 4 a la derecha, 0 recto. Los rivales paran cuando les queda poca gasolina o van gastados
+L 0x79EB timon_boxes  Va a boxes: con los centros del carril
+L 0x79F2 timon_centro  El centro de la pista
+L 0x79F8 timon_centro2  Mas la X de la fila
+L 0x7A21 timon_der  A la derecha
+L 0x7A24 timon_izq  ¿Se ha ido al otro lado?
+L 0x7A41 timon_izq2  Mira si puede
+L 0x7A4D timon_izq3  A la izquierda
+L 0x7A50 timon_recto  Recto
+B 0x7A53 ===== FRENOS, MARCADOR Y PINCHAZOS =====
+L 0x7A53 freno  Con el freno apretado: 50 km/h menos y desgaste. Rotos, solo responden una de cada seis veces
+L 0x7A65 freno_roto  Otras cinco
+L 0x7A68 freno_si  Frena
+L 0x7A6D numero4  Cuatro cifras de DE en decimal
+L 0x7A88 numero_cifra  Una cifra
+L 0x7A8A numero_resta  Resta hasta pasarse
+L 0x7A93 numero_pon  La escribe
+L 0x7A98 pierde_control  Con los neumaticos muy gastados (0x90), el coche se empieza a ir
+L 0x7AB1 volante_loco  Lo que hace el volante: el mando, o el derrape que toque
+L 0x7AC4 volante_mando  El mando
+L 0x7AC8 derrape  Una de cuatro series de ocho cuadros
+L 0x7ADC derrape2  Los ultimos
+L 0x7AE1 derrape3  La serie
+L 0x7AEC derrape4  Lo que hace en este
+L 0x7AEE derrape_series  El `ret` y, detras, las cuatro series: ocho valores cada una
+D 0x7AEF 0x7B0D derrape_lista  Sigue
+B 0x7B0D ===== SPRITES =====
+L 0x7B0D sprites  Prepara la lista de los que se ven en las dos ventanas y la sube
+L 0x7B1B sprites_j1  Sitio de los dos jugadores
+L 0x7B48 sprites_trafico1  El trafico del circuito, en la ventana 1
+L 0x7B9E sprites_charco  El charco que haya en la carretera
+L 0x7BBF sprites_colores  El color de cada uno
+L 0x7BDD sprites_colores2  El siguiente
+L 0x7BE1 sprites_sube  A la VRAM: con mas de 16, el resto a la segunda tabla
+L 0x7BF3 sprites_uno  Dos sprites por coche: las dos mitades de color
+D 0x7C24 0x7C27 resto_7c24  Codigo que nadie alcanza
+L 0x7C27 sprites_fin  La marca de fin
+L 0x7C2B sprites_coches  Los coches que se ven desde la ficha IX
+L 0x7C33 sprites_coche  Uno
+L 0x7C43 sprites_coche2  Si cae dentro del ancho de la ventana
+L 0x7C62 sprites_coche3  El siguiente
+L 0x7C6A sprites_solo  En boxes no se ve a nadie mas
+L 0x7C6C sprites_coche4  Su sitio
+L 0x7C99 sprites_coche5  No cabe
+L 0x7C9D distancia  Cuantos puntos por delante o por detras; acarreo si no se ve
+L 0x7CA4 distancia2  Resta
+L 0x7CB1 distancia3  Lejos
+L 0x7CB3 trafico_de  Que coche toca en la posicion HL: uno cada 64 puntos, y la lista se repite cada 376
+L 0x7CCE trafico_de2  Da la vuelta
+L 0x7CD8 trafico_de3  HL, su byte
+L 0x7CDD trafico_de4  Justo
+D 0x7CE2 0x7CF3 trafico_vaiven  Los que cambian de carril: 16 sitios
+L 0x7CF3 trafico  Los que se ven en una ventana
+L 0x7D03 trafico_uno  Uno
+L 0x7D09 trafico_no  No se ve
+L 0x7D0A trafico_otro  El siguiente
+L 0x7D0E trafico_pinta  Su sitio
+L 0x7D46 trafico_pinta2  La X, con la curva
+L 0x7D5E trafico_pinta3  La otra ventana
+L 0x7D64 trafico_pinta4  Cabe
+L 0x7D75 trafico_choca  ¿Toca al jugador?
+L 0x7D8F trafico_choca2  Por que lado
+L 0x7D92 trafico_dibujo  Que dibujo es
+L 0x7D99 trafico_dibujo2  Los del tipo 0 son camiones: dos sprites de alto
+L 0x7DBE trafico_sigue  El siguiente
+L 0x7DC3 trafico_equis  Donde cae la pista en la fila A
+L 0x7DF4 trafico_equis2  Suma
+L 0x7DF8 vaiven  Los que cambian de carril
+L 0x7E0E vaiven2  Su sitio
+L 0x7E11 pausa_b  Una pausa. Nadie la llama
+B 0x7E1F ===== CHARCOS =====
+L 0x7E1F charco  Busca en la ventana un tramo con un charco en medio, y mira si se pisa
+L 0x7E36 charco2  Fila a fila
+L 0x7E40 charco3  Lo hay: aceite o agua
+L 0x7E6B charco4  Su sitio
+L 0x7E8E charco5  No se le toca
+L 0x7E94 charco6  Su Y
+L 0x7EBC charco_no  No se ve
+L 0x7EC0 charco_fin  Vuelve
+L 0x7EC2 charco_aparta  El coche se aparta solo
+L 0x7ED0 aparta  Se aparta del volante. Nadie la llama
+L 0x7EDA aparta2  Mira que hace
+L 0x7EF0 aparta_der  A la izquierda
+L 0x7EF5 aparta_pon  Tantos cuadros como diga la velocidad
+L 0x7F09 sprite_suelto  Un sprite de los de la ficha
+L 0x7F1C aparta_cuenta  1: un cuadro menos apartandose
+L 0x7F2C aparta_ya  Vuelve a mandar el jugador
+L 0x7F33 sale_meta  Los que ya han acabado se van por arriba
+L 0x7F46 sale_meta2  Uno
+L 0x7F50 sale_meta3  Lo busca en la lista
+L 0x7F5E sale_meta4  Sube
+L 0x7F6C sale_meta5  Fuera
+L 0x7F6E sale_meta6  Lo guarda
+D 0x7F70 0x7FB8 t_parrilla  Los rotulos de la parrilla, separados por ceros: 1 a 16, "starting grid", "ROUND", "circuito", la raya y "PIT"
+D 0x7FB8 0x8000 hueco_7fb8  Ceros
+L 0x7E14 pausa_b_7E14
+L 0x7E16 pausa_b_7E16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x6e44 0xC800 J1: piloto, 0 a 23
+C 0x6e48 0xC830 J1: filas a la vista (bajo)
+C 0x6e4b 0xD01B ventana: filas
+C 0x6e4e 0xC832 J1: X de las filas (bajo)
+C 0x6e51 0xD015 ventana: X de las filas
+C 0x6e55 0xD01A ventana: 0 la 1, 3 la 2
+C 0x6e58 0xC82A J1: posicion (bajo)
+C 0x6e5b 0 a 7
+C 0x6e5d 0xD017 ventana: puntos sueltos
+C 0x6e60 0xC811 J1: X en la pista
+C 0x6e65 0xD019 ventana: X
+C 0x6e6b HL + A
+C 0x6e6d ventana1_b: Su decorado
+C 0x6e70 HL, de la tabla
+C 0x6e74 0xD180 decorado
+C 0x6e78 0xD230 el sumando de D22F
+C 0x6e7b 0xD25D el sumando de D25C
+C 0x6e7e 0xC811 J1: X en la pista
+C 0x6e81 entre 8
+C 0x6e84 0 a 31
+C 0x6e86 0xD025 ventana 1: X en casillas
+C 0x6e8c ventana: La pinta, y sube a la VRAM los dibujos que hagan falta para lo que se 
+C 0x6e8f 0xC900 J2: piloto, 0 a 23
+C 0x6e93 0xC930 J2: filas a la vista (bajo)
+C 0x6e96 0xD01B ventana: filas
+C 0x6e99 0xC932 J2: X de las filas (bajo)
+C 0x6e9c 0xD015 ventana: X de las filas
+C 0x6ea1 0xD01A ventana: 0 la 1, 3 la 2
+C 0x6ea4 0xC92A J2: posicion (bajo)
+C 0x6ea7 0 a 7
+C 0x6ea9 0xD017 ventana: puntos sueltos
+C 0x6eac 0xC911 J2: X en la pista
+C 0x6eb1 0xD019 ventana: X
+C 0x6eb7 HL + A
+C 0x6eb9 ventana2_b: Su decorado
+C 0x6ebc HL, de la tabla
+C 0x6ec0 0xD180 decorado
+C 0x6ec5 0xD230 el sumando de D22F
+C 0x6ec8 0xD25D el sumando de D25C
+C 0x6ecb 0xC911 J2: X en la pista
+C 0x6ece entre 8
+C 0x6ed1 0 a 31
+C 0x6ed3 0xD026 ventana 2: X en casillas
+C 0x6ed9 0xD01B ventana: filas
+C 0x6edd b48 pinta_pista: La ventana
+C 0x6ee0 dib_fondo: El fondo liso, con las lineas corridas
+C 0x6ee3 dib_siempre: Lo de siempre
+C 0x6ee6 0xD01B ventana: filas
+C 0x6eec 0xD081 tercio de la pantalla
+C 0x6eef ocho
+C 0x6ef1 tercio_dibujos: Ocho filas
+C 0x6ef4 ocho
+C 0x6ef6 tercio_dibujos: Ocho filas
+C 0x6ef9 ocho
+C 0x6efb tercio_dibujos: Ocho filas
+C 0x6f05 nada que hacer
+C 0x6f07 ventana_limpia: ¿Quedan rotulos de publicidad a la vista?
+C 0x6f0a +0x45 letreros: limite del choque
+C 0x6f0e cambia de registros
+C 0x6f0f 32
+C 0x6f11 0xD082 dibujos ya subidos: 32 marcas
+C 0x6f18 tercio_dibujos2: Aun no se ha subido nada
+C 0x6f1a cambia de registros
+C 0x6f29 tercio_salta: A la rutina de su clase
+C 0x6f2c tercio_busca: Que clase de fila es
+C 0x6f2f dib_recta: Lineas de la recta
+C 0x6f35 tercio_fila: Una fila
+C 0x6f38 0xD081 tercio de la pantalla
+C 0x6f3d 0xD081 tercio de la pantalla
+C 0x6f47 x2
+C 0x6f4b a la tabla
+C 0x6f4c el puntero
+C 0x6fa6 0xD013 dibujos del fondo
+C 0x6faa cambia DE y HL
+C 0x6fb0 b48 sube_tercios: Los mismos dibujos en los tres tercios
+C 0x6fb4 0xD082 dibujos ya subidos: 32 marcas
+C 0x6fb9 0xD082 dibujos ya subidos: 32 marcas
+C 0x6fbc fondo + 0x0760
+C 0x6fbf VRAM 0x0080
+C 0x6fc2 16 bytes
+C 0x6fc4 vent_sube: B bytes de D013 + DE
+C 0x6fc9 DE + A
+C 0x6fcb dib_recta2: Y el arcen
+C 0x6fce 16 bytes
+C 0x6fd0 VRAM 0x0090
+C 0x6fd3 b48 sube_tercio: En el tercio que se esta pintando
+C 0x6fd6 fondo + 0x0800
+C 0x6fd9 VRAM 0x0190
+C 0x6fdc 32 bytes
+C 0x6fde vent_sube: B bytes de D013 + DE
+C 0x6fe1 fondo + 0x0828
+C 0x6fe4 VRAM 0x2190
+C 0x6fe7 32 bytes
+C 0x6fe9 vent_sube: B bytes de D013 + DE
+C 0x6ff5 fondo + 0x0930
+C 0x6ff8 VRAM 0x01B0
+C 0x6ffb 32 bytes
+C 0x6ffd vent_sube: B bytes de D013 + DE
+C 0x7000 fondo + 0x0958
+C 0x7003 VRAM 0x21B0
+C 0x7006 32 bytes
+C 0x7008 vent_sube: B bytes de D013 + DE
+C 0x7016 +0x38 letreros a la vista
+C 0x7019 +0x39 letrero: color
+C 0x701c +0x45 letreros: limite del choque
+C 0x701f columna + 0x0058
+C 0x7022 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x7025 columna + 0x0090
+C 0x7028 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x702b columna + 0x00C8
+C 0x702e dib_columna: Una columna del letrero, en dibujo y en color
+C 0x7031 columna + 0x0100
+C 0x7034 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x7037 fondo + 0x05E8
+C 0x703a VRAM 0x02E8
+C 0x703d 8 bytes
+C 0x703f vent_sube: B bytes de D013 + DE
+C 0x7042 fondo + 0x0740
+C 0x7045 8 bytes
+C 0x7047 VRAM 0x22E8
+C 0x704a vent_sube: B bytes de D013 + DE
+C 0x7055 fondo + 0x04B8
+C 0x7058 VRAM 0x01B8
+C 0x705b 8 bytes
+C 0x705d vent_sube: B bytes de D013 + DE
+C 0x7060 fondo + 0x0610
+C 0x7063 8 bytes
+C 0x7065 VRAM 0x21B8
+C 0x7068 vent_sube: B bytes de D013 + DE
+C 0x7076 +0x38 letreros a la vista
+C 0x7079 +0x39 letrero: color
+C 0x707c +0x45 letreros: limite del choque
+C 0x707f columna + 0x0000
+C 0x7082 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x7085 columna + 0x0020
+C 0x7088 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x708b columna + 0x0048
+C 0x708e dib_columna: Una columna del letrero, en dibujo y en color
+C 0x7091 columna + 0x0080
+C 0x7094 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x7097 columna + 0x00B8
+C 0x709a dib_columna: Una columna del letrero, en dibujo y en color
+C 0x709d columna + 0x00F0
+C 0x70a0 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x70a3 columna + 0x0128
+C 0x70a6 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x70b4 +0x38 letreros a la vista
+C 0x70b7 +0x39 letrero: color
+C 0x70ba +0x45 letreros: limite del choque
+C 0x70bd columna + 0x0010
+C 0x70c0 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x70c3 columna + 0x0030
+C 0x70c6 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x70c9 columna + 0x0068
+C 0x70cc dib_columna: Una columna del letrero, en dibujo y en color
+C 0x70cf columna + 0x00A0
+C 0x70d2 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x70d5 columna + 0x00D8
+C 0x70d8 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x70db columna + 0x0110
+C 0x70de dib_columna: Una columna del letrero, en dibujo y en color
+C 0x70e1 columna + 0x0140
+C 0x70e4 dib_columna: Una columna del letrero, en dibujo y en color
+C 0x70e8 0xD013 dibujos del fondo
+C 0x70f0 cambia DE y HL
+C 0x70f1 VRAM 0x01B0
+C 0x70f6 16 bytes
+C 0x70f8 b48 sube_tercio: En el tercio que se esta pintando
+C 0x70ff 0xD013 dibujos del fondo
+C 0x7104 cambia DE y HL
+C 0x7105 VRAM 0x21B0
+C 0x7109 16 bytes
+C 0x710b b48 sube_tercio: En el tercio que se esta pintando
+C 0x710f VRAM 0x0160
+C 0x7112 16 bytes
+C 0x7114 vent_sube: B bytes de D013 + DE
+C 0x7119 DE + A
+C 0x711b dib_curva2: Sigue
+C 0x711e VRAM 0x0170
+C 0x7122 b48 sube_tercio: En el tercio que se esta pintando
+C 0x7127 DE + A
+C 0x7129 dib_curva3: Y su color
+C 0x712c VRAM 0x0180
+C 0x7130 b48 sube_tercio: En el tercio que se esta pintando
+C 0x7133 +0x39 letrero: color
+C 0x7137 nada que hacer
+C 0x713f b48 llena_tercios: El mismo byte en los tres
+C 0x7142 +0x39 letrero: color
+C 0x714e dib_mediana: La mediana de las curvas
+C 0x7151 48 bytes
+C 0x7153 fondo + 0x0010
+C 0x7156 VRAM 0x0020
+C 0x7159 vent_sube: B bytes de D013 + DE
+C 0x715f 0xD017 ventana: puntos sueltos
+C 0x7163 0xD019 ventana: X
+C 0x7169 dib_izq2: Resta el desplazamiento
+C 0x716e dib_izq3: Lo sube
+C 0x7171 VRAM 0x0100
+C 0x7174 64 bytes
+C 0x7176 b48 sube_tercio: En el tercio que se esta pintando
+C 0x717c dib_curva: El borde de una curva
+C 0x718b 0xD017 ventana: puntos sueltos
+C 0x718f 0xD019 ventana: X
+C 0x7195 dib_izq_b2: Resta
+C 0x719a dib_izq_b3: Lo sube
+C 0x719d VRAM 0x0100
+C 0x71a0 32 bytes
+C 0x71a2 b48 sube_tercio: En el tercio que se esta pintando
+C 0x71a5 fondo + 0x0048
+C 0x71a8 VRAM 0x0160
+C 0x71ab 16 bytes
+C 0x71ad vent_sube: B bytes de D013 + DE
+C 0x71b2 DE + A
+C 0x71b4 dib_izq_b4: Sigue
+C 0x71b7 VRAM 0x0170
+C 0x71bb b48 sube_tercio: En el tercio que se esta pintando
+C 0x71c7 48 bytes
+C 0x71c9 fondo + 0x0170
+C 0x71cc VRAM 0x0020
+C 0x71cf vent_sube: B bytes de D013 + DE
+C 0x71d5 0xD017 ventana: puntos sueltos
+C 0x71d9 0xD019 ventana: X
+C 0x71e0 dib_izq2x2: Resta
+C 0x71e5 dib_izq2x3: Lo sube
+C 0x71e8 VRAM 0x0100
+C 0x71eb 96 bytes
+C 0x71ed b48 sube_tercio: En el tercio que se esta pintando
+C 0x71f3 dib_curva: El borde de una curva
+C 0x71ff 48 bytes
+C 0x7201 fondo + 0x01F0
+C 0x7204 VRAM 0x0020
+C 0x7207 vent_sube: B bytes de D013 + DE
+C 0x720d 0xD017 ventana: puntos sueltos
+C 0x7211 0xD019 ventana: X
+C 0x7216 dib_der2x2: Resta
+C 0x721b dib_der2x3: Lo sube
+C 0x721e VRAM 0x0100
+C 0x7221 48 bytes
+C 0x7223 b48 sube_tercio: En el tercio que se esta pintando
+C 0x7227 VRAM 0x0130
+C 0x722a b48 sube_tercio: En el tercio que se esta pintando
+C 0x7230 dib_curva: El borde de una curva
+C 0x723c dib_mediana: La mediana de las curvas
+C 0x723f 40 bytes
+C 0x7241 fondo + 0x00C0
+C 0x7244 VRAM 0x0020
+C 0x7247 vent_sube: B bytes de D013 + DE
+C 0x724d 0xD017 ventana: puntos sueltos
+C 0x7251 0xD019 ventana: X
+C 0x7255 dib_der2: Resta
+C 0x725a dib_der3: Lo sube
+C 0x725d VRAM 0x0100
+C 0x7260 32 bytes
+C 0x7262 b48 sube_tercio: En el tercio que se esta pintando
+C 0x7266 VRAM 0x0120
+C 0x7269 b48 sube_tercio: En el tercio que se esta pintando
+C 0x726f dib_curva: El borde de una curva
+C 0x727e 0xD017 ventana: puntos sueltos
+C 0x7282 0xD019 ventana: X
+C 0x7286 dib_der_b2: Resta
+C 0x728b dib_der_b3: Lo sube
+C 0x728e VRAM 0x0100
+C 0x7291 32 bytes
+C 0x7293 b48 sube_tercio: En el tercio que se esta pintando
+C 0x7297 VRAM 0x0120
+C 0x729a b48 sube_tercio: En el tercio que se esta pintando
+C 0x72a0 dib_curva: El borde de una curva
+C 0x72af 0xD017 ventana: puntos sueltos
+C 0x72b3 0xD019 ventana: X
+C 0x72b7 dib_der_c2: Resta
+C 0x72bc dib_der_c3: Lo sube
+C 0x72bf VRAM 0x0100
+C 0x72c2 32 bytes
+C 0x72c4 b48 sube_tercio: En el tercio que se esta pintando
+C 0x72c8 VRAM 0x0120
+C 0x72cb b48 sube_tercio: En el tercio que se esta pintando
+C 0x72ce fondo + 0x0140
+C 0x72d1 VRAM 0x0140
+C 0x72d4 16 bytes
+C 0x72d6 vent_sube: B bytes de D013 + DE
+C 0x72db DE + A
+C 0x72dd dib_der_c4: Sigue
+C 0x72e0 VRAM 0x0150
+C 0x72e4 b48 sube_tercio: En el tercio que se esta pintando
+C 0x72ea dib_curva: El borde de una curva
+C 0x72fa vent_colores: A la VRAM 0240, 80 bytes
+C 0x72ff dib_paisaje_color: Y sus dos colores, que alternan cada cuatro u ocho lineas
+C 0x730e 0xD017 ventana: puntos sueltos
+C 0x7312 0xD019 ventana: X
+C 0x7318 dib_izq_c2: Resta
+C 0x731d dib_izq_c3: Lo sube
+C 0x7320 VRAM 0x0100
+C 0x7323 32 bytes
+C 0x7325 b48 sube_tercio: En el tercio que se esta pintando
+C 0x7329 VRAM 0x0120
+C 0x732c b48 sube_tercio: En el tercio que se esta pintando
+C 0x732f fondo + 0x0090
+C 0x7332 VRAM 0x0140
+C 0x7335 16 bytes
+C 0x7337 vent_sube: B bytes de D013 + DE
+C 0x733c DE + A
+C 0x733e dib_izq_c4: Sigue
+C 0x7341 VRAM 0x0150
+C 0x7345 b48 sube_tercio: En el tercio que se esta pintando
+C 0x734b dib_curva: El borde de una curva
+C 0x7357 fondo + 0x0270
+C 0x735a VRAM 0x0240
+C 0x735d 192 bytes
+C 0x735f vent_sube: B bytes de D013 + DE
+C 0x7362 fondo + 0x0C28
+C 0x7365 VRAM 0x2240
+C 0x7368 192 bytes
+C 0x736a vent_sube: B bytes de D013 + DE
+C 0x737c dib_seis: Dos tiras de 24 bytes
+C 0x7385 dib_seis: Dos tiras de 24 bytes
+C 0x7388 dib_box_b: Las otras esquinas
+C 0x738b dib_casas: Casas
+C 0x739d dib_seis: Dos tiras de 24 bytes
+C 0x73a6 dib_seis: Dos tiras de 24 bytes
+C 0x73a9 dib_box_a: Las esquinas
+C 0x73ac dib_casas: Casas
+C 0x73be dib_seis: Dos tiras de 24 bytes
+C 0x73c7 dib_seis: Dos tiras de 24 bytes
+C 0x73ca dib_box_a: Las esquinas
+C 0x73cd dib_casas: Casas
+C 0x73df dib_seis: Dos tiras de 24 bytes
+C 0x73e8 dib_seis: Dos tiras de 24 bytes
+C 0x73eb dib_box_b: Las otras esquinas
+C 0x73ee dib_casas: Casas
+C 0x73f2 VRAM 0x0220
+C 0x73f5 fondo + 0x0A58
+C 0x73f8 16 bytes
+C 0x73fa vent_sube: B bytes de D013 + DE
+C 0x73fd VRAM 0x2220
+C 0x7400 fondo + 0x0B40
+C 0x7403 16 bytes
+C 0x7405 vent_sube: B bytes de D013 + DE
+C 0x7409 VRAM 0x0220
+C 0x740c fondo + 0x0A68
+C 0x740f 16 bytes
+C 0x7411 vent_sube: B bytes de D013 + DE
+C 0x7414 VRAM 0x2220
+C 0x7417 fondo + 0x0B50
+C 0x741a 16 bytes
+C 0x741c vent_sube: B bytes de D013 + DE
+C 0x7428 VRAM 0x0230
+C 0x742b fondo + 0x0A90
+C 0x742e 8 bytes
+C 0x7430 vent_sube: B bytes de D013 + DE
+C 0x7433 VRAM 0x2230
+C 0x7436 fondo + 0x0B78
+C 0x7439 8 bytes
+C 0x743b vent_sube: B bytes de D013 + DE
+C 0x743e VRAM 0x0238
+C 0x7441 fondo + 0x0AF0
+C 0x7444 8 bytes
+C 0x7446 vent_sube: B bytes de D013 + DE
+C 0x7449 VRAM 0x2238
+C 0x744c fondo + 0x0BD8
+C 0x744f 8 bytes
+C 0x7451 vent_sube: B bytes de D013 + DE
+C 0x7454 dib_casas: Casas
+C 0x7460 VRAM 0x0230
+C 0x7463 fondo + 0x0AC0
+C 0x7466 8 bytes
+C 0x7468 vent_sube: B bytes de D013 + DE
+C 0x746b VRAM 0x2230
+C 0x746e fondo + 0x0BA8
+C 0x7471 8 bytes
+C 0x7473 vent_sube: B bytes de D013 + DE
+C 0x7476 VRAM 0x0238
+C 0x7479 fondo + 0x0B20
+C 0x747c 8 bytes
+C 0x747e vent_sube: B bytes de D013 + DE
+C 0x7481 VRAM 0x2238
+C 0x7484 fondo + 0x0C08
+C 0x7487 8 bytes
+C 0x7489 vent_sube: B bytes de D013 + DE
+C 0x748c dib_casas: Casas
+C 0x7491 24 bytes
+C 0x7493 vent_sube: B bytes de D013 + DE
+C 0x7498 DE + A
+C 0x749a dib_seis2: La segunda
+C 0x74a0 HL + A
+C 0x74a2 dib_seis3: La sube
+C 0x74a5 24 bytes
+C 0x74a7 b48 sube_tercio: En el tercio que se esta pintando
+C 0x74e8 VRAM 0x0240
+C 0x74eb fondo + 0x0850
+C 0x74ee 48 bytes
+C 0x74f0 vent_sube: B bytes de D013 + DE
+C 0x74f5 DE + A
+C 0x74f7 dib_mediana2: Su color
+C 0x74fa VRAM 0x2240
+C 0x74fd 48 bytes
+C 0x74ff b48 sube_tercio: En el tercio que se esta pintando
+C 0x750b fondo + 0x0780
+C 0x750e VRAM 0x00A0
+C 0x7511 16 bytes
+C 0x7513 vent_sube: B bytes de D013 + DE
+C 0x7518 DE + A
+C 0x751a dib_raya2: Sigue
+C 0x751d 16 bytes
+C 0x751f VRAM 0x00B0
+C 0x7522 b48 sube_tercio: En el tercio que se esta pintando
+C 0x7528 0xD017 ventana: puntos sueltos
+C 0x752b de bit en bit
+C 0x752c dib_raya3: Dibujo
+C 0x752f VRAM 0x0058
+C 0x7532 8 bytes
+C 0x7534 b48 sube_tercio: En el tercio que se esta pintando
+C 0x753a 0xD017 ventana: puntos sueltos
+C 0x753d de bit en bit
+C 0x753e dib_raya4: Color
+C 0x7541 VRAM 0x00E0
+C 0x7544 8 bytes
+C 0x7546 b48 sube_tercio: En el tercio que se esta pintando
+C 0x7552 dib_raya: Las rayas blancas, medio punto mas abajo en los cuadros impares
+C 0x7558 VRAM 0x0060
+C 0x755b dib_corre: Ocho lineas, corridas lo que diga el desplazamiento
+C 0x7561 VRAM 0x2060
+C 0x7564 dib_corre: Ocho lineas, corridas lo que diga el desplazamiento
+C 0x7567 fondo + 0x0980
+C 0x756a VRAM 0x0070
+C 0x756d 8 bytes
+C 0x756f vent_sube: B bytes de D013 + DE
+C 0x7575 VRAM 0x2070
+C 0x7578 dib_corre: Ocho lineas, corridas lo que diga el desplazamiento
+C 0x757b fondo + 0x0770
+C 0x757e VRAM 0x00C0
+C 0x7581 8 bytes
+C 0x7583 vent_sube: B bytes de D013 + DE
+C 0x7589 VRAM 0x20C0
+C 0x758c dib_corre: Ocho lineas, corridas lo que diga el desplazamiento
+C 0x758f fondo + 0x07B0
+C 0x7592 VRAM 0x00C8
+C 0x7595 8 bytes
+C 0x7597 vent_sube: B bytes de D013 + DE
+C 0x759d VRAM 0x20C8
+C 0x75a0 dib_corre: Ocho lineas, corridas lo que diga el desplazamiento
+C 0x75ac dib_raya: Las rayas blancas, medio punto mas abajo en los cuadros impares
+C 0x75b2 VRAM 0x0068
+C 0x75b5 dib_corre: Ocho lineas, corridas lo que diga el desplazamiento
+C 0x75b8 VRAM 0x2068
+C 0x75be dib_corre: Ocho lineas, corridas lo que diga el desplazamiento
+C 0x75c1 fondo + 0x09E8
+C 0x75c4 VRAM 0x0078
+C 0x75c7 8 bytes
+C 0x75c9 vent_sube: B bytes de D013 + DE
+C 0x75cc VRAM 0x2078
+C 0x75d2 dib_corre: Ocho lineas, corridas lo que diga el desplazamiento
+C 0x75d5 fondo + 0x0790
+C 0x75d8 VRAM 0x00D0
+C 0x75db 8 bytes
+C 0x75dd vent_sube: B bytes de D013 + DE
+C 0x75e3 VRAM 0x20D0
+C 0x75e6 dib_corre: Ocho lineas, corridas lo que diga el desplazamiento
+C 0x75e9 fondo + 0x07D0
+C 0x75ec VRAM 0x00D8
+C 0x75ef 8 bytes
+C 0x75f1 vent_sube: B bytes de D013 + DE
+C 0x75f7 VRAM 0x20D8
+C 0x75fa dib_corre: Ocho lineas, corridas lo que diga el desplazamiento
+C 0x75fe 0xD017 ventana: puntos sueltos
+C 0x7604 dib_corre2: Las sube
+C 0x7608 8 bytes
+C 0x760a b48 sube_tercio: En el tercio que se esta pintando
+C 0x7616 +0x3B paisaje
+C 0x761d dib_paisaje3: Lo sube
+C 0x7624 dib_paisaje2: 80 bytes por paisaje
+C 0x7626 cambia DE y HL
+C 0x7627 vent_colores: A la VRAM 0240, 80 bytes
+C 0x762b +0x3B paisaje
+C 0x762e x2
+C 0x7632 HL + A
+C 0x7634 dib_paisaje_color2: Los dos
+C 0x763a 0xD017 ventana: puntos sueltos
+C 0x7645 b48 vram_ventana: A la ventana del jugador que toque
+C 0x7649 a la VRAM
+C 0x764b dib_color_a: Uno
+C 0x764d dib_color16: 16 bytes del segundo
+C 0x7650 ocho
+C 0x7653 a la VRAM
+C 0x7655 dib_color_b: El otro
+C 0x7657 0xD019 ventana: X
+C 0x765c dib_color_c: Sigue
+C 0x765f dib_color16: 16 bytes del segundo
+C 0x7667 a la VRAM
+C 0x7669 dib_color_d: Lo que falta
+C 0x7670 a la VRAM
+C 0x7672 dib_color16_b: Uno
+C 0x7687 dib_raya: Las rayas blancas, medio punto mas abajo en los cuadros impares
+C 0x768a 40 bytes
+C 0x768c fondo + 0x0480
+C 0x768f VRAM 0x0020
+C 0x7692 vent_sube: B bytes de D013 + DE
+C 0x7698 vent_colores: A la VRAM 0240, 80 bytes
+C 0x769e b48 vram_ventana: A la ventana del jugador que toque
+C 0x76a5 a la VRAM
+C 0x76a7 dib_salida2: Su color
+C 0x76b3 fondo + 0x0A28
+C 0x76b6 48 bytes
+C 0x76b8 VRAM 0x0020
+C 0x76bb vent_sube: B bytes de D013 + DE
+C 0x76bf 0xD019 ventana: X
+C 0x76c4 dib_fondo2: El otro fotograma
+C 0x76c9 dib_fondo3: Resta el desplazamiento
+C 0x76ce 0xD017 ventana: puntos sueltos
+C 0x76d4 dib_fondo4: A los tres tercios
+C 0x76d8 0xD013 dibujos del fondo
+C 0x76db cambia DE y HL
+C 0x76df ocho
+C 0x76e1 b48 sube_tercios: Los mismos dibujos en los tres tercios
+C 0x76e5 coche_quieto: Si esta fijo, no cambia
+C 0x76e8 +0x13 primer dibujo
+C 0x76ed +0x0E dibujo
+C 0x76f1 coche_quieto: Si esta fijo, no cambia
+C 0x76f4 +0x13 primer dibujo
+C 0x76f9 +0x0E dibujo
+C 0x76fd coche_quieto: Si esta fijo, no cambia
+C 0x7700 +0x13 primer dibujo
+C 0x7703 +0x0E dibujo
+C 0x7707 +0x5A dibujo fijo
+C 0x770b nada que hacer
+C 0x771d 0xD013 dibujos del fondo
+C 0x7721 cambia DE y HL
+C 0x7723 b48 sube_tercio: En el tercio que se esta pintando
+C 0x7727 HL, la ficha
+C 0x772f empieza_pista5: Donde empieza y donde acaba
+C 0x7735 HL + A
+C 0x7737 empieza_pista2: La paleta
+C 0x773b 0xD0AE paleta del circuito
+C 0x7741 HL + A
+C 0x7743 empieza_pista3: 0x11C bytes del circuito, desde 8000 + 0x180 x n
+C 0x7746 b48 pon_paleta_c: Los 16 colores de HL
+C 0x774e de bit en bit
+C 0x7755 b48 vram_lee_alta: Lectura de los 64 KB de arriba
+C 0x775a 0x9A80 el trafico del circuito
+C 0x775d de la VRAM
+C 0x7763 empieza_pista4: Uno
+C 0x7769 x2
+C 0x776a HL + A
+C 0x776c empieza_pista6: Y la primera cuenta
+C 0x7779 b48 vram_lee_alta: Lectura de los 64 KB de arriba
+C 0x777c de la VRAM
+C 0x777f +0x4B final del circuito (bajo)
+C 0x7782 +0x4C final del circuito (alto)
+C 0x7785 +0x2C tramo: repeticiones
+C 0x7789 +0x2D tramo: puntero (bajo)
+C 0x778c +0x2E tramo: puntero (alto)
+C 0x77a0 +0x4F 2, va a boxes
+C 0x77a5 +0x43 mando
+C 0x77a9 roza_der: Va a la derecha
+C 0x77ab roza_izq: La casilla de la izquierda
+C 0x77ae roza_coche: ¿Le ha tocado otro coche?
+C 0x77b0 +0x5B ya ha tocado
+C 0x77b6 +0x5B ya ha tocado
+C 0x77b9 b08 golpe: Un toque
+C 0x77bd entre 4
+C 0x77bf roza_coche: ¿Le ha tocado otro coche?
+C 0x77c1 roza_dcha: La de la derecha
+C 0x77c4 roza_coche: ¿Le ha tocado otro coche?
+C 0x77c6 +0x5B ya ha tocado
+C 0x77cc +0x5B ya ha tocado
+C 0x77cf b08 golpe: Un toque
+C 0x77d3 0xD022 trafico que toca
+C 0x77d7 roza_no: Nada
+C 0x77dc roza_coche2: Sale despedido
+C 0x77e0 +0x43 mando
+C 0x77e3 b08 golpe: Un toque
+C 0x77e8 +0x5B ya ha tocado
+C 0x77ec 0xD01D casilla a su izquierda
+C 0x77ef b48 vram_lee_oculta: Lectura de la pagina que no se ve
+C 0x77f2 de la VRAM
+C 0x77f6 las casillas van en tres juegos de 0x60
+C 0x77f8 roza_izq2: Sin la variante
+C 0x77ff +0x45 letreros: limite del choque
+C 0x7804 roza_izq3: Con letreros a la vista el limite es otro
+C 0x7806 acarreo
+C 0x780c 0xD01F casilla a su derecha
+C 0x780f b48 vram_lee_oculta: Lectura de la pagina que no se ve
+C 0x7812 de la VRAM
+C 0x7816 las casillas van en tres juegos de 0x60
+C 0x7818 roza_dcha2: Sin la variante
+C 0x781f +0x45 letreros: limite del choque
+C 0x7824 roza_dcha3: El otro limite
+C 0x7826 acarreo
+C 0x782c 0xD000 velocidad del que toca
+C 0x7830 32
+C 0x7835 sale_despacio2: Desgasta neumaticos
+C 0x783b b08 gasta_derrape: Lo de derrapar
+C 0x783e b08 resta_bcd: HL menos B, en BCD y sin bajar de 0
+C 0x7844 +0x33 X de las filas (alto)
+C 0x784f +0x40 X de esa fila
+C 0x7857 +0x3F tipo de fila que pisa
+C 0x7861 +0x4F 2, va a boxes
+C 0x7865 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x786a mira_choque2: Lee dos casillas
+C 0x786e +0x4F 2, va a boxes
+C 0x7872 mira_nada: Nada
+C 0x7874 b48 vram_lee_oculta: Lectura de la pagina que no se ve
+C 0x7877 de la VRAM
+C 0x787a las casillas van en tres juegos de 0x60
+C 0x787c mira_choque3: La otra
+C 0x7881 de la VRAM
+C 0x7885 las casillas van en tres juegos de 0x60
+C 0x7887 mira_choque4: La mayor
+C 0x788b mira_choque5: Sin la variante
+C 0x788f las casillas van en tres juegos de 0x60
+C 0x7891 mira_choque6: Hierba, 1C y 1D
+C 0x7897 mira_duro: Algo duro
+C 0x789b mira_hierba: Pisa la hierba
+C 0x789f mira_nada: Nada
+C 0x78a3 +0x45 letreros: limite del choque
+C 0x78a8 mira_golpe: Se para en seco
+C 0x78ad mira_duro2: Distintas
+C 0x78b1 mira_nada: Nada
+C 0x78b4 +0x29 posicion, fraccion
+C 0x78b7 +0x24 nitro en marcha
+C 0x78ba +0x5B ya ha tocado
+C 0x78c0 +0x5B ya ha tocado
+C 0x78c3 b08 golpe: Un toque
+C 0x78c7 acarreo
+C 0x78cb mira_golpe: Se para en seco
+C 0x78cd +0x3F tipo de fila que pisa
+C 0x78d2 mira_boxes3: El paso en el que esta
+C 0x78d6 mira_boxes3: El paso en el que esta
+C 0x78d9 +0x40 X de esa fila
+C 0x78de x2
+C 0x78df x4
+C 0x78e0 x8
+C 0x78e2 +0x11 X en la pista
+C 0x78e6 mira_boxes3: El paso en el que esta
+C 0x78e9 +0x2B posicion (alto)
+C 0x78ec x2
+C 0x78ed x4
+C 0x78ee x8
+C 0x78f1 +0x2A posicion (bajo)
+C 0x78f4 mira_boxes2: Donde acaba
+C 0x78f7 de ocho en ocho
+C 0x78f9 +0x41 final del area (bajo)
+C 0x78fc +0x42 final del area (alto)
+C 0x7901 +0x4F 2, va a boxes
+C 0x7904 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x7907 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x790d +0x2A posicion (bajo)
+C 0x7910 +0x2B posicion (alto)
+C 0x7913 0xD008 por donde va el trafico
+C 0x7919 esquiva2: Delante de la ventana
+C 0x791d 0xD006 sprites: posicion
+C 0x7920 trafico_de: Que coche toca en la posicion HL
+C 0x7923 0xD006 sprites: posicion
+C 0x7926 ¿recto?
+C 0x7928 esquiva3: La siguiente
+C 0x792b los cuatro bits de arriba
+C 0x792d esquiva_algo: Hay algo
+C 0x7931 los cuatro bits de arriba
+C 0x7933 esquiva_algo: Hay algo
+C 0x7935 0xD0A4 lado que se prueba
+C 0x793b +0x3F tipo de fila que pisa
+C 0x7940 esquiva_recto: Recto
+C 0x7942 +0x5F lado al que va
+C 0x7948 esquiva4: Lo justo
+C 0x794c cambia el signo
+C 0x7956 vaiven: Los que cambian de carril
+C 0x795b de bit en bit
+C 0x7961 esquiva_algo2: Por que lado
+C 0x796a esquiva_algo3: Cabe
+C 0x796e cambia el signo
+C 0x7972 esquiva_algo4: Segun el sitio
+C 0x797a esquiva_der: A la derecha
+C 0x797c ¿recto?
+C 0x797e esquiva_fin: Si no puede, frena
+C 0x7982 esquiva_fin: Si no puede, frena
+C 0x7986 0xD0A4 lado que se prueba
+C 0x798a nada que hacer
+C 0x79c0 +0x3F tipo de fila que pisa
+C 0x79c7 +0x4F 2, va a boxes
+C 0x79cb timon_boxes: Va a boxes
+C 0x79d0 timon_centro: El centro de la pista
+C 0x79d4 timon_centro: El centro de la pista
+C 0x79d6 +0x20 gasolina
+C 0x79db timon_boxes: Va a boxes
+C 0x79dd +0x34 desgaste del motor
+C 0x79e2 timon_boxes: Va a boxes
+C 0x79e4 +0x35 desgaste de los neumaticos
+C 0x79e9 timon_centro: El centro de la pista
+C 0x79f3 HL + A
+C 0x79f5 timon_centro2: Mas la X de la fila
+C 0x79f9 los cuatro bits de arriba
+C 0x79ff +0x40 X de esa fila
+C 0x7a04 x2
+C 0x7a05 x4
+C 0x7a06 timon_der: A la derecha
+C 0x7a08 x2
+C 0x7a09 de ocho en ocho
+C 0x7a0d +0x11 X en la pista
+C 0x7a10 timon_izq: ¿Se ha ido al otro lado?
+C 0x7a12 cambia el signo
+C 0x7a17 0xD0A4 lado que se prueba
+C 0x7a1a esquiva: Que trafico hay en el sitio al que va
+C 0x7a1e de bit en bit
+C 0x7a1f timon_izq3: A la izquierda
+C 0x7a24 cambia el signo
+C 0x7a2e timon_izq2: Mira si puede
+C 0x7a31 0xD0A4 lado que se prueba
+C 0x7a34 esquiva: Que trafico hay en el sitio al que va
+C 0x7a3a timon_der: A la derecha
+C 0x7a3c de bit en bit
+C 0x7a3d timon_recto: Recto
+C 0x7a3f timon_izq3: A la izquierda
+C 0x7a43 0xD0A4 lado que se prueba
+C 0x7a46 esquiva: Que trafico hay en el sitio al que va
+C 0x7a4b timon_der: A la derecha
+C 0x7a56 b08 gasta_frenos: Tres de cada cuatro veces
+C 0x7a5b freno_si: Frena
+C 0x7a60 freno_roto: Otras cinco
+C 0x7a6a b08 resta_bcd: HL menos B, en BCD y sin bajar de 0
+C 0x7a6d b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x7a73 numero_cifra: Una cifra
+C 0x7a79 numero_cifra: Una cifra
+C 0x7a7f numero_cifra: Una cifra
+C 0x7a83 numero_pon: La escribe
+C 0x7a89 cambia DE y HL
+C 0x7a8e numero_pon: La escribe
+C 0x7a91 numero_resta: Resta hasta pasarse
+C 0x7a93 a cifra del panel
+C 0x7a95 a la VRAM
+C 0x7a98 +0x35 desgaste de los neumaticos
+C 0x7a9e +0x54 derrape: cuenta
+C 0x7aa3 b08 azar63: Azar de 0 a 63
+C 0x7aa6 0 a 3
+C 0x7aa8 +0x53 derrape: serie
+C 0x7aad +0x54 derrape: cuenta
+C 0x7ab1 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x7ab5 volante_mando: El mando
+C 0x7ab7 +0x08 velocidad (BCD, alto)
+C 0x7abc volante_mando: El mando
+C 0x7abf derrape: Una de cuatro series de ocho cuadros
+C 0x7ac4 +0x43 mando
+C 0x7acb +0x54 derrape: cuenta
+C 0x7acf nada que hacer
+C 0x7ad1 +0x54 derrape: cuenta
+C 0x7ad9 derrape2: Los ultimos
+C 0x7adc HL + A
+C 0x7ade derrape3: La serie
+C 0x7ae1 +0x53 derrape: serie
+C 0x7ae4 x2
+C 0x7ae5 x4
+C 0x7ae6 x8
+C 0x7ae7 HL + A
+C 0x7ae9 derrape4: Lo que hace en este
+C 0x7aed acarreo
+C 0x7b0d 0x97A9 los demas sprites
+C 0x7b11 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x7b15 sprites_j1: Sitio de los dos jugadores
+C 0x7b17 0x97A5 J2: su sprite
+C 0x7b1b 0xC80E J1: dibujo
+C 0x7b1e 0x97A3 J1: dibujo del sprite
+C 0x7b21 0xC90E J2: dibujo
+C 0x7b24 0x97A7 J2: dibujo del sprite
+C 0x7b27 0xC800 J1: piloto, 0 a 23
+C 0x7b2b 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x7b2f sprites_trafico1: El trafico del circuito, en la ventana 1
+C 0x7b33 0xD003 sprites: Y base
+C 0x7b36 sprites_coches: Los coches que se ven desde la ficha IX
+C 0x7b39 0xC900 J2: piloto, 0 a 23
+C 0x7b3f 0xD003 sprites: Y base
+C 0x7b42 sprites_coches: Los coches que se ven desde la ficha IX
+C 0x7b45 sale_meta: Los que ya han acabado se van por arriba
+C 0x7b48 0xC811 J1: X en la pista
+C 0x7b4d 0xD028 sprites: puntos sueltos
+C 0x7b52 0xD027 sprites: X base
+C 0x7b55 0xD025 ventana 1: X en casillas
+C 0x7b58 0xD024 sprites: X de la ventana
+C 0x7b5b 0xC832 J1: X de las filas (bajo)
+C 0x7b5e 0xD015 ventana: X de las filas
+C 0x7b61 0xC830 J1: filas a la vista (bajo)
+C 0x7b64 0xD01B ventana: filas
+C 0x7b67 0xC82A J1: posicion (bajo)
+C 0x7b6a trafico: Los que se ven en una ventana
+C 0x7b6d 0xC946 J2: trafico que toca
+C 0x7b70 0xC846 J1: trafico que toca
+C 0x7b73 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x7b77 sprites_charco: El charco que haya en la carretera
+C 0x7b79 0xC911 J2: X en la pista
+C 0x7b7e 0xD028 sprites: puntos sueltos
+C 0x7b83 0xD027 sprites: X base
+C 0x7b86 0xD026 ventana 2: X en casillas
+C 0x7b89 0xD024 sprites: X de la ventana
+C 0x7b8c 0xC930 J2: filas a la vista (bajo)
+C 0x7b8f 0xD01B ventana: filas
+C 0x7b92 0xC932 J2: X de las filas (bajo)
+C 0x7b95 0xD015 ventana: X de las filas
+C 0x7b98 0xC92A J2: posicion (bajo)
+C 0x7b9b trafico: Los que se ven en una ventana
+C 0x7ba1 0xC858 J1: charco: dibujo
+C 0x7ba4 sprite_suelto: Un sprite de los de la ficha
+C 0x7ba7 0xC958 J2: charco: dibujo
+C 0x7baa sprite_suelto: Un sprite de los de la ficha
+C 0x7baf +0x00 sprite: Y
+C 0x7bb2 cambia de registros
+C 0x7bb8 cambia de registros
+C 0x7bb9 0x97A1 J1: su sprite
+C 0x7bc0 ¿el final de la lista?
+C 0x7bc2 sprites_sube: A la VRAM
+C 0x7bc8 HL = A
+C 0x7bcb x2
+C 0x7bcc x2
+C 0x7bcf cambia de registros
+C 0x7bd2 b48 sube_b: B bytes de DE a la pagina oculta
+C 0x7bd9 sprites_colores2: El siguiente
+C 0x7bdd cambia de registros
+C 0x7bdf sprites_colores: El color de cada uno
+C 0x7be1 0x97A1 J1: su sprite
+C 0x7be4 datos de la VRAM
+C 0x7be6 cambia de registros
+C 0x7bec b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x7bf0 0xD00F 1: mas de 16 sprites
+C 0x7bf3 cambia de registros
+C 0x7bf5 ¿el final de la lista?
+C 0x7bfa al VDP
+C 0x7bfe al VDP
+C 0x7c02 al VDP
+C 0x7c05 al VDP
+C 0x7c09 al VDP
+C 0x7c0c al VDP
+C 0x7c0f al VDP
+C 0x7c11 tiempo
+C 0x7c12 al VDP
+C 0x7c14 cambia de registros
+C 0x7c15 sprites_uno: Dos sprites por coche
+C 0x7c17 0xD00F 1: mas de 16 sprites
+C 0x7c1f b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x7c22 sprites_uno: Dos sprites por coche
+C 0x7c27 a la VRAM
+C 0x7c2b DE, la ficha
+C 0x7c30 0xC800 J1: piloto, 0 a 23
+C 0x7c36 sprites_coche3: El siguiente
+C 0x7c38 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x7c3b ¿seis?
+C 0x7c3d sprites_coche2: Si cae dentro del ancho de la ventana
+C 0x7c3f ¿fin de linea?
+C 0x7c41 sprites_solo: En boxes no se ve a nadie mas
+C 0x7c47 sprites_coche3: El siguiente
+C 0x7c4d de cuatro en cuatro
+C 0x7c50 de cuatro en cuatro
+C 0x7c53 de cuatro en cuatro
+C 0x7c57 de cuatro en cuatro
+C 0x7c5c sprites_coche4: Su sitio
+C 0x7c60 sprites_coche4: Su sitio
+C 0x7c67 sprites_coche: Uno
+C 0x7c70 guarda A
+C 0x7c72 cambia de registros
+C 0x7c74 guarda A
+C 0x7c76 +0x2A posicion (bajo)
+C 0x7c79 +0x2B posicion (alto)
+C 0x7c7c distancia: Cuantos puntos por delante o por detras
+C 0x7c7f sprites_coche5: No cabe
+C 0x7c81 +0x00 sprite: Y
+C 0x7c85 cambia de registros
+C 0x7c86 0xD003 sprites: Y base
+C 0x7c8a +0x01 sprite: X
+C 0x7c90 +0x02 sprite: dibujo
+C 0x7c98 cambia de registros
+C 0x7c99 cambia de registros
+C 0x7c9a sprites_coche3: El siguiente
+C 0x7c9f HL + A
+C 0x7ca1 distancia2: Resta
+C 0x7ca4 sin acarreo
+C 0x7caa distancia3: Lejos
+C 0x7cb1 acarreo
+C 0x7cb3 0xD006 sprites: posicion
+C 0x7cd2 sin acarreo
+C 0x7cd5 trafico_de4: Justo
+C 0x7cd8 0x9A80 el trafico del circuito
+C 0x7cde trafico_de3: HL, su byte
+C 0x7ce0 trafico_de2: Da la vuelta
+C 0x7cf4 0xC946 J2: trafico que toca
+C 0x7cf7 0xD008 por donde va el trafico
+C 0x7cfe trafico_de: Que coche toca en la posicion HL
+C 0x7d04 los cuatro bits de arriba
+C 0x7d06 trafico_pinta: Su sitio
+C 0x7d08 cambia de registros
+C 0x7d09 cambia de registros
+C 0x7d0b trafico_uno: Uno
+C 0x7d10 vaiven: Los que cambian de carril
+C 0x7d13 0xD0A4 lado que se prueba
+C 0x7d18 entre 4
+C 0x7d1b 0xD006 sprites: posicion
+C 0x7d24 ¿192?
+C 0x7d26 trafico_otro: El siguiente
+C 0x7d28 +0x00 sprite: Y
+C 0x7d2c cambia de registros
+C 0x7d2d entre 8
+C 0x7d30 0 a 31
+C 0x7d33 trafico_equis: Donde cae la pista en la fila A
+C 0x7d39 trafico_pinta2: La X, con la curva
+C 0x7d3e trafico_equis: Donde cae la pista en la fila A
+C 0x7d44 de bit en bit
+C 0x7d46 0xD028 sprites: puntos sueltos
+C 0x7d4a 0xD027 sprites: X base
+C 0x7d50 guarda A
+C 0x7d54 trafico_pinta3: La otra ventana
+C 0x7d56 guarda A
+C 0x7d59 trafico_no: No se ve
+C 0x7d5c trafico_pinta4: Cabe
+C 0x7d5e guarda A
+C 0x7d61 trafico_no: No se ve
+C 0x7d64 +0x01 sprite: X
+C 0x7d6a cambia de registros
+C 0x7d6c cambia de registros
+C 0x7d6d 0 a 7
+C 0x7d71 trafico_choca: ¿Toca al jugador?
+C 0x7d75 +0x00 sprite: Y
+C 0x7d79 trafico_dibujo: Que dibujo es
+C 0x7d7d trafico_dibujo: Que dibujo es
+C 0x7d82 trafico_dibujo: Que dibujo es
+C 0x7d86 trafico_dibujo: Que dibujo es
+C 0x7d8c trafico_choca2: Por que lado
+C 0x7d8f 0xC946 J2: trafico que toca
+C 0x7d92 cambia de registros
+C 0x7d94 0 a 7
+C 0x7d96 trafico_dibujo2: Los del tipo 0 son camiones
+C 0x7d99 x2
+C 0x7d9a x4
+C 0x7d9b x8
+C 0x7d9e +0x02 sprite: dibujo
+C 0x7da4 ¿192?
+C 0x7da6 trafico_sigue: El siguiente
+C 0x7daa +0x06 segundo: dibujo
+C 0x7dad +0x00 sprite: Y
+C 0x7db2 +0x04 segundo: Y
+C 0x7db5 +0x01 sprite: X
+C 0x7db8 +0x05 segundo: X
+C 0x7dc0 trafico_otro: El siguiente
+C 0x7dc3 0xD01B ventana: filas
+C 0x7dd0 0 a 15
+C 0x7dd8 0xD024 sprites: X de la ventana
+C 0x7ddc 0xD015 ventana: X de las filas
+C 0x7de7 x2
+C 0x7de8 x4
+C 0x7de9 x8
+C 0x7dea guarda A
+C 0x7deb 0xD0A4 lado que se prueba
+C 0x7def trafico_equis2: Suma
+C 0x7df1 guarda A
+C 0x7df5 guarda A
+C 0x7dfb entre 8
+C 0x7dff 0xD00A cuenta de cuadros
+C 0x7e04 0 a 15
+C 0x7e09 DE + A
+C 0x7e0b vaiven2: Su sitio
+C 0x7e16 lo que va pegado a la llamada
+C 0x7e17 lo que va pegado a la llamada
+C 0x7e18 pausa_b_7E16
+C 0x7e1b pausa_b_7E14
+C 0x7e20 +0x58 charco: dibujo
+C 0x7e23 +0x59 charco: se pisa
+C 0x7e26 +0x30 filas a la vista (bajo)
+C 0x7e29 +0x31 filas a la vista (alto)
+C 0x7e2c +0x32 X de las filas (bajo)
+C 0x7e39 charco3: Lo hay
+C 0x7e3d charco2: Fila a fila
+C 0x7e41 x2
+C 0x7e42 x4
+C 0x7e43 x8
+C 0x7e46 +0x58 charco: dibujo
+C 0x7e49 +0x11 X en la pista
+C 0x7e4c entre 8
+C 0x7e4f 0 a 31
+C 0x7e5a charco_no: No se ve
+C 0x7e5e charco_no: No se ve
+C 0x7e62 charco4: Su sitio
+C 0x7e66 charco4: Su sitio
+C 0x7e68 +0x59 charco: se pisa
+C 0x7e6b x2
+C 0x7e6c x4
+C 0x7e6d x8
+C 0x7e6f +0x11 X en la pista
+C 0x7e75 0xD027 sprites: X base
+C 0x7e7a +0x57 charco: X
+C 0x7e7d +0x2A posicion (bajo)
+C 0x7e80 0 a 7
+C 0x7e88 charco5: No se le toca
+C 0x7e8c charco6: Su Y
+C 0x7e8e guarda A
+C 0x7e90 +0x59 charco: se pisa
+C 0x7e93 guarda A
+C 0x7e94 x2
+C 0x7e95 x4
+C 0x7e96 x8
+C 0x7e98 +0x56 charco: Y
+C 0x7e9b +0x59 charco: se pisa
+C 0x7e9f charco_fin: Vuelve
+C 0x7ea2 charco_aparta: El coche se aparta solo
+C 0x7ea4 +0x08 velocidad (BCD, alto)
+C 0x7eab +0x3E cuadros que le quedan
+C 0x7eb0 +0x08 velocidad (BCD, alto)
+C 0x7eb3 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x7eb8 +0x0D angulo: 0x28, recto
+C 0x7ebd +0x58 charco: dibujo
+C 0x7ec2 +0x0D angulo: 0x28, recto
+C 0x7ec5 ¿recto?
+C 0x7ec7 aparta_der: A la izquierda
+C 0x7ec9 coche_izq: A la izquierda
+C 0x7ece aparta_pon: Tantos cuadros como diga la velocidad
+C 0x7ed0 aparta2: Mira que hace
+C 0x7ed3 +0x07 velocidad (BCD, bajo)
+C 0x7ed6 +0x08 velocidad (BCD, alto)
+C 0x7eda +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x7edf +0x43 mando
+C 0x7ee4 aparta_der: A la izquierda
+C 0x7ee9 coche_izq: A la izquierda
+C 0x7eee aparta_pon: Tantos cuadros como diga la velocidad
+C 0x7ef0 coche_der: Ruedas a la derecha
+C 0x7ef5 +0x43 mando
+C 0x7ef8 +0x08 velocidad (BCD, alto)
+C 0x7efc x2
+C 0x7efd +0x3E cuadros que le quedan
+C 0x7f02 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x7f05 +0x5A dibujo fijo
+C 0x7f0b nada que hacer
+C 0x7f0c +0x02 sprite: dibujo
+C 0x7f11 +0x01 sprite: X
+C 0x7f16 +0x00 sprite: Y
+C 0x7f1c +0x5B ya ha tocado
+C 0x7f21 +0x3E cuadros que le quedan
+C 0x7f25 aparta_ya: Vuelve a mandar el jugador
+C 0x7f28 +0x3E cuadros que le quedan
+C 0x7f2c +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x7f2f +0x5A dibujo fijo
+C 0x7f35 0x97A3 J1: dibujo del sprite
+C 0x7f38 0xC84D J1: ha pasado la meta
+C 0x7f3b sale_meta2: Uno
+C 0x7f3e 0x97A7 J2: dibujo del sprite
+C 0x7f41 0xC94D J2: ha pasado la meta
+C 0x7f47 nada que hacer
+C 0x7f51 guarda A
+C 0x7f56 guarda A
+C 0x7f59 sale_meta4: Sube
+C 0x7f5b sale_meta3: Lo busca en la lista
+C 0x7f61 x2
+C 0x7f62 sale_meta5: Fuera
+C 0x7f64 x2
+C 0x7f65 sale_meta5: Fuera
+C 0x7f6a sale_meta6: Lo guarda

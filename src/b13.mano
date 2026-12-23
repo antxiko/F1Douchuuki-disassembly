@@ -1,0 +1,22 @@
+# Modulo 0x13: la segunda mitad de la estampa 0, y el programa de su pantalla
+D 0x6000 0x7BA9 dib_e0b  Sigue el dibujo
+L 0x7E00 prepara_e0  Los nombres, los pilotos y los ocho que corren
+L 0x7E2C prepara_nombres_e0  Quita el nombre si son todo espacios
+L 0x7E32 prepara_ocho_e0  El jugador, el marcado y seis mas
+L 0x7E4D prepara_otro_e0  Uno que no sea ninguno de los dos
+L 0x7E5C prepara_otro2_e0  El siguiente
+L 0x7E69 prepara_sprites_e0  A cada coche, sus sprites
+L 0x7E71 elige_seis_e0  Una de 17 listas de ocho pilotos, al azar
+L 0x7E83 elige_seis2_e0  La copia y mete a los dos
+L 0x7E96 elige_seis3_e0  El marcado
+L 0x7E9F esta_e0  ¿Esta ya el piloto A?
+L 0x7F30 azar_b_e0  Azar por debajo de B
+L 0x7F3B azar_b2_e0  Parte por dos
+L 0x7F41 azar_b3_e0  Lo guarda
+L 0x7F53 borra_nombre_e0  De atras adelante, los espacios a 0
+L 0x7F55 borra_nombre2_e0  Una letra
+D 0x7EA8 0x7F30 grupos_e0  17 grupos de ocho pilotos
+D 0x7F46 0x7F53 t_taro_e0  El jugador de la demostracion: Tarosuke
+D 0x7F5E 0x7F62 demo_ajuste_e0  Y su ajuste: 5, 5, 3 y 0. Trece puntos; el jugador solo reparte diez
+D 0x7BA9 0x7E00 resto_e0b1  Lo que hubiera en el sector. Nadie lo lee
+D 0x7F62 0x8000 resto_e0b2  Lo que hubiera en el sector. Nadie lo lee

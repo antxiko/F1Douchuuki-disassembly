@@ -1,0 +1,5 @@
+# Modulo 0x14: la primera mitad de la estampa 1
+D 0x4000 0x4020 pal_e1  Su paleta
+F 0x4000 2
+D 0x4020 0x6000 dib_e1  El dibujo: 256 x 192, comprimido
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

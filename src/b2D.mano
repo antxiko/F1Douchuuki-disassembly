@@ -1,0 +1,2 @@
+D 0x8000 0xA000 shogi_tab1  Tablas de puntos: los 256 bytes con todas las combinaciones, repetidos
+F 0x8000 16

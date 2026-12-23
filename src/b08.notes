@@ -1,0 +1,1953 @@
+# Modulo 0x08: la carrera, 8 KB en 0x8000
+B 0x8000 ===== PREPARAR LA CARRERA =====
+L 0x8000 carrera  Guarda H.KEYI, borra de C800 a D4FF, sube los dibujos y prepara los ocho coches
+C 0x8019 modulo 0F, a 4000
+C 0x8035 estampa 0: el coche rojo
+C 0x803A su programa (b13:7E00): los nombres y los ocho que corren
+C 0x803D modulo 0C
+C 0x8042 modulo 0D
+C 0x8053 modulo 0B, que se queda
+C 0x8058 modulo 09: letras y panel
+L 0x8098 sube_formas  Los sprites de cada coche: 0xC0 bytes, uno por equipo
+L 0x80BD sube_colores  Y sus colores: 0x60 bytes
+C 0x80D3 modulo 0A: colores y casillas de la pista
+L 0x80E0 prepara_rivales  Los siete rivales
+C 0x80F2 el ajuste del jugador 1
+L 0x8114 carrera_modo  Salta segun el modo; se vuelve por D486
+D 0x812A 0x8132 p_modos  TESTING, GP, GP(VS) y demostracion
+F 0x812A w4
+B 0x8132 ===== TESTING =====
+L 0x8132 modo_prueba  Una carrera suelta y su estampa: bandera si ha llegado, o Taro llorando si no
+L 0x8169 prueba_final  ¿Ha llegado a la meta?
+L 0x817B prueba_no  No: la estampa 3
+B 0x8181 ===== GRAN PREMIO =====
+L 0x8181 modo_gp  Las 16 carreras. El jugador 2, o el rival, lleva su propio ajuste
+L 0x818B gp_carrera  Una: parrilla, carrera, clasificacion, mejoras
+L 0x8199 gp_circuito  El circuito, a los ocho coches
+C 0x81B5 la demostracion acaba aqui
+C 0x81BE estampa 6: la tabla de resultados
+L 0x81CD gp_resultados  Musica 6 si ha llegado a la meta, 5 si no
+C 0x81E3 ¿como va en el Mundial?
+C 0x81EE salta al medio de la instruccion de 81F6: los bytes 0E 04 son `ld c,4`
+C 0x81F0 fuera de los seis primeros: Taro llorando
+L 0x81F4 gp_lider  Va primero: la estampa 5
+C 0x81F6 dentro lleva escondido un `ld c,4`, la estampa 4
+L 0x81F9 gp_estampa  ¿Era la ultima?
+L 0x8201 gp_mejora  La estampa y su programa: premios y avisos. Sin acarreo, fin de la partida
+L 0x8227 gp_final  Tras la 16: el podio (1) y la clasificacion final (7)
+B 0x823B ===== CAMBIOS DE PANTALLA Y MUSICA =====
+L 0x823B pon_estampa  Calla, pinta la estampa A y vuelve a la interrupcion de la carrera
+L 0x8247 pon_sonido  Lee el modulo de sonido A en A000 y lo arranca
+L 0x824C pon_sonido2  Si falla, otra vez
+L 0x8255 pon_sonido3  Arranca
+L 0x825A calla_todo  Los dos motores y la musica
+L 0x826D lee_4000_otra  Ha fallado: otra vez
+L 0x826E lee_en_4000  Lee el modulo A en 4000
+L 0x8276 lee_6000_otra  Ha fallado: otra vez
+L 0x8277 lee_en_6000  Lee el modulo A en 6000
+L 0x827F interrupcion_si  Pone H.KEYI en 8833 con un `pop af` delante, y arranca el sonido
+L 0x8294 interrupcion_no  La de la BIOS, para leer el disquete
+B 0x82A6 ===== UNA CARRERA =====
+L 0x82A6 corre  Prepara la pista y los coches y corre hasta el final
+L 0x82B7 corre_musica  Modulo de sonido 3 o 4, segun el circuito
+C 0x82C3 musica solo si hay MSX-MUSIC: sin el, el PSG es para los motores
+L 0x82BE corre_musica2  El 4
+L 0x82CF corre_coches  Los ocho, a su sitio de la parrilla
+L 0x82EC corre_presenta  61 cuadros con los coches avanzando hasta la linea
+L 0x82F3 corre_presenta2  Uno
+C 0x8313 semaforo
+L 0x8325 corre_coches2  Olvida lo de la presentacion
+B 0x8334 ===== EL CUADRO DE LA CARRERA =====
+L 0x8334 cuadro  Todo lo de un cuadro: jugador 1, jugador 2 o rival marcado, los demas, marcador y cambio de pagina
+C 0x835B en que tramo esta
+C 0x8367 ¿se ha salido?
+L 0x8375 j1_repostar  ¿En el area de servicio?
+L 0x8394 j1_frena  Dentro no se va mas deprisa que al entrar
+L 0x83A6 j1_mando  Sin carroceria no se corre mas
+L 0x83B3 j1_mando2  Lee el mando
+L 0x83B6 j1_mando3  Lo guarda
+L 0x83B9 j1_choques  Los puntos de la pantalla donde se mira si toca
+C 0x83D3 la carroceria, en el panel
+C 0x83DF volante
+C 0x83E5 ¿acelera?
+L 0x8402 j1_sin_gas  Sin gasolina y parado: fuera
+L 0x840D j1_no_acelera  Suelta
+L 0x8410 j1_afloja  Baja 1 km/h
+L 0x8418 j1_nitro  Freno, y nitro con arriba si queda
+C 0x843A uno menos
+C 0x843E y gasta motor
+L 0x8441 j1_con_nitro  Con el nitro puesto: su velocidad y el tono del motor
+L 0x845A j1_motor  El tono del motor es la velocidad
+L 0x8469 j1_avanza  Avanza y pinta su ventana
+L 0x84A8 j1_fuera  Ya ha pasado por la meta: el coche se va por arriba
+L 0x84D6 j1_fuera2  Fuera de la pantalla
+L 0x84D8 j1_fuera3  Su Y
+L 0x84DB j1_pinta  La ventana de la derecha
+L 0x84DE j2  Lo que le falta al 1, y a por el de la otra ventana: el jugador 2 o el coche marcado
+L 0x8537 j2_repostar  ¿En el area de servicio?
+L 0x8556 j2_frena  No mas deprisa que al entrar
+L 0x8568 j2_mando  Si no hay jugador 2, lo lleva el ordenador
+L 0x8582 j2_mando2  Lee su mando
+L 0x8588 j2_choques  Lo mismo que el 1
+L 0x85D1 j2_sin_gas  Sin gasolina y parado
+L 0x85DC j2_no_acelera  Suelta
+L 0x85DF j2_afloja  Baja 1 km/h
+L 0x85E7 j2_nitro  Freno y nitro
+L 0x8610 j2_con_nitro  Con nitro
+L 0x8630 j2_motor  El tono de su motor, por el otro canal
+L 0x8646 j2_avanza  Avanza y pinta
+L 0x8683 j2_fuera  Ha pasado por la meta
+L 0x86B1 j2_fuera2  Fuera
+L 0x86B3 j2_fuera3  Su Y
+L 0x86B6 j2_pinta  La ventana de la izquierda
+L 0x86B9 j2_falta  Lo que le falta
+B 0x86C9 ===== LOS RIVALES =====
+L 0x86C9 rival  Uno: decide, acelera, avanza y se aparta
+L 0x86DE rival_piensa  Que haria (8E63)
+L 0x86F2 rival_afloja  No acelera
+L 0x86FF rival_acelera  Acelera con las mismas cuentas que el jugador
+L 0x8710 rival_frena  Freno
+C 0x8728 a la derecha
+L 0x8740 rival_der  Tope del volante
+L 0x8748 rival_izq  A la izquierda
+L 0x875D rival_izq2  Tope del volante
+L 0x8763 rival_panel  Si es el marcado, su panel y su ventana
+L 0x87A8 rival_sigue  El siguiente
+C 0x87BB el nitro que queda
+L 0x87E9 cuadro_final  Quien acaba de llegar, sprites y cambio de pagina
+C 0x87FB si la cuenta se acaba, fuera
+L 0x881A cuadro_sigue  Hasta que acabe quien juega
+B 0x8833 ===== INTERRUPCION =====
+L 0x8833 int_carrera  H.KEYI entera: la musica, y cambia de pagina. Cuando hay mas de 32 sprites, alterna las dos mitades cada cuadro
+L 0x8855 int_pagina  Escribe R#2 y R#5
+L 0x8863 int_pagina2  De una vez
+L 0x8865 int_carrera_sale  Recupera todos los registros y vuelve: la BIOS no hace nada mas
+D 0x8875 0x8885 int_regs  R#5 y R#11 de cada caso
+F 0x8875 4
+B 0x8885 ===== LEER EL CIRCUITO =====
+L 0x8885 tramo_lee  El tramo siguiente del circuito: codigo y decorado, X, y cuantas veces
+C 0x889A los dos bits de arriba, el decorado
+L 0x88A3 tramo_lee2  El tramo 0x17 es el limite entre poblaciones
+L 0x88AA tramo_lee3  Sus filas
+L 0x88B7 tramo_lee4  Cuantas filas tiene
+L 0x88D1 tramo_lee5  Vuelve
+L 0x88D7 llegadas  Los que acaban de llegar en este cuadro, puestos en orden
+L 0x88F9 avanza  Avanza el coche lo que le toca por su velocidad, en dos mitades para no saltarse una fila
+C 0x891F ¿ha pasado el final?
+C 0x893F ya ha llegado
+L 0x894A avanza_mitad  Velocidad por dos, mas la fraccion
+L 0x8956 avanza_volante  Torcido se avanza menos
+L 0x8962 avanza_volante2  Hasta dos puntos menos
+L 0x896E avanza_suma  A la posicion
+L 0x8975 avanza_fila  ¿Ha cambiado de fila?
+L 0x897C fila_nueva  Entra una fila mas por arriba
+L 0x8996 fila_ultima  Era la ultima del tramo: junta lo que queda
+L 0x89BB fila_tramo  Hace falta otro tramo
+L 0x89C9 fila_equis  Todas sus filas con la misma X
+B 0x89E5 ===== CALENDARIO Y DISTANCIAS =====
+L 0x89E5 circuito_de  Que circuito es la carrera A; en TESTING y en la demostracion, el elegido
+L 0x89F9 circuito_de2  Por el calendario
+L 0x89FB circuito_de3  Tal cual
+D 0x89FD 0x8A0D calendario  Las 16 carreras del Mundial: Kan-etsu, Nanago, Shikoku...
+L 0x8A0D distancias_de  Las distancias de la carrera A
+L 0x8A10 distancias  HL, las del circuito A; DE, la fila donde esta el coche
+L 0x8A19 distancias2  La posicion partida por ocho
+D 0x8A30 0x8A52 p_distancias  Una lista por circuito, y el final
+F 0x8A30 w8
+D 0x8A52 0x8AE4 l_distancias  A cuantas filas acaba cada parte: el limite de cada poblacion y, la ultima, la meta
+F 0x8A52 w6
+L 0x8AE4 falta  Las filas que faltan hasta la poblacion siguiente
+L 0x8AF3 falta2  Si ya la ha pasado, 0
+B 0x8B00 ===== CLASIFICACION =====
+L 0x8B00 llegadas_borra  Vacia la lista
+L 0x8B0E llegadas_busca  Apunta piloto y posicion de los que tienen a 0 el byte que se mira
+L 0x8B14 llegadas_uno  Uno
+L 0x8B2B llegadas_otro  El siguiente
+L 0x8B34 llegadas_ordena  Los ordena de mayor a menor, por parejas
+L 0x8B3E llegadas_pareja  Una pareja
+C 0x8B53 los cambia
+L 0x8B6C llegadas_pareja2  La siguiente
+L 0x8B74 llegadas_ordena2  Hasta que no cambie nada
+L 0x8B79 llegadas_pon  Y a la clasificacion, desde el puesto A
+L 0x8B81 llegadas_pon2  Uno
+B 0x8B8B ===== PARRILLA Y FICHAS =====
+L 0x8B8B a_parrilla  Lee el circuito y adelanta el coche segun su puesto
+L 0x8B9F a_parrilla2  Un paso
+L 0x8BAF equis_parrilla  Pares a un lado e impares al otro
+L 0x8BB6 borra_paginas_c  Paginas, posicion de las ventanas, y quienes son los dos de los paneles
+L 0x8BF7 prepara_ficha  La ficha de un coche, a cero, con su puesto
+L 0x8C35 ficha_limpia  Parado, con el deposito lleno (44) y ocho nitros
+L 0x8C5E pon_ajuste  Los puntos: SPEED suma 5 km/h cada uno y quita 15; direccion, pasos del volante; neumaticos, lo que tardan en gastarse; nitro, lo que dura
+L 0x8C6F pon_ajuste2  Menos 15
+L 0x8C77 pon_ajuste3  Los otros tres
+L 0x8C99 prepara_ocho  Las ocho fichas y los paneles de las dos paginas
+L 0x8C9F prepara_ocho2  Una
+B 0x8CBB ===== BARRAS DEL PANEL =====
+L 0x8CBB barra_panel  Una barra de cuatro casillas: el nitro
+L 0x8CC8 barra_panel2  Una llena
+L 0x8CD8 barra_panel3  Lo que sobra
+L 0x8CE0 barra_panel4  Bit a bit
+L 0x8CE4 barra_panel5  La escribe
+B 0x8CEA ===== VELOCIDAD =====
+L 0x8CEA nitro_sigue  El nitro: suma de 10 en 10 hasta 40 km/h mientras dura, y luego baja de uno en uno
+L 0x8CFE nitro_sube  Subiendo
+L 0x8D04 nitro_sube2  10 mas, en BCD
+L 0x8D09 acelera  Suma la aceleracion: una por debajo de la velocidad del cambio (campo 60) y otra por encima
+L 0x8D1D acelera2  La suma
+C 0x8D2B con el motor gastado (0x80), no pasa de 255
+C 0x8D32 y con el motor casi roto (0xBE), de 180
+L 0x8D23 acelera_tope  El tope depende del motor
+L 0x8D37 acelera_tope2  Sano: el del coche
+L 0x8D3B acelera_tope3  Si llega al tope, a veces gasta motor
+L 0x8D48 acelera_pon  La nueva velocidad
+B 0x8D4F ===== VOLANTE =====
+L 0x8D4F volante  Mueve el coche segun el mando; con los neumaticos gastados, a veces se va solo (7AB1)
+L 0x8D70 volante_der  A la derecha
+L 0x8D78 volante_izq  A la izquierda
+L 0x8D8F volante_izq2  Resta
+L 0x8D96 volante_pon  Parado no se mueve de lado
+L 0x8DB2 volante_pon2  Parado, de punto en punto
+L 0x8DB5 volante_pon3  La X
+L 0x8DB6 volante_guarda  El angulo
+L 0x8DB7 volante_guarda2  Lo guarda
+L 0x8DBB volante_centro  Vuelve al centro
+L 0x8DBF volante_recto  Sin tocar
+B 0x8DCD ===== SEMAFORO =====
+L 0x8DCD semaforo  Rojo, rojo y verde, con su pitido; entre medias, sprites y ventanas
+L 0x8E57 semaforo_pon  Las dos casillas
+B 0x8E63 ===== EL ORDENADOR =====
+L 0x8E63 piensa  Acelera si no ha llegado al tope de lo que falta por alcanzar; mira por donde va la pista
+L 0x8E72 piensa2  Acelera
+L 0x8E79 piensa3  Hacia donde ir (79C0); en las curvas cerradas, frena
+L 0x8E90 piensa_sin  Sin frenar
+L 0x8E93 piensa_freno  Si va a mas de 200, frena
+L 0x8EA0 frena  50 km/h menos
+L 0x8EA2 frena_b  B km/h menos
+L 0x8EB2 frena_5  5 menos
+L 0x8EB6 resta_bcd  HL menos B, en BCD y sin bajar de 0
+L 0x8EBF resta_bcd2  Ajusta
+B 0x8EC9 ===== ESPERAS Y NUMEROS =====
+L 0x8EC9 espera16  Dieciseis esperas
+L 0x8ECC espera16_b  Una
+L 0x8ED3 espera  Una vuelta de tiempo
+L 0x8ED6 espera_c  C veces 256
+L 0x8ED8 espera_c2  Tiempo
+L 0x8EE1 espera_corta  Cuatro
+L 0x8EE6 velocimetro  La velocidad de HL, tres cifras
+L 0x8EE7 velocimetro_a  Igual, sumando la del nitro
+L 0x8EED velocimetro2  Las tres casillas
+B 0x8F0C ===== GASOLINA =====
+L 0x8F0C gasolina_llena2  El deposito lleno en el panel de abajo
+L 0x8F13 gasolina_llena  Y en el de arriba
+L 0x8F18 gasolina  La barra: cuatro casillas, 32 puntos
+L 0x8F44 gasta  Gasta gasolina segun la velocidad
+L 0x8F56 gasta_uno  Un punto menos
+L 0x8F5F mando_carrera  El mando del jugador 1; en la demostracion, el ordenador
+L 0x8F6A mando_c1  Teclado o mando 1
+L 0x8F75 mando_c2  Teclado o mando 2
+B 0x8F80 ===== PANELES =====
+L 0x8F80 paneles  Dibujos de la pista y los dos paneles, en una pagina
+L 0x8FC7 paneles_fila  Las 24 filas de ocho casillas del centro
+L 0x8FCC paneles_casilla  En TESTING no hay segundo panel
+L 0x8FE1 paneles_casilla2  Hay
+L 0x8FE2 paneles_casilla3  La escribe
+L 0x8FEE paneles_fila2  La siguiente
+L 0x906D paneles_uno  Sin el segundo: casillas lisas
+B 0x9089 ===== NOMBRES =====
+L 0x9089 nombre_de  El nombre del piloto C: el del jugador, si es el suyo
+L 0x9099 nombre_de1  ¿El jugador 1?
+L 0x90A2 nombre_de2  Doce letras
+L 0x90A8 nombre_de3  De la lista
+L 0x90AD piloto  El piloto A de los 24
+L 0x90B5 piloto2  Seis letras cada uno
+L 0x90BC piloto3  El siguiente
+L 0x90BE piloto4  Lo escribe
+L 0x90C0 letras_b  B letras
+L 0x90C7 letra_c  Una letra; los dakuten, en la fila de arriba
+L 0x90D3 letra_c2  Una fila mas arriba
+L 0x90DC letra_c3  La escribe
+L 0x90E3 letra_c4  Una normal
+B 0x90ED ===== LISTA DE BOXES =====
+L 0x90ED serie_ff  Se salta A series acabadas en 0xFF
+L 0x90F0 serie_ff2  Una
+L 0x90F8 boxes_texto  Escribe la serie A
+L 0x9106 boxes_texto2  Una casilla
+L 0x9110 boxes_texto3  Fin
+L 0x9112 rellena_colores  Las series de colores del panel: direccion, cuantas y color
+L 0x9125 rellena_colores2  Y las casillas de la mediana
+D 0x9131 0x916D l_colores  Direccion, cuantos bytes y que byte, hasta 0xFFFF
+F 0x9131 4
+L 0x916D boxes_fondo  Mientras repara, tapa la ventana
+L 0x9171 boxes_fondo2  Una fila
+L 0x9177 boxes_fondo3  Doce casillas
+L 0x9181 boxes_lista  Los seis trabajos, y una marca en el que se hace
+L 0x918D boxes_lista2  Uno
+L 0x91A7 boxes_marca  La marca
+L 0x91B2 boxes_rotulo  Un rotulo de lado a lado
+D 0x91CB 0x91DB t_pass1  "PASITNFUELBODY>"
+D 0x91DB 0x91EB t_pass2  "PASENGITRBKOHG>": las siglas del panel, en columnas
+B 0x91EB ===== ROTULO DE LA POBLACION =====
+L 0x91EB rotulo  El nombre del circuito, letra a letra, con dibujos propios
+L 0x91EE rotulo_letra  Una
+L 0x91FC texto_circuito  HL, el texto del circuito A
+L 0x9205 texto_circuito2  El puntero
+L 0x920A rotulo_tramo  La poblacion por la que se pasa
+L 0x922E rotulo_meta  Al final, "GOAL"
+D 0x9233 0x9238 t_goal  "GOAL" y un 0
+L 0x9238 salta_nombres  Se salta B nombres
+L 0x923A salta_nombres2  Letra a letra
+L 0x9241 rotulo_pinta  Una letra, a hiragana
+L 0x924E rotulo_pinta2  El dakuten se pinta encima de la letra anterior
+L 0x9258 rotulo_pinta3  Sus ocho lineas
+L 0x925D rotulo_pinta4  Segun la letra que lleve debajo
+L 0x926A rotulo_pinta5  La `shi` lleva el suyo mas a la derecha
+D 0x9273 0x928B dakutens  Tres dibujos de 8 x 8: dakuten, circulito y el de la `shi`
+F 0x9273 8
+L 0x928B letra_vram  Lee el dibujo de una letra de la VRAM
+L 0x9299 letra_vram2  Una linea
+L 0x92A0 sube_letra  Lo escribe
+L 0x92A7 sube_letra2  Una linea
+B 0x92AE ===== CARROCERIA Y DESGASTE =====
+L 0x92AE carroceria  La barra de la carroceria: rayas, una por punto
+L 0x92E7 carroceria_borde  El borde de cada casilla
+L 0x92F6 unos  Tantos unos como diga A, repartidos en B, C, D y E
+L 0x92FE unos2  Uno
+L 0x931D desgaste1  Las tres luces E, T y B del jugador 1: motor, neumaticos y frenos
+L 0x9326 desgaste1_b  Motor y neumaticos
+L 0x9344 desgaste2  Las del otro
+L 0x936B luz  Una: verde, amarilla o roja segun los dos bits de arriba
+L 0x9377 luz2  La escribe
+L 0x937F gasta_neumatico  Lo de cada fila
+L 0x9384 gasta_derrape  Lo de derrapar: segun la velocidad
+L 0x9398 gasta_derrape2  Suma
+L 0x93A1 gasta_neumatico2  Lo que toque
+L 0x93A2 gasta_neumatico3  Al llegar a 256, uno mas
+L 0x93A9 gasta_neumatico4  Hasta 0xC0
+L 0x93B4 gasta_motor_azar  Una de cada 16 veces
+L 0x93BA gasta_motor  El motor, si no esta ya mejorado del todo
+L 0x93CA gasta_frenos  Tres de cada cuatro veces
+L 0x93DC frenos_rotos  Rotos: a partir de aqui casi no frena
+D 0x93E0 0x93ED resto_93e0  Trece bytes que nadie lee
+L 0x93ED puesto  En que puesto va: cuenta los que estan mas lejos
+L 0x93F7 puesto2  Uno
+L 0x9402 puesto3  El siguiente
+B 0x9410 ===== PANTALLA DE LA PARRILLA =====
+L 0x9410 parrilla  Numero de carrera, circuito, salida y llegada, areas de servicio y los ocho de la parrilla
+L 0x9450 parrilla_pits  Las de en medio
+L 0x945F parrilla_pits2  La siguiente
+L 0x948D parrilla_numeros  Del 1 al 8
+L 0x94A5 parrilla_pilotos  Los ocho
+L 0x94B6 parrilla_pilotos2  El siguiente
+L 0x94C3 texto_circuito_de  DE, el texto del circuito
+L 0x94C9 rotulo_c  El rotulo A de los de b0B:7F70
+L 0x94D0 rotulo_c2  Los de antes
+L 0x94DA rotulo_c3  Ya
+L 0x94DC escribe  Hasta la barra, un 0 o un codigo
+L 0x94EA azar_c  Azar por debajo de B, con el registro R. Nadie la llama desde aqui
+L 0x94F5 azar_c2  Parte por dos hasta que quepa
+L 0x94FB azar_c3  Y guarda
+L 0x9500 puesto_de  En que puesto esta el piloto A
+L 0x9505 puesto_de2  Lo busca
+L 0x950C puesto_de3  En A
+L 0x950E piloto_en  Que piloto hay en el puesto A
+L 0x9516 azar63  Azar de 0 a 63
+L 0x9527 azar63_b  Lo guarda
+L 0x952C espera_boton  Espera a que aprieten; en la demostracion, un rato
+B 0x953B ===== DATOS DE CADA COCHE =====
+L 0x953B formas_de  Los sprites del equipo A, 0xC0 bytes
+L 0x9548 formas_de2  Uno mas
+L 0x954B formas_de3  Desde 4000
+L 0x9555 colores_de  Los colores, 0x60 bytes
+L 0x9562 colores_de2  Uno mas
+L 0x9565 colores_de3  Desde 4B00
+L 0x956E ficha_rival  La ficha de DE
+L 0x9571 ficha_piloto  Velocidad maxima, aceleraciones, cambio y curvas del piloto A, a la ficha
+L 0x9580 ficha_piloto2  La maxima
+L 0x9592 ficha_piloto3  La del cambio
+L 0x95A6 ficha_piloto4  Aceleracion y sitio de la pista
+L 0x95C1 ficha_piloto5  La otra aceleracion
+L 0x95D2 ficha_piloto6  Puntero a los cuatro numeros del equipo
+D 0x9611 0x9641 maximas  La maxima de cada piloto, en BCD: de 290 a 319 km/h
+F 0x9611 w12
+D 0x9641 0x9659 aceleraciones  Aceleracion por encima del cambio, y por que lado de la pista le gusta ir
+F 0x9641 12
+D 0x9659 0x9689 cambios  A que velocidad deja de acelerar tanto
+F 0x9659 w12
+D 0x9689 0x96A1 aceleraciones2  Aceleracion por debajo
+F 0x9689 12
+D 0x96A1 0x96C5 p_pistas  Donde empieza cada circuito en la VRAM alta (modulos 0C y 0D)
+F 0x96A1 w8
+D 0x96C5 0x96F3 t_boxes  Los rotulos de los boxes, en casillas, hasta 0xFF
+D 0x96F3 0x973B fila_salida  Las 24 primeras filas de la pista, su X y el resto: lo que hay antes de la linea
+F 0x96F3 24
+D 0x973B 0x979B pal_carrera  Tres paletas: normal, oscura y con nieve; b0B:7790 dice cual lleva cada circuito
+F 0x973B 32
+D 0x979B 0x97A1 l_luces  Los colores de las luces
+D 0x97A1 0x9821 v_sprites  Los sprites de los dos jugadores y el sitio de los demas
+F 0x97A1 4
+L 0x95DB ficha_piloto7  GAS.C, cuanto dura un punto de gasolina; PIT.T, lo que tarda cada arreglo; B.D partido por ocho y menos ocho, la carroceria
+B 0x9821 ===== GOLPES =====
+L 0x9821 golpe  Un toque: tres cuadros apartandose, un punto menos de carroceria y, a veces, los frenos
+C 0x9837 ¿le queda carroceria?
+C 0x9843 uno de cada tantos, segun la que queda
+L 0x9856 golpe_frenos  Frenos rotos
+L 0x985A golpe_fin  Sin carroceria: fuera de la carrera
+L 0x985F golpe_lado  Hacia donde sale: lo contrario de la pared
+L 0x986A golpe_lado2  El centro de la pista, segun la fila
+L 0x988B golpe_lado3  A la derecha
+B 0x9891 ===== BOXES =====
+L 0x9891 boxes  Segun el paso: 1 aparta, 2 entra, 3 busca sitio, 4 aparca, 5 endereza, 6 para, 7 gasolina, 8 carroceria, 9 motor, 10 neumaticos, 11 frenos, 12 nitro y 13 acaba
+L 0x98D0 boxes_acaba  Quita la lista
+L 0x98DA boxes_entra  2: se mete en el carril
+L 0x98F9 boxes_entra2  Ya esta dentro
+L 0x9903 boxes_carril  Hacia donde queda el carril
+L 0x9913 boxes_carril2  Segun la fila
+L 0x9927 boxes_sitio  3: hasta su plaza, que depende del puesto de salida
+L 0x994B boxes_sitio2  Ha llegado
+L 0x9959 boxes_aparca  4: se mete en la P
+L 0x9968 boxes_aparca2  A 80 como mucho
+L 0x9970 boxes_aparca3  Hacia la izquierda
+L 0x997E boxes_aparca4  Ocho cuadros
+L 0x9989 boxes_aparca5  Recto
+L 0x998C boxes_recto  5: endereza las ruedas
+L 0x999B boxes_para  6: parado del todo
+L 0x99BF boxes_gasolina  7: dos puntos por cuadro, hasta 44
+L 0x99CD boxes_gasolina2  La guarda
+L 0x99D1 boxes_carroceria  8: un punto cada tantos cuadros, segun PIT.T
+L 0x99DC boxes_carroceria2  El plazo
+L 0x99F2 boxes_carroceria3  Entera
+L 0x99F6 boxes_motor  9: ocho menos de desgaste por cuadro
+L 0x9A01 boxes_motor2  Lo guarda
+L 0x9A05 boxes_motor3  Como nuevo
+L 0x9A0F boxes_neumaticos  10: juego nuevo, si estan gastados
+L 0x9A21 boxes_neumaticos2  Listos
+L 0x9A2B boxes_frenos  11: frenos nuevos
+L 0x9A3D boxes_frenos2  Listos
+L 0x9A41 boxes_nitro  12: los ocho nitros, uno por cuadro
+L 0x9A4D boxes_nitro2  Llenos
+L 0x9A51 boxes_freno  Por el carril no se pasa del limite de 979F: frena solo
+L 0x9A69 boxes_acelera  Y si va despacio, acelera
+L 0x9A72 boxes_acelera2  Sin gasolina, con el nitro
+D 0x9A75 0xA000 hueco_9a75  Ceros. Desde 9A80 se usa de almacen para el trafico del circuito
+L 0x8124 carrera_modo_8124
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x8000 0xFD9A H.KEYI
+C 0x8003 0xD04E H.KEYI de antes
+C 0x8006 0xFD9C H.KEYI, 2
+C 0x8009 0xD050 H.KEYI de antes, 2
+C 0x800d 0xC800 J1: piloto, 0 a 23
+C 0x8017 copia
+C 0x801b lee_en_4000: Lee el modulo A en 4000
+C 0x8027 copia
+C 0x802c de 0x4400
+C 0x802f 0x1C00 bytes
+C 0x8032 b48 sube_alta: BC bytes de DE a la VRAM 1
+C 0x8037 pon_estampa: Calla, pinta la estampa A y vuelve a la interrupcion de la carrera
+C 0x803f lee_en_4000: Lee el modulo A en 4000
+C 0x8044 lee_en_6000: Lee el modulo A en 6000
+C 0x8047 VRAM 1:0x4000
+C 0x804a de 0x4000
+C 0x804d 0x4000 bytes
+C 0x8050 b48 sube_alta: BC bytes de DE a la VRAM 1
+C 0x8055 lee_en_6000: Lee el modulo A en 6000
+C 0x805a lee_en_4000: Lee el modulo A en 4000
+C 0x805d VRAM 1:0x0000
+C 0x8060 de 0x5800
+C 0x8063 0x0800 bytes
+C 0x8066 b48 sube_alta: BC bytes de DE a la VRAM 1
+C 0x8069 VRAM 1:0x0800
+C 0x806c de 0x5800
+C 0x806f 0x0800 bytes
+C 0x8072 b48 sube_alta: BC bytes de DE a la VRAM 1
+C 0x8075 VRAM 1:0x1000
+C 0x8078 de 0x5800
+C 0x807b 0x0800 bytes
+C 0x807e b48 sube_alta: BC bytes de DE a la VRAM 1
+C 0x8084 b48 vram_alta: Escritura en los 64 KB de arriba
+C 0x808c b48 llena_bc: BC veces A
+C 0x808f borra_paginas_c: Paginas, posicion de las ventanas, y quienes son los dos de los panele
+C 0x8092 0xC800 J1: piloto, 0 a 23
+C 0x809a formas_de: Los sprites del equipo A, 0xC0 bytes
+C 0x809d cambia DE y HL
+C 0x809e b48 sube_bc: BC bytes
+C 0x80a5 cambia DE y HL
+C 0x80a7 la ficha siguiente
+C 0x80a8 hasta la octava
+C 0x80ab sube_formas: Los sprites de cada coche
+C 0x80b3 cambia DE y HL
+C 0x80b4 b48 sube_bc: BC bytes
+C 0x80b7 0xC800 J1: piloto, 0 a 23
+C 0x80bf colores_de: Los colores, 0x60 bytes
+C 0x80c2 copia
+C 0x80c5 la ficha siguiente
+C 0x80c6 hasta la octava
+C 0x80c9 sube_colores: Y sus colores
+C 0x80d1 copia
+C 0x80d5 lee_en_4000: Lee el modulo A en 4000
+C 0x80d8 b48 sprites_16: Sprites de 16 x 16
+C 0x80de siete
+C 0x80e0 ficha_rival: La ficha de DE
+C 0x80e4 prepara_rivales: Los siete rivales
+C 0x80e6 0xC800 J1: piloto, 0 a 23
+C 0x80ea 0xC800 J1: piloto, 0 a 23
+C 0x80ef ficha_piloto: Velocidad maxima, aceleraciones, cambio y curvas del piloto A, a la fi
+C 0x80f5 0xC800 J1: piloto, 0 a 23
+C 0x80f9 pon_ajuste: Los puntos
+C 0x80fd b02 r_mandos_inicio: Que botones vuelven a contar aunque sigan apretados
+C 0x8100 0xC700 circuito
+C 0x8103 0xD002 carrera, 0 a 15
+C 0x8106 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x810a carrera_modo: Salta segun el modo
+C 0x810e carrera_modo: Salta segun el modo
+C 0x8111 0xD002 carrera, 0 a 15
+C 0x8118 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x811e x2
+C 0x811f DE + A
+C 0x8121 carrera_modo_8124
+C 0x8132 b48 apaga: Apaga la pantalla
+C 0x8135 0xC724 J1: piloto
+C 0x8139 puesto_de: En que puesto esta el piloto A
+C 0x813c 0xD05A la clasificacion: ocho pilotos
+C 0x8141 0xD05A la clasificacion: ocho pilotos
+C 0x8146 0xC811 J1: X en la pista
+C 0x8149 0xC700 circuito
+C 0x814c 0xC827 J1: circuito
+C 0x814f prepara_ocho: Las ocho fichas y los paneles de las dos paginas
+C 0x8152 corre: Prepara la pista y los coches y corre hasta el final
+C 0x8155 prueba_final: ¿Ha llegado a la meta?
+C 0x8158 modulo de sonido 6
+C 0x815a pon_sonido: Lee el modulo de sonido A en A000 y lo arranca
+C 0x815f b03 s_toca: Musica A en el proximo cuadro
+C 0x8162 espera_boton: Espera a que aprieten
+C 0x8165 b48 limpia: Una pausa y calla
+C 0x8169 b48 limpia: Una pausa y calla
+C 0x816c 0xC84D J1: ha pasado la meta
+C 0x8170 prueba_no: No
+C 0x8172 estampa 2
+C 0x8174 pon_estampa: Calla, pinta la estampa A y vuelve a la interrupcion de la carrera
+C 0x8177 b17 prueba_e2: TESTING ha llegado a la meta
+C 0x817b estampa 3
+C 0x817d pon_estampa: Calla, pinta la estampa A y vuelve a la interrupcion de la carrera
+C 0x8181 0xC707 J2: SPEED
+C 0x8184 0xC900 J2: piloto, 0 a 23
+C 0x8188 pon_ajuste: Los puntos
+C 0x818b b48 limpia: Una pausa y calla
+C 0x818e 0xD002 carrera, 0 a 15
+C 0x8191 circuito_de: Que circuito es la carrera A
+C 0x8194 ocho
+C 0x8196 0xC827 J1: circuito
+C 0x819b gp_circuito: El circuito, a los ocho coches
+C 0x819d b48 sprites_no_c: Los apaga
+C 0x81a0 b48 a_screen4: Apaga, SCREEN 4 y paleta de la carrera
+C 0x81a3 b48 enciende: La enciende
+C 0x81a6 parrilla: Numero de carrera, circuito, salida y llegada, areas de servicio y los
+C 0x81a9 espera_boton: Espera a que aprieten
+C 0x81ac b48 apaga: Apaga la pantalla
+C 0x81af prepara_ocho: Las ocho fichas y los paneles de las dos paginas
+C 0x81b2 corre: Prepara la pista y los coches y corre hasta el final
+C 0x81bb b48 limpia: Una pausa y calla
+C 0x81c0 pon_estampa: Calla, pinta la estampa A y vuelve a la interrupcion de la carrera
+C 0x81c3 0xC848 J1: 0, ha llegado
+C 0x81c9 gp_resultados: Musica 6 si ha llegado a la meta, 5 si no
+C 0x81cb modulo de sonido 5
+C 0x81cd pon_sonido: Lee el modulo de sonido A en A000 y lo arranca
+C 0x81d2 b03 s_toca: Musica A en el proximo cuadro
+C 0x81d5 b1F resultado_e6: La tabla de la carrera
+C 0x81d8 b48 limpia: Una pausa y calla
+C 0x81db 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x81e1 gp_estampa: ¿Era la ultima?
+C 0x81e6 puesto_de: En que puesto esta el piloto A
+C 0x81ea gp_lider: Va primero
+C 0x81ec ¿seis?
+C 0x81f2 gp_mejora: La estampa y su programa
+C 0x81f9 0xD002 carrera, 0 a 15
+C 0x81fe gp_final: Tras la 16
+C 0x8201 pon_estampa: Calla, pinta la estampa A y vuelve a la interrupcion de la carrera
+C 0x8204 b19 entrada_e3: Se ha quedado fuera de los puntos del Mundial
+C 0x8208 b19 entrada2_e3: El aviso de la mitad del campeonato
+C 0x820b calla_todo: Los dos motores y la musica
+C 0x820e modulo 0x0A
+C 0x8210 lee_en_4000: Lee el modulo A en 4000
+C 0x8213 modulo 0x0B
+C 0x8215 lee_en_6000: Lee el modulo A en 6000
+C 0x821a b03 s_toca: Musica A en el proximo cuadro
+C 0x821d 0xD002 carrera, 0 a 15
+C 0x8221 0xD002 carrera, 0 a 15
+C 0x8224 gp_carrera: Una
+C 0x8227 b48 limpia: Una pausa y calla
+C 0x822a estampa 1
+C 0x822c pon_estampa: Calla, pinta la estampa A y vuelve a la interrupcion de la carrera
+C 0x822f estampa 7
+C 0x8231 pon_estampa: Calla, pinta la estampa A y vuelve a la interrupcion de la carrera
+C 0x8234 b21 final_e7: El final del Mundial
+C 0x8237 calla_todo: Los dos motores y la musica
+C 0x823c interrupcion_no: La de la BIOS, para leer el disquete
+C 0x8240 b48 estampa: Lee la estampa A
+C 0x8243 interrupcion_si: Pone H.KEYI en 8833 con un `pop af` delante, y arranca el sonido
+C 0x8248 calla_todo: Los dos motores y la musica
+C 0x824d b02 r_lee_a000: Lee el modulo A en 0xA000
+C 0x8250 pon_sonido3: Arranca
+C 0x8253 pon_sonido2: Si falla, otra vez
+C 0x8256 b03 s_empieza: Borra las variables y se pone en H.TIMI
+C 0x825b b03 s_motor_no: Calla un motor
+C 0x8260 b03 s_motor_no: Calla un motor
+C 0x8265 b03 s_toca: Musica A en el proximo cuadro
+C 0x8268 espera un cuadro
+C 0x8269 b03 s_fuera: Quita el `jp` de H.TIMI
+C 0x826f b02 r_carrera_4000: Como C000, para la carrera
+C 0x8272 lee_4000_otra: Ha fallado
+C 0x8278 b02 r_carrera_6000: Como C003, para la carrera
+C 0x827b lee_6000_otra: Ha fallado
+C 0x8283 0xFD9A H.KEYI
+C 0x8289 0xFD9C H.KEYI, 2
+C 0x828d b03 s_fuera: Quita el `jp` de H.TIMI
+C 0x8290 b03 s_empieza: Borra las variables y se pone en H.TIMI
+C 0x8295 0xD04E H.KEYI de antes
+C 0x8298 0xFD9A H.KEYI
+C 0x829b 0xD050 H.KEYI de antes, 2
+C 0x829e 0xFD9C H.KEYI, 2
+C 0x82a2 calla_todo: Los dos motores y la musica
+C 0x82a6 interrupcion_si: Pone H.KEYI en 8833 con un `pop af` delante, y arranca el sonido
+C 0x82a9 b48 a_screen4: Apaga, SCREEN 4 y paleta de la carrera
+C 0x82ac 0xC827 J1: circuito
+C 0x82b2 HL + A
+C 0x82b4 corre_musica: Modulo de sonido 3 o 4, segun el circuito
+C 0x82bb corre_musica2: El 4
+C 0x82be pon_sonido: Lee el modulo de sonido A en A000 y lo arranca
+C 0x82c6 borra_paginas_c: Paginas, posicion de las ventanas, y quienes son los dos de los panele
+C 0x82c9 0xC800 J1: piloto, 0 a 23
+C 0x82cd ocho
+C 0x82d0 a_parrilla: Lee el circuito y adelanta el coche segun su puesto
+C 0x82d3 +0x02 puesto de salida
+C 0x82d6 equis_parrilla: Pares a un lado e impares al otro
+C 0x82d9 +0x11 X en la pista
+C 0x82dc la ficha siguiente
+C 0x82e2 corre_coches: Los ocho, a su sitio de la parrilla
+C 0x82e4 b48 ensena: Cambia de pagina en el proximo cuadro y espera a que pase
+C 0x82e7 b48 sprites_si_c: Enciende los sprites
+C 0x82ed 0xC800 J1: piloto, 0 a 23
+C 0x82f1 ocho
+C 0x82f4 DE, la ficha
+C 0x82fc avanza: Avanza el coche lo que le toca por su velocidad, en dos mitades para n
+C 0x82ff la ficha siguiente
+C 0x8305 corre_presenta2: Uno
+C 0x8307 b0B ventana1: La del jugador 1, en la columna 20
+C 0x830a b0B ventana2: La del otro, en la columna 0
+C 0x830d b0B sprites: Prepara la lista de los que se ven en las dos ventanas y la sube
+C 0x8310 b48 ensena: Cambia de pagina en el proximo cuadro y espera a que pase
+C 0x8317 corre_presenta: 61 cuadros con los coches avanzando hasta la linea
+C 0x8319 semaforo: Rojo, rojo y verde, con su pitido
+C 0x831c borra_paginas_c: Paginas, posicion de las ventanas, y quienes son los dos de los panele
+C 0x8323 ocho
+C 0x8325 ficha_limpia: Parado, con el deposito lleno
+C 0x832e corre_coches2: Olvida lo de la presentacion
+C 0x8331 0xD029 cuantos han llegado
+C 0x8334 0xC800 J1: piloto, 0 a 23
+C 0x8339 0xD01A ventana: 0 la 1, 3 la 2
+C 0x833c 0xC807 J1: velocidad (BCD, bajo)
+C 0x833f 0xD000 velocidad del que toca
+C 0x8342 0xC832 J1: X de las filas (bajo)
+C 0x8345 0xD015 ventana: X de las filas
+C 0x8348 0xC830 J1: filas a la vista (bajo)
+C 0x834b 0xD01B ventana: filas
+C 0x834e 0xC811 J1: X en la pista
+C 0x8351 0xD019 ventana: X
+C 0x8354 0xC84D J1: ha pasado la meta
+C 0x8358 j1_fuera: Ya ha pasado por la meta
+C 0x835e VRAM 0x0688
+C 0x8361 rotulo_tramo: La poblacion por la que se pasa
+C 0x836a j1_repostar: ¿En el area de servicio?
+C 0x836f b0B sale_despacio: Fuera de la pista
+C 0x8372 0xC807 J1: velocidad (BCD, bajo)
+C 0x8375 b0B mira_boxes: ¿Ha entrado en el area de servicio? Si va por la izquierda del todo, e
+C 0x8378 j1_mando: Sin carroceria no se corre mas
+C 0x837a boxes: Segun el paso
+C 0x837d 0xC83D J1: lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x8382 j1_frena: Dentro no se va mas deprisa que al entrar
+C 0x8386 j1_frena: Dentro no se va mas deprisa que al entrar
+C 0x8388 boxes: Segun el paso
+C 0x838b 0xC820 J1: gasolina
+C 0x838e VRAM 0x0798
+C 0x8391 gasolina: La barra
+C 0x8394 0xD000 velocidad del que toca
+C 0x8398 0xC807 J1: velocidad (BCD, bajo)
+C 0x839b sin acarreo
+C 0x839e j1_choques: Los puntos de la pantalla donde se mira si toca
+C 0x83a0 0xC807 J1: velocidad (BCD, bajo)
+C 0x83a4 j1_choques: Los puntos de la pantalla donde se mira si toca
+C 0x83a6 0xC828 J1: carroceria
+C 0x83aa j1_mando2: Lee el mando
+C 0x83ad 0xC851 J1: fuera de carrera
+C 0x83b1 j1_mando3: Lo guarda
+C 0x83b3 mando_carrera: El mando del jugador 1
+C 0x83b6 0xC843 J1: mando
+C 0x83bc 0xD01D casilla a su izquierda
+C 0x83c0 0xD01F casilla a su derecha
+C 0x83c3 0xC846 J1: trafico que toca
+C 0x83c6 0xD022 trafico que toca
+C 0x83c9 b0B roza: Mira en la VRAM que hay a los lados del coche
+C 0x83cc 0xC828 J1: carroceria
+C 0x83d2 cambia de registros
+C 0x83d6 carroceria: La barra de la carroceria
+C 0x83d9 desgaste1: Las tres luces E, T y B del jugador 1
+C 0x83dc 0xC811 J1: X en la pista
+C 0x83e2 0xC843 J1: mando
+C 0x83e7 j1_no_acelera: Suelta
+C 0x83e9 0xC820 J1: gasolina
+C 0x83ec gasta: Gasta gasolina segun la velocidad
+C 0x83ef j1_sin_gas: Sin gasolina y parado
+C 0x83f1 0xC820 J1: gasolina
+C 0x83f4 VRAM 0x0798
+C 0x83f7 gasolina: La barra
+C 0x83fa 0xC807 J1: velocidad (BCD, bajo)
+C 0x83fd acelera: Suma la aceleracion
+C 0x8400 j1_nitro: Freno, y nitro con arriba si queda
+C 0x8402 0xC807 J1: velocidad (BCD, bajo)
+C 0x8405 ¿HL = 0?
+C 0x8407 j1_afloja: Baja 1 km/h
+C 0x840a 0xC851 J1: fuera de carrera
+C 0x840d 0xC807 J1: velocidad (BCD, bajo)
+C 0x8412 resta_bcd: HL menos B, en BCD y sin bajar de 0
+C 0x8415 0xC807 J1: velocidad (BCD, bajo)
+C 0x8418 0xC807 J1: velocidad (BCD, bajo)
+C 0x841b 0xC843 J1: mando
+C 0x841e 0xC85D J1: frenos rotos
+C 0x8421 b0B freno: Con el freno apretado
+C 0x8424 0xC807 J1: velocidad (BCD, bajo)
+C 0x8427 0xC824 J1: nitro en marcha
+C 0x842b j1_con_nitro: Con el nitro puesto
+C 0x842d 0xC843 J1: mando
+C 0x8430 arriba: nitro
+C 0x8432 j1_motor: El tono del motor es la velocidad
+C 0x8434 0xC823 J1: nitros
+C 0x8438 j1_motor: El tono del motor es la velocidad
+C 0x843b 0xC823 J1: nitros
+C 0x8441 0xC824 J1: nitro en marcha
+C 0x8444 nitro_sigue: El nitro
+C 0x8447 0xC807 J1: velocidad (BCD, bajo)
+C 0x844a guarda A
+C 0x844c b03 s_motor: El ruido del motor
+C 0x844f guarda A
+C 0x8455 velocimetro_a: Igual, sumando la del nitro
+C 0x8458 j1_avanza: Avanza y pinta su ventana
+C 0x845a 0xC807 J1: velocidad (BCD, bajo)
+C 0x845e b03 s_motor: El ruido del motor
+C 0x8466 velocimetro: La velocidad de HL, tres cifras
+C 0x8469 0xC829 J1: posicion, fraccion
+C 0x846c avanza: Avanza el coche lo que le toca por su velocidad, en dos mitades para n
+C 0x8471 0xD027 sprites: X base
+C 0x8474 b0B charco: Busca en la ventana un tramo con un charco en medio, y mira si se pisa
+C 0x8477 0xC83D J1: lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x847a ¿fin de linea?
+C 0x847c j1_pinta: La ventana de la derecha
+C 0x847f ¿seis?
+C 0x8481 j1_pinta: La ventana de la derecha
+C 0x8489 0xD0A3 boxes: casilla
+C 0x848c boxes_fondo: Mientras repara, tapa la ventana
+C 0x8493 boxes_rotulo: Un rotulo de lado a lado
+C 0x849b boxes_rotulo: Un rotulo de lado a lado
+C 0x84a0 boxes_lista: Los seis trabajos, y una marca en el que se hace
+C 0x84a3 espera_corta: Cuatro
+C 0x84a6 j2: Lo que le falta al 1, y a por el de la otra ventana
+C 0x84ab j1_fuera2: Fuera de la pantalla
+C 0x84ad 0xC84D J1: ha pasado la meta
+C 0x84b1 +0x5A dibujo fijo
+C 0x84b4 b0B coche_recto: Rectas
+C 0x84b7 +0x5A dibujo fijo
+C 0x84c2 velocimetro: La velocidad de HL, tres cifras
+C 0x84c5 0x97A1 J1: su sprite
+C 0x84ca j1_fuera3: Su Y
+C 0x84ce +0x51 fuera de carrera
+C 0x84d3 0xC84D J1: ha pasado la meta
+C 0x84d8 0x97A1 J1: su sprite
+C 0x84db b0B ventana1: La del jugador 1, en la columna 20
+C 0x84de falta: Las filas que faltan hasta la poblacion siguiente
+C 0x84e1 VRAM 0x1818
+C 0x84e4 b0B numero4: Cuatro cifras de DE en decimal
+C 0x84e7 0xC900 J2: piloto, 0 a 23
+C 0x84ed 0xD01A ventana: 0 la 1, 3 la 2
+C 0x84f0 0xC907 J2: velocidad (BCD, bajo)
+C 0x84f3 0xD000 velocidad del que toca
+C 0x84f6 0xC932 J2: X de las filas (bajo)
+C 0x84f9 0xD015 ventana: X de las filas
+C 0x84fc 0xC930 J2: filas a la vista (bajo)
+C 0x84ff 0xD01B ventana: filas
+C 0x8502 0xC911 J2: X en la pista
+C 0x8505 0xD019 ventana: X
+C 0x8508 0xC900 J2: piloto, 0 a 23
+C 0x850c 0xC907 J2: velocidad (BCD, bajo)
+C 0x850f 0xC94D J2: ha pasado la meta
+C 0x8513 j2_fuera: Ha pasado por la meta
+C 0x8516 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x851a j2_motor: El tono de su motor, por el otro canal
+C 0x851d b0B mira_fila: Que tipo de fila hay debajo del coche, y donde empieza
+C 0x8520 VRAM 0x0F88
+C 0x8523 rotulo_tramo: La poblacion por la que se pasa
+C 0x8529 b0B mira_choque: Que hay justo delante
+C 0x852c j2_repostar: ¿En el area de servicio?
+C 0x8531 b0B sale_despacio: Fuera de la pista
+C 0x8534 0xC907 J2: velocidad (BCD, bajo)
+C 0x8537 b0B mira_boxes: ¿Ha entrado en el area de servicio? Si va por la izquierda del todo, e
+C 0x853a j2_mando: Si no hay jugador 2, lo lleva el ordenador
+C 0x853c boxes: Segun el paso
+C 0x853f 0xC93D J2: lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x8544 j2_frena: No mas deprisa que al entrar
+C 0x8548 j2_frena: No mas deprisa que al entrar
+C 0x854a boxes: Segun el paso
+C 0x854d 0xC920 J2: gasolina
+C 0x8550 VRAM 0x1698
+C 0x8553 gasolina: La barra
+C 0x8556 0xD000 velocidad del que toca
+C 0x855a 0xC907 J2: velocidad (BCD, bajo)
+C 0x855d sin acarreo
+C 0x8560 j2_choques: Lo mismo que el 1
+C 0x8562 0xC907 J2: velocidad (BCD, bajo)
+C 0x8566 j2_choques: Lo mismo que el 1
+C 0x8568 0xC907 J2: velocidad (BCD, bajo)
+C 0x856b 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x8570 rival: Uno
+C 0x8573 0xC928 J2: carroceria
+C 0x8577 j2_mando2: Lee su mando
+C 0x8579 0xC943 J2: mando
+C 0x857d 0xC951 J2: fuera de carrera
+C 0x8580 j2_choques: Lo mismo que el 1
+C 0x8582 mando_c2: Teclado o mando 2
+C 0x8585 0xC943 J2: mando
+C 0x858b 0xD01D casilla a su izquierda
+C 0x858f 0xD01F casilla a su derecha
+C 0x8592 0xC946 J2: trafico que toca
+C 0x8595 0xD022 trafico que toca
+C 0x8598 b0B roza: Mira en la VRAM que hay a los lados del coche
+C 0x859b 0xC928 J2: carroceria
+C 0x85a1 cambia de registros
+C 0x85a5 carroceria: La barra de la carroceria
+C 0x85a8 desgaste2: Las del otro
+C 0x85ab 0xC911 J2: X en la pista
+C 0x85ae volante: Mueve el coche segun el mando
+C 0x85b1 0xC943 J2: mando
+C 0x85b4 acelera
+C 0x85b6 j2_no_acelera: Suelta
+C 0x85b8 0xC920 J2: gasolina
+C 0x85bb gasta: Gasta gasolina segun la velocidad
+C 0x85be j2_sin_gas: Sin gasolina y parado
+C 0x85c0 0xC920 J2: gasolina
+C 0x85c3 VRAM 0x1698
+C 0x85c6 gasolina: La barra
+C 0x85c9 0xC907 J2: velocidad (BCD, bajo)
+C 0x85cc acelera: Suma la aceleracion
+C 0x85cf j2_nitro: Freno y nitro
+C 0x85d1 0xC907 J2: velocidad (BCD, bajo)
+C 0x85d4 ¿HL = 0?
+C 0x85d6 j2_afloja: Baja 1 km/h
+C 0x85d9 0xC951 J2: fuera de carrera
+C 0x85dc 0xC907 J2: velocidad (BCD, bajo)
+C 0x85e1 resta_bcd: HL menos B, en BCD y sin bajar de 0
+C 0x85e4 0xC907 J2: velocidad (BCD, bajo)
+C 0x85e7 0xC907 J2: velocidad (BCD, bajo)
+C 0x85ea 0xC943 J2: mando
+C 0x85ed 0xC95D J2: frenos rotos
+C 0x85f0 b0B freno: Con el freno apretado
+C 0x85f3 0xC907 J2: velocidad (BCD, bajo)
+C 0x85f6 0xC924 J2: nitro en marcha
+C 0x85fa j2_con_nitro: Con nitro
+C 0x85fc 0xC943 J2: mando
+C 0x85ff arriba: nitro
+C 0x8601 j2_motor: El tono de su motor, por el otro canal
+C 0x8603 0xC923 J2: nitros
+C 0x8607 j2_motor: El tono de su motor, por el otro canal
+C 0x860a 0xC923 J2: nitros
+C 0x860d gasta_motor: El motor, si no esta ya mejorado del todo
+C 0x8610 0xC924 J2: nitro en marcha
+C 0x8613 nitro_sigue: El nitro
+C 0x8616 0xC907 J2: velocidad (BCD, bajo)
+C 0x8619 guarda A
+C 0x861a 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x861e j2_avanza: Avanza y pinta
+C 0x8622 b03 s_motor: El ruido del motor
+C 0x8625 guarda A
+C 0x862b velocimetro_a: Igual, sumando la del nitro
+C 0x862e j2_avanza: Avanza y pinta
+C 0x8630 0xC907 J2: velocidad (BCD, bajo)
+C 0x8633 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x8637 j2_avanza: Avanza y pinta
+C 0x863b b03 s_motor: El ruido del motor
+C 0x8643 velocimetro: La velocidad de HL, tres cifras
+C 0x8646 0xC929 J2: posicion, fraccion
+C 0x8649 avanza: Avanza el coche lo que le toca por su velocidad, en dos mitades para n
+C 0x864e 0xD027 sprites: X base
+C 0x8651 b0B charco: Busca en la ventana un tramo con un charco en medio, y mira si se pisa
+C 0x8654 0xC93D J2: lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x8657 ¿fin de linea?
+C 0x8659 j2_pinta: La ventana de la izquierda
+C 0x865c ¿seis?
+C 0x865e j2_pinta: La ventana de la izquierda
+C 0x8664 boxes_fondo: Mientras repara, tapa la ventana
+C 0x8668 0xD0A3 boxes: casilla
+C 0x866e boxes_rotulo: Un rotulo de lado a lado
+C 0x8676 boxes_rotulo: Un rotulo de lado a lado
+C 0x867b boxes_lista: Los seis trabajos, y una marca en el que se hace
+C 0x867e espera_corta: Cuatro
+C 0x8681 j2_falta: Lo que le falta
+C 0x8686 j2_fuera2: Fuera
+C 0x8688 0xC94D J2: ha pasado la meta
+C 0x868c +0x5A dibujo fijo
+C 0x868f b0B coche_recto: Rectas
+C 0x8692 +0x5A dibujo fijo
+C 0x869d velocimetro: La velocidad de HL, tres cifras
+C 0x86a0 0x97A5 J2: su sprite
+C 0x86a5 j2_fuera3: Su Y
+C 0x86a9 +0x51 fuera de carrera
+C 0x86ae 0xC94D J2: ha pasado la meta
+C 0x86b3 0x97A5 J2: su sprite
+C 0x86b6 b0B ventana2: La del otro, en la columna 0
+C 0x86b9 falta: Las filas que faltan hasta la poblacion siguiente
+C 0x86bc VRAM 0x1804
+C 0x86bf b0B numero4: Cuatro cifras de DE en decimal
+C 0x86ce rival_piensa: Que haria
+C 0x86d2 rival_panel: Si es el marcado, su panel y su ventana
+C 0x86d7 +0x07 velocidad (BCD, bajo)
+C 0x86db +0x08 velocidad (BCD, alto)
+C 0x86e0 b0B mira_fila: Que tipo de fila hay debajo del coche, y donde empieza
+C 0x86e5 piensa: Acelera si no ha llegado al tope de lo que falta por alcanzar
+C 0x86e8 +0x43 mando
+C 0x86f0 rival_acelera: Acelera con las mismas cuentas que el jugador
+C 0x86f2 cambia DE y HL
+C 0x86f5 frena_b: B km/h menos
+C 0x86f8 cambia DE y HL
+C 0x86fc cambia DE y HL
+C 0x86fd rival_frena: Freno
+C 0x8702 gasta: Gasta gasolina segun la velocidad
+C 0x8706 rival_afloja: No acelera
+C 0x870a acelera: Suma la aceleracion
+C 0x8710 +0x43 mando
+C 0x8715 frena: 50 km/h menos
+C 0x871a avanza: Avanza el coche lo que le toca por su velocidad, en dos mitades para n
+C 0x871e b0B coche_recto: Rectas
+C 0x8721 +0x43 mando
+C 0x8724 de bit en bit
+C 0x8725 rival_izq: A la izquierda
+C 0x8727 de bit en bit
+C 0x8729 rival_panel: Si es el marcado, su panel y su ventana
+C 0x872b +0x11 X en la pista
+C 0x8730 +0x11 X en la pista
+C 0x8733 +0x0D angulo: 0x28, recto
+C 0x8739 rival_der: Tope del volante
+C 0x873b +0x0D angulo: 0x28, recto
+C 0x873e rival_panel: Si es el marcado, su panel y su ventana
+C 0x8740 b0B coche_der: Ruedas a la derecha
+C 0x8743 frena_5: 5 menos
+C 0x8746 rival_panel: Si es el marcado, su panel y su ventana
+C 0x8748 +0x11 X en la pista
+C 0x874d +0x11 X en la pista
+C 0x8750 +0x0D angulo: 0x28, recto
+C 0x8756 rival_izq2: Tope del volante
+C 0x8758 +0x0D angulo: 0x28, recto
+C 0x875b rival_panel: Si es el marcado, su panel y su ventana
+C 0x875d b0B coche_izq: A la izquierda
+C 0x8760 frena_5: 5 menos
+C 0x8763 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x8768 rival_sigue: El siguiente
+C 0x876a HL, la ficha
+C 0x8770 rival_sigue: El siguiente
+C 0x8772 VRAM 0x0F88
+C 0x8775 rotulo_tramo: La poblacion por la que se pasa
+C 0x8778 0xC920 J2: gasolina
+C 0x877b VRAM 0x1698
+C 0x877e gasolina: La barra
+C 0x8781 0xC928 J2: carroceria
+C 0x8787 cambia de registros
+C 0x878b carroceria: La barra de la carroceria
+C 0x878e desgaste2: Las del otro
+C 0x8791 0xC907 J2: velocidad (BCD, bajo)
+C 0x8799 velocimetro: La velocidad de HL, tres cifras
+C 0x879c b0B ventana2: La del otro, en la columna 0
+C 0x879f falta: Las filas que faltan hasta la poblacion siguiente
+C 0x87a2 VRAM 0x1804
+C 0x87a5 b0B numero4: Cuatro cifras de DE en decimal
+C 0x87a8 la ficha siguiente
+C 0x87b2 rival: Uno
+C 0x87b5 0xC823 J1: nitros
+C 0x87be 0xC923 J2: nitros
+C 0x87c4 barra_panel: Una barra de cuatro casillas
+C 0x87c7 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x87cb cuadro_final: Quien acaba de llegar, sprites y cambio de pagina
+C 0x87d0 0xC82A J1: posicion (bajo)
+C 0x87d4 0xC84D J1: ha pasado la meta
+C 0x87d8 puesto: En que puesto va
+C 0x87de 0xC92A J2: posicion (bajo)
+C 0x87e2 0xC94D J2: ha pasado la meta
+C 0x87e6 puesto: En que puesto va
+C 0x87e9 llegadas: Los que acaban de llegar en este cuadro, puestos en orden
+C 0x87ec b0B sprites: Prepara la lista de los que se ven en las dos ventanas y la sube
+C 0x87ef b48 ensena: Cambia de pagina en el proximo cuadro y espera a que pase
+C 0x87f2 0xD00A cuenta de cuadros
+C 0x87f6 0xD00A cuenta de cuadros
+C 0x87f9 ¿HL = 0?
+C 0x87fe x2
+C 0x87ff x2
+C 0x8800 0xD008 por donde va el trafico
+C 0x8803 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x8808 cuadro_sigue: Hasta que acabe quien juega
+C 0x880d sin acarreo
+C 0x8810 b48 limpia: Una pausa y calla
+C 0x8813 mando_c1: Teclado o mando 1
+C 0x8817 b48 limpia: Una pausa y calla
+C 0x881a 0xC851 J1: fuera de carrera
+C 0x881f cuadro: Todo lo de un cuadro
+C 0x8822 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x8827 b48 limpia: Una pausa y calla
+C 0x882d b48 limpia: Una pausa y calla
+C 0x8830 cuadro: Todo lo de un cuadro
+C 0x8833 estado del VDP
+C 0x8836 el bit 7
+C 0x8838 int_carrera_sale: Recupera todos los registros y vuelve
+C 0x883a H.TIMI: la musica
+C 0x883e 0xD00E 1: esperando el cambio de pagina
+C 0x8843 registros del VDP
+C 0x8845 0xD00F 1: mas de 16 sprites
+C 0x884a int_pagina: Escribe R#2 y R#5
+C 0x884c 0xD00C 0 o 2: que mitad de los sprites
+C 0x8852 0xD00C 0 o 2: que mitad de los sprites
+C 0x8855 0xD00D pagina que se ve
+C 0x8859 x2
+C 0x885a x4
+C 0x885e HL + A
+C 0x8860 int_pagina2: De una vez
+C 0x886d guarda A
+C 0x886e cambia de registros
+C 0x8885 +0x52 tramo
+C 0x8888 +0x55 tramo de antes
+C 0x888b cambia DE y HL
+C 0x888c b48 vram_lee_alta: Lectura de los 64 KB de arriba
+C 0x888f cambia DE y HL
+C 0x8890 de la VRAM
+C 0x8897 tramo_lee2: El tramo 0x17 es el limite entre poblaciones
+C 0x8899 guarda A
+C 0x889b los bits de arriba
+C 0x889d 0 a 3
+C 0x889f +0x3B paisaje
+C 0x88a2 guarda A
+C 0x88a5 tramo_lee3: Sus filas
+C 0x88a7 +0x3C poblacion
+C 0x88aa +0x52 tramo
+C 0x88b1 x2
+C 0x88b2 HL + A
+C 0x88b4 tramo_lee4: Cuantas filas tiene
+C 0x88b7 HL, de la tabla
+C 0x88bf de la VRAM
+C 0x88c1 guarda A
+C 0x88c2 +0x2C tramo: repeticiones
+C 0x88c6 tramo_lee5: Vuelve
+C 0x88c9 de la VRAM
+C 0x88cb +0x2D tramo: puntero (bajo)
+C 0x88ce +0x2E tramo: puntero (alto)
+C 0x88d2 +0x2C tramo: repeticiones
+C 0x88d5 guarda A
+C 0x88d7 0xD02A cuantos llegan en este cuadro
+C 0x88db nada que hacer
+C 0x88dc llegadas_borra: Vacia la lista
+C 0x88df 0xC826 J1: 0, recien llegado
+C 0x88e2 llegadas_busca: Apunta piloto y posicion de los que tienen a 0 el byte que se mira
+C 0x88e5 llegadas_ordena: Los ordena de mayor a menor, por parejas
+C 0x88e8 0xD029 cuantos han llegado
+C 0x88ed 0xD029 cuantos han llegado
+C 0x88f1 llegadas_pon: Y a la clasificacion, desde el puesto A
+C 0x88f5 0xD02A cuantos llegan en este cuadro
+C 0x88fb avanza_mitad: Velocidad por dos, mas la fraccion
+C 0x88fe fila_nueva: Entra una fila mas por arriba
+C 0x8901 +0x2A posicion (bajo)
+C 0x8904 +0x2B posicion (alto)
+C 0x8909 avanza_mitad: Velocidad por dos, mas la fraccion
+C 0x890c fila_nueva: Entra una fila mas por arriba
+C 0x890f +0x2A posicion (bajo)
+C 0x8912 +0x2B posicion (alto)
+C 0x8916 0 a 7
+C 0x8918 0xD017 ventana: puntos sueltos
+C 0x891b +0x4D ha pasado la meta
+C 0x8920 0xD002 carrera, 0 a 15
+C 0x8923 circuito_de: Que circuito es la carrera A
+C 0x8927 distancias: HL, las del circuito A
+C 0x892c HL, de la tabla
+C 0x8930 sin acarreo
+C 0x8934 +0x26 0, recien llegado
+C 0x893b +0x26 0, recien llegado
+C 0x8942 0xD02A cuantos llegan en este cuadro
+C 0x8946 0xD02A cuantos llegan en este cuadro
+C 0x894d x2
+C 0x894e en BCD
+C 0x8952 en BCD
+C 0x8953 avanza_volante: Torcido se avanza menos
+C 0x8958 cambia DE y HL
+C 0x8959 +0x0D angulo: 0x28, recto
+C 0x895e avanza_volante2: Hasta dos puntos menos
+C 0x8960 cambia el signo
+C 0x8962 entre 8
+C 0x8966 0 a 7
+C 0x896b avanza_suma: A la posicion
+C 0x8972 avanza_fila: ¿Ha cambiado de fila?
+C 0x897c cambia de registros
+C 0x897d gasta_neumatico: Lo de cada fila
+C 0x8980 HL, la ficha
+C 0x8983 +0x2F filas que quedan del tramo
+C 0x8987 fila_tramo: Hace falta otro tramo
+C 0x8989 +0x2F filas que quedan del tramo
+C 0x898c fila_ultima: Era la ultima del tramo
+C 0x898e +0x30 filas a la vista (bajo)
+C 0x8991 +0x32 X de las filas (bajo)
+C 0x8994 cambia de registros
+C 0x8999 +0x30 filas a la vista (bajo)
+C 0x89aa +0x32 X de las filas (bajo)
+C 0x89ad copia
+C 0x89b1 +0x30 filas a la vista (bajo)
+C 0x89b6 +0x32 X de las filas (bajo)
+C 0x89b9 cambia de registros
+C 0x89bb +0x2D tramo: puntero (bajo)
+C 0x89be +0x2E tramo: puntero (alto)
+C 0x89c1 tramo_lee: El tramo siguiente del circuito
+C 0x89c4 DE, la ficha
+C 0x89cb fila_equis: Todas sus filas con la misma X
+C 0x89cf +0x32 X de las filas (bajo)
+C 0x89d9 +0x2F filas que quedan del tramo
+C 0x89dc copia
+C 0x89e0 +0x30 filas a la vista (bajo)
+C 0x89e3 cambia de registros
+C 0x89e5 guarda A
+C 0x89e6 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x89ea circuito_de3: Tal cual
+C 0x89ee circuito_de3: Tal cual
+C 0x89f0 guarda A
+C 0x89f4 HL + A
+C 0x89f6 circuito_de2: Por el calendario
+C 0x89fb guarda A
+C 0x8a0d circuito_de: Que circuito es la carrera A
+C 0x8a10 x2
+C 0x8a14 HL + A
+C 0x8a16 distancias2: La posicion partida por ocho
+C 0x8a19 HL, de la tabla
+C 0x8a1d +0x2A posicion (bajo)
+C 0x8a20 +0x2B posicion (alto)
+C 0x8a23 DE entre 64
+C 0x8ae4 0xD002 carrera, 0 a 15
+C 0x8ae7 distancias_de: Las distancias de la carrera A
+C 0x8aea +0x3C poblacion
+C 0x8aed x2
+C 0x8aee HL + A
+C 0x8af0 falta2: Si ya la ha pasado, 0
+C 0x8af3 HL, de la tabla
+C 0x8af7 sin acarreo
+C 0x8afa cambia DE y HL
+C 0x8b00 0xD069 lista para ordenar: piloto y valor
+C 0x8b0b copia
+C 0x8b0e 0xD069 lista para ordenar: piloto y valor
+C 0x8b16 llegadas_otro: El siguiente
+C 0x8b2b la ficha siguiente
+C 0x8b2c hasta la octava
+C 0x8b2f llegadas_uno: Uno
+C 0x8b36 0xD069 lista para ordenar: piloto y valor
+C 0x8b3c llegadas_ordena2: Hasta que no cambie nada
+C 0x8b3e cambia de registros
+C 0x8b3f +0x01 valor (bajo)
+C 0x8b42 +0x02 valor (alto)
+C 0x8b45 +0x04 el siguiente: valor (bajo)
+C 0x8b48 +0x05 el siguiente: valor (alto)
+C 0x8b4e sin acarreo
+C 0x8b51 llegadas_pareja2: La siguiente
+C 0x8b56 +0x02 valor (alto)
+C 0x8b59 +0x04 el siguiente: valor (bajo)
+C 0x8b5c +0x05 el siguiente: valor (alto)
+C 0x8b5f +0x00 piloto
+C 0x8b62 +0x03 el siguiente: piloto
+C 0x8b65 +0x00 piloto
+C 0x8b68 +0x03 el siguiente: piloto
+C 0x8b71 cambia de registros
+C 0x8b72 llegadas_pareja: Una pareja
+C 0x8b76 llegadas_ordena: Los ordena de mayor a menor, por parejas
+C 0x8b79 0xD05A la clasificacion: ocho pilotos
+C 0x8b7e 0xD069 lista para ordenar: piloto y valor
+C 0x8b88 llegadas_pon2: Uno
+C 0x8b8b +0x27 circuito
+C 0x8b8e b0B empieza_pista: Paleta, dibujo del recorrido y principio de la lista de tramos
+C 0x8b91 +0x02 puesto de salida
+C 0x8b94 0 a 7
+C 0x8b9b x2
+C 0x8b9d x2
+C 0x8ba0 DE, la ficha
+C 0x8ba8 avanza: Avanza el coche lo que le toca por su velocidad, en dos mitades para n
+C 0x8bac a_parrilla2: Un paso
+C 0x8bb8 0xD00D pagina que se ve
+C 0x8bbb 0xD00E 1: esperando el cambio de pagina
+C 0x8bbe 0xD00F 1: mas de 16 sprites
+C 0x8bc3 0xD010 0x40: que pagina se pinta
+C 0x8bc8 0xD00C 0 o 2: que mitad de los sprites
+C 0x8bce 0x97A1 J1: su sprite
+C 0x8bd1 0x97A5 J2: su sprite
+C 0x8bd6 0x97A2 J1: X del sprite
+C 0x8be1 0xD00A cuenta de cuadros
+C 0x8be7 0xD008 por donde va el trafico
+C 0x8bea 0xC724 J1: piloto
+C 0x8bed 0xC800 J1: piloto, 0 a 23
+C 0x8bf0 0xC725 J2 o marcado: piloto
+C 0x8bf3 0xC900 J2: piloto, 0 a 23
+C 0x8bf9 +0x00 piloto, 0 a 23
+C 0x8bfc puesto_de: En que puesto esta el piloto A
+C 0x8bff 0 a 7
+C 0x8c02 +0x02 puesto de salida
+C 0x8c05 +0x03 puesto de salida, 2
+C 0x8c0a +0x31 filas a la vista (alto)
+C 0x8c0d +0x33 X de las filas (alto)
+C 0x8c10 +0x26 0, recien llegado
+C 0x8c16 +0x2A posicion (bajo)
+C 0x8c19 +0x2B posicion (alto)
+C 0x8c1c +0x2F filas que quedan del tramo
+C 0x8c26 copia
+C 0x8c30 copia
+C 0x8c32 b0B coche_recto: Rectas
+C 0x8c36 +0x29 posicion, fraccion
+C 0x8c39 +0x24 nitro en marcha
+C 0x8c3c +0x07 velocidad (BCD, bajo)
+C 0x8c3f +0x08 velocidad (BCD, alto)
+C 0x8c42 +0x5A dibujo fijo
+C 0x8c45 +0x5B ya ha tocado
+C 0x8c48 +0x05 carroceria entera
+C 0x8c4b +0x28 carroceria
+C 0x8c50 +0x23 nitros
+C 0x8c55 +0x20 gasolina
+C 0x8c5a +0x0D angulo: 0x28, recto
+C 0x8c60 x2
+C 0x8c61 en BCD
+C 0x8c62 x2
+C 0x8c63 en BCD
+C 0x8c65 en BCD
+C 0x8c66 +0x0A maxima (BCD, bajo)
+C 0x8c69 en BCD
+C 0x8c6a pon_ajuste2: Menos 15
+C 0x8c6c +0x0B maxima (BCD, alto)
+C 0x8c71 en BCD
+C 0x8c72 pon_ajuste3: Los otros tres
+C 0x8c74 +0x0B maxima (BCD, alto)
+C 0x8c77 +0x0A maxima (BCD, bajo)
+C 0x8c7d +0x0C paso del volante
+C 0x8c85 x2
+C 0x8c88 +0x10 lo que se gastan los neumaticos
+C 0x8c8d x2
+C 0x8c8f x2
+C 0x8c90 x4
+C 0x8c92 x2
+C 0x8c95 +0x0F lo que dura el nitro
+C 0x8c99 ocho
+C 0x8c9b 0xC800 J1: piloto, 0 a 23
+C 0x8ca0 prepara_ficha: La ficha de un coche, a cero, con su puesto
+C 0x8ca4 la ficha siguiente
+C 0x8ca9 prepara_ocho2: Una
+C 0x8cad 0xD010 0x40: que pagina se pinta
+C 0x8cb0 paneles: Dibujos de la pista y los dos paneles, en una pagina
+C 0x8cb4 0xD010 0x40: que pagina se pinta
+C 0x8cb7 paneles: Dibujos de la pista y los dos paneles, en una pagina
+C 0x8cbb x2
+C 0x8cbc x4
+C 0x8cc0 entre 8
+C 0x8cc3 0 a 7
+C 0x8cc5 barra_panel3: Lo que sobra
+C 0x8cca 3 veces
+C 0x8ccc b48 llena: B veces A en la pagina oculta
+C 0x8cd6 barra_panel2: Una llena
+C 0x8cd9 0 a 7
+C 0x8cde barra_panel5: La escribe
+C 0x8ce0 acarreo
+C 0x8ce1 de bit en bit
+C 0x8ce2 barra_panel4: Bit a bit
+C 0x8ce4 3 veces
+C 0x8ce6 b48 llena: B veces A en la pagina oculta
+C 0x8ced +0x0F lo que dura el nitro
+C 0x8cf2 nitro_sube: Subiendo
+C 0x8cf7 en BCD
+C 0x8d01 nitro_sube2: 10 mas, en BCD
+C 0x8d06 en BCD
+C 0x8d14 cambia DE y HL
+C 0x8d15 sin acarreo
+C 0x8d18 acelera2: La suma
+C 0x8d1a cambia DE y HL
+C 0x8d1f en BCD
+C 0x8d20 acelera_tope: El tope depende del motor
+C 0x8d24 +0x34 desgaste del motor
+C 0x8d29 acelera_tope2: Sano
+C 0x8d30 acelera_tope3: Si llega al tope, a veces gasta motor
+C 0x8d35 acelera_tope3: Si llega al tope, a veces gasta motor
+C 0x8d3c cambia DE y HL
+C 0x8d41 acelera_pon: La nueva velocidad
+C 0x8d45 gasta_motor_azar: Una de cada 16 veces
+C 0x8d48 cambia DE y HL
+C 0x8d4f b0B volante_loco: Lo que hace el volante
+C 0x8d52 +0x0D angulo: 0x28, recto
+C 0x8d55 de bit en bit
+C 0x8d56 volante_izq: A la izquierda
+C 0x8d5a volante_recto: Sin tocar
+C 0x8d5c b0B coche_der: Ruedas a la derecha
+C 0x8d63 volante_der: A la derecha
+C 0x8d68 volante_der: A la derecha
+C 0x8d6d volante_der: A la derecha
+C 0x8d70 +0x0C paso del volante
+C 0x8d74 volante_guarda: El angulo
+C 0x8d76 volante_pon: Parado no se mueve de lado
+C 0x8d7a volante_recto: Sin tocar
+C 0x8d7c b0B coche_izq: A la izquierda
+C 0x8d81 volante_izq2: Resta
+C 0x8d87 volante_izq2: Resta
+C 0x8d8c volante_izq2: Resta
+C 0x8d8f +0x0C paso del volante
+C 0x8d94 volante_guarda: El angulo
+C 0x8d96 0xD000 velocidad del que toca
+C 0x8d9b ¿DE = 0?
+C 0x8d9d volante_pon3: La X
+C 0x8d9f +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x8da3 volante_pon3: La X
+C 0x8da5 +0x0D angulo: 0x28, recto
+C 0x8da9 volante_guarda: El angulo
+C 0x8dad volante_pon2: Parado, de punto en punto
+C 0x8db0 volante_guarda: El angulo
+C 0x8db3 volante_guarda: El angulo
+C 0x8db7 +0x0D angulo: 0x28, recto
+C 0x8dbd volante_guarda2: Lo guarda
+C 0x8dbf b0B coche_recto: Rectas
+C 0x8dc3 ¿recto?
+C 0x8dc5 volante_centro: Vuelve al centro
+C 0x8dc7 volante_guarda: El angulo
+C 0x8dcb volante_guarda2: Lo guarda
+C 0x8dcd b0B sprites: Prepara la lista de los que se ven en las dos ventanas y la sube
+C 0x8dd0 VRAM 0x0688
+C 0x8dd3 rotulo_tramo: La poblacion por la que se pasa
+C 0x8dd6 b0B ventana1: La del jugador 1, en la columna 20
+C 0x8dd9 VRAM 0x0F88
+C 0x8ddc rotulo_tramo: La poblacion por la que se pasa
+C 0x8ddf b0B ventana2: La del otro, en la columna 0
+C 0x8de2 de 0x5B70
+C 0x8de5 VRAM 0x02F0
+C 0x8de8 16 bytes
+C 0x8dea b48 sube_b: B bytes de DE a la pagina oculta
+C 0x8ded VRAM 0x22F0
+C 0x8df0 16 bytes
+C 0x8df2 b48 sube_b: B bytes de DE a la pagina oculta
+C 0x8df8 semaforo_pon: Las dos casillas
+C 0x8dfe semaforo_pon: Las dos casillas
+C 0x8e01 b48 ensena: Cambia de pagina en el proximo cuadro y espera a que pase
+C 0x8e04 espera16: Dieciseis esperas
+C 0x8e07 espera16: Dieciseis esperas
+C 0x8e0a de 0x5B70
+C 0x8e0d VRAM 0x02F0
+C 0x8e10 16 bytes
+C 0x8e12 b48 sube_b: B bytes de DE a la pagina oculta
+C 0x8e15 de 0x5B90
+C 0x8e18 VRAM 0x22F0
+C 0x8e1b 16 bytes
+C 0x8e1d b48 sube_b: B bytes de DE a la pagina oculta
+C 0x8e23 semaforo_pon: Las dos casillas
+C 0x8e29 semaforo_pon: Las dos casillas
+C 0x8e2c b0B ventana1: La del jugador 1, en la columna 20
+C 0x8e2f b0B ventana2: La del otro, en la columna 0
+C 0x8e34 b03 s_toca: Musica A en el proximo cuadro
+C 0x8e37 b48 ensena: Cambia de pagina en el proximo cuadro y espera a que pase
+C 0x8e3a espera16: Dieciseis esperas
+C 0x8e3d b0B ventana1: La del jugador 1, en la columna 20
+C 0x8e40 b0B ventana2: La del otro, en la columna 0
+C 0x8e43 de 0x5BA0
+C 0x8e46 VRAM 0x22F0
+C 0x8e49 16 bytes
+C 0x8e4b b48 sube_b: B bytes de DE a la pagina oculta
+C 0x8e50 b03 s_toca: Musica A en el proximo cuadro
+C 0x8e53 b48 ensena: Cambia de pagina en el proximo cuadro y espera a que pase
+C 0x8e57 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x8e5c a la VRAM
+C 0x8e5f a la VRAM
+C 0x8e6d en BCD
+C 0x8e6f piensa2: Acelera
+C 0x8e72 sin acarreo
+C 0x8e75 piensa3: Hacia donde ir
+C 0x8e79 guarda A
+C 0x8e7a b0B timon: B
+C 0x8e7d +0x3F tipo de fila que pisa
+C 0x8e82 piensa_sin: Sin frenar
+C 0x8e86 piensa_sin: Sin frenar
+C 0x8e88 ¿la barra?
+C 0x8e8a piensa_freno: Si va a mas de 200, frena
+C 0x8e8e piensa_freno: Si va a mas de 200, frena
+C 0x8e90 guarda A
+C 0x8e93 +0x08 velocidad (BCD, alto)
+C 0x8e99 piensa_sin: Sin frenar
+C 0x8e9b guarda A
+C 0x8ea2 +0x07 velocidad (BCD, bajo)
+C 0x8ea5 +0x08 velocidad (BCD, alto)
+C 0x8ea8 resta_bcd: HL menos B, en BCD y sin bajar de 0
+C 0x8eab +0x07 velocidad (BCD, bajo)
+C 0x8eae +0x08 velocidad (BCD, alto)
+C 0x8eb4 frena_b: B km/h menos
+C 0x8eb8 en BCD
+C 0x8ebc resta_bcd2: Ajusta
+C 0x8ebf en BCD
+C 0x8ec2 ¿el final?
+C 0x8ecc espera: Una vuelta de tiempo
+C 0x8ecf espera16_b: Una
+C 0x8ed8 lo que va pegado a la llamada
+C 0x8ed9 lo que va pegado a la llamada
+C 0x8eda espera_c2: Tiempo
+C 0x8edd espera_c2: Tiempo
+C 0x8ee4 espera_c: C veces 256
+C 0x8ee7 en BCD
+C 0x8ee9 en BCD
+C 0x8eea velocimetro2: Las tres casillas
+C 0x8eee cambia DE y HL
+C 0x8ef1 guarda A
+C 0x8ef2 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x8ef5 guarda A
+C 0x8ef6 a la VRAM
+C 0x8ef9 los bits de arriba
+C 0x8efb los bits de arriba
+C 0x8efd 0 a 15
+C 0x8f00 a la VRAM
+C 0x8f03 0 a 15
+C 0x8f06 a la VRAM
+C 0x8f09 cambia DE y HL
+C 0x8f11 gasolina: La barra
+C 0x8f18 entre 4
+C 0x8f1a 0 a 31
+C 0x8f1c unos: Tantos unos como diga A, repartidos en B, C, D y E
+C 0x8f20 7 veces
+C 0x8f22 b48 llena: B veces A en la pagina oculta
+C 0x8f2a 7 veces
+C 0x8f2c b48 llena: B veces A en la pagina oculta
+C 0x8f34 7 veces
+C 0x8f36 b48 llena: B veces A en la pagina oculta
+C 0x8f3e 7 veces
+C 0x8f40 b48 llena: B veces A en la pagina oculta
+C 0x8f44 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x8f4b nada que hacer
+C 0x8f4d +0x08 velocidad (BCD, alto)
+C 0x8f52 gasta_uno: Un punto menos
+C 0x8f5d acarreo
+C 0x8f5f 0xC807 J1: velocidad (BCD, bajo)
+C 0x8f62 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x8f67 piensa: Acelera si no ha llegado al tope de lo que falta por alcanzar
+C 0x8f6a b02 r_mando1: Jugador 1 por el mando 1
+C 0x8f6f b02 r_teclas1: Jugador 1 por el teclado
+C 0x8f75 b02 r_mando2: Jugador 2 por el mando 2
+C 0x8f7a b02 r_teclas2: Jugador 2 por el teclado
+C 0x8f86 b48 descomprime_c: Un dibujo comprimido a la pagina oculta
+C 0x8f8f b48 descomprime_c: Un dibujo comprimido a la pagina oculta
+C 0x8f98 b48 descomprime_c: Un dibujo comprimido a la pagina oculta
+C 0x8fa1 b48 descomprime_c: Un dibujo comprimido a la pagina oculta
+C 0x8faa b48 descomprime_c: Un dibujo comprimido a la pagina oculta
+C 0x8fb3 b48 descomprime_c: Un dibujo comprimido a la pagina oculta
+C 0x8fb9 32 veces
+C 0x8fbc b48 llena: B veces A en la pagina oculta
+C 0x8fc7 ocho
+C 0x8fc9 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x8fcc 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x8fd0 paneles_casilla2: Hay
+C 0x8fd3 ¿fin de linea?
+C 0x8fd5 paneles_casilla2: Hay
+C 0x8fdb paneles_casilla3: La escribe
+C 0x8fdf paneles_casilla3: La escribe
+C 0x8fe3 a la VRAM
+C 0x8fe5 paneles_casilla: En TESTING no hay segundo panel
+C 0x8fe9 HL + A
+C 0x8feb paneles_fila2: La siguiente
+C 0x8fef paneles_fila: Las 24 filas de ocho casillas del centro
+C 0x8ff2 0xD01A ventana: 0 la 1, 3 la 2
+C 0x8ff8 rellena_colores: Las series de colores del panel
+C 0x8ffd 0xD01A ventana: 0 la 1, 3 la 2
+C 0x9003 rellena_colores: Las series de colores del panel
+C 0x9006 0xC828 J1: carroceria
+C 0x900c cambia de registros
+C 0x9010 carroceria: La barra de la carroceria
+C 0x9013 0xC928 J2: carroceria
+C 0x9019 cambia de registros
+C 0x901d carroceria: La barra de la carroceria
+C 0x9020 0xC827 J1: circuito
+C 0x9026 rotulo: El nombre del circuito, letra a letra, con dibujos propios
+C 0x9029 0xC927 J2: circuito
+C 0x902f rotulo: El nombre del circuito, letra a letra, con dibujos propios
+C 0x9032 b0B sprites: Prepara la lista de los que se ven en las dos ventanas y la sube
+C 0x9035 gasolina_llena: Y en el de arriba
+C 0x9038 0xC807 J1: velocidad (BCD, bajo)
+C 0x9040 velocimetro: La velocidad de HL, tres cifras
+C 0x9043 desgaste1_b: Motor y neumaticos
+C 0x9046 0xC823 J1: nitros
+C 0x904c barra_panel: Una barra de cuatro casillas
+C 0x904f 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x9053 paneles_uno: Sin el segundo
+C 0x9055 gasolina_llena2: El deposito lleno en el panel de abajo
+C 0x9058 0xC923 J2: nitros
+C 0x905e barra_panel: Una barra de cuatro casillas
+C 0x9061 0xC907 J2: velocidad (BCD, bajo)
+C 0x9069 velocimetro: La velocidad de HL, tres cifras
+C 0x9070 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x9077 b48 llena_bc: BC veces A
+C 0x907d b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x9085 b48 llena_bc: BC veces A
+C 0x9089 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x908e nombre_de1: ¿El jugador 1?
+C 0x9090 0xC900 J2: piloto, 0 a 23
+C 0x9094 0xC718 J2: nombre
+C 0x9097 nombre_de2: Doce letras
+C 0x9099 0xC800 J1: piloto, 0 a 23
+C 0x909d nombre_de3: De la lista
+C 0x909f 0xC70C J1: nombre, 12 letras
+C 0x90a2 doce
+C 0x90a4 letras_b: B letras
+C 0x90a9 piloto: El piloto A de los 24
+C 0x90ad 0xC079 los pilotos
+C 0x90b2 piloto4: Lo escribe
+C 0x90b7 DE + A
+C 0x90b9 piloto3: El siguiente
+C 0x90bc piloto2: Seis letras cada uno
+C 0x90c0 letra_c: Una letra
+C 0x90c3 letras_b: B letras
+C 0x90c8 b48 a_hiragana_c: Cambia katakana e hiragana, menos la raya y los dakuten
+C 0x90cb dakuten
+C 0x90cd letra_c2: Una fila mas arriba
+C 0x90cf circulito
+C 0x90d1 letra_c4: Una normal
+C 0x90d4 guarda A
+C 0x90d9 letra_c3: La escribe
+C 0x90dc b48 vram_alta: Escritura en los 64 KB de arriba
+C 0x90df guarda A
+C 0x90e4 b48 vram_alta: Escritura en los 64 KB de arriba
+C 0x90e8 a la VRAM
+C 0x90ee nada que hacer
+C 0x90f3 serie_ff2: Una
+C 0x90f5 serie_ff2: Una
+C 0x90fb serie_ff: Se salta A series acabadas en 0xFF
+C 0x90fe 0xD0A3 boxes: casilla
+C 0x9103 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x9108 boxes_texto3: Fin
+C 0x910b a la VRAM
+C 0x910e boxes_texto2: Una casilla
+C 0x9117 rellena_colores2: Y las casillas de la mediana
+C 0x911e cambia DE y HL
+C 0x911f b48 llena_tercios: El mismo byte en los tres
+C 0x9122 cambia DE y HL
+C 0x9123 rellena_colores: Las series de colores del panel
+C 0x912b ocho
+C 0x912d b48 sube_tercios: Los mismos dibujos en los tres tercios
+C 0x9171 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x9177 a la VRAM
+C 0x917a boxes_fondo3: Doce casillas
+C 0x917e boxes_fondo2: Una fila
+C 0x9185 boxes_texto: Escribe la serie A
+C 0x9190 boxes_texto: Escribe la serie A
+C 0x9194 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x919a boxes_marca: La marca
+C 0x91a1 sin acarreo
+C 0x91a4 boxes_lista2: Uno
+C 0x91a8 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x91ae a la VRAM
+C 0x91b8 120 veces
+C 0x91bc b48 llena: B veces A en la pagina oculta
+C 0x91eb texto_circuito: HL, el texto del circuito A
+C 0x91f2 rotulo_pinta: Una letra, a hiragana
+C 0x91fa rotulo_letra: Una
+C 0x91ff x2
+C 0x9200 HL + A
+C 0x9202 texto_circuito2: El puntero
+C 0x9205 HL, de la tabla
+C 0x920c 48 veces
+C 0x920f b48 llena: B veces A en la pagina oculta
+C 0x9212 +0x27 circuito
+C 0x9215 texto_circuito: HL, el texto del circuito A
+C 0x921a salta_nombres: Se salta B nombres
+C 0x9221 +0x3C poblacion
+C 0x9226 rotulo_meta: Al final, "GOAL"
+C 0x9229 salta_nombres: Se salta B nombres
+C 0x922c rotulo_letra: Una
+C 0x9231 rotulo_letra: Una
+C 0x923c salta_nombres2: Letra a letra
+C 0x923e salta_nombres2: Letra a letra
+C 0x9241 b48 a_hiragana_c: Cambia katakana e hiragana, menos la raya y los dakuten
+C 0x9245 circulito
+C 0x9247 rotulo_pinta2: El dakuten se pinta encima de la letra anterior
+C 0x924c rotulo_pinta3: Sus ocho lineas
+C 0x924e dakuten
+C 0x9250 rotulo_pinta4: Segun la letra que lleve debajo
+C 0x9252 letra_vram: Lee el dibujo de una letra de la VRAM
+C 0x9255 0xD052 una letra, 8 bytes
+C 0x9258 sube_letra: Lo escribe
+C 0x9263 rotulo_pinta5: La `shi` lleva el suyo mas a la derecha
+C 0x9268 rotulo_pinta3: Sus ocho lineas
+C 0x9271 rotulo_pinta3: Sus ocho lineas
+C 0x928b HL = A
+C 0x928e x2
+C 0x928f x4
+C 0x9290 x8
+C 0x9291 ocho
+C 0x9293 b48 vram_lee_alta: Lectura de los 64 KB de arriba
+C 0x9296 0xD052 una letra, 8 bytes
+C 0x9299 de la VRAM
+C 0x929d letra_vram2: Una linea
+C 0x92a0 cambia DE y HL
+C 0x92a1 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x92a4 cambia DE y HL
+C 0x92a5 ocho
+C 0x92a9 a la VRAM
+C 0x92ab sube_letra2: Una linea
+C 0x92af cambia de registros
+C 0x92b0 unos: Tantos unos como diga A, repartidos en B, C, D y E
+C 0x92b5 5 veces
+C 0x92b7 b48 llena: B veces A en la pagina oculta
+C 0x92bf 5 veces
+C 0x92c1 b48 llena: B veces A en la pagina oculta
+C 0x92c9 5 veces
+C 0x92cb b48 llena: B veces A en la pagina oculta
+C 0x92d3 5 veces
+C 0x92d5 b48 llena: B veces A en la pagina oculta
+C 0x92db carroceria_borde: El borde de cada casilla
+C 0x92df carroceria_borde: El borde de cada casilla
+C 0x92e3 carroceria_borde: El borde de cada casilla
+C 0x92e7 guarda A
+C 0x92e8 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x92eb guarda A
+C 0x92ec a la VRAM
+C 0x92ee tiempo
+C 0x92ef a la VRAM
+C 0x92fd nada que hacer
+C 0x9307 acarreo
+C 0x9310 acarreo
+C 0x931a unos2: Uno
+C 0x931d 0xC836 J1: desgaste de los frenos
+C 0x9320 VRAM 0x2E75
+C 0x9323 luz: Una
+C 0x9326 0xC834 J1: desgaste del motor
+C 0x9329 VRAM 0x2E5D
+C 0x932c luz: Una
+C 0x932f 0xC835 J1: desgaste de los neumaticos
+C 0x9332 VRAM 0x2E65
+C 0x9336 luz: Una
+C 0x933a VRAM 0x2E6D
+C 0x933d luz: Una
+C 0x9340 b0B pierde_control: Con los neumaticos muy gastados
+C 0x9344 0xC936 J2: desgaste de los frenos
+C 0x9347 VRAM 0x3775
+C 0x934a luz: Una
+C 0x934d 0xC935 J2: desgaste de los neumaticos
+C 0x9350 VRAM 0x3765
+C 0x9354 luz: Una
+C 0x9358 VRAM 0x376D
+C 0x935b luz: Una
+C 0x935e b0B pierde_control: Con los neumaticos muy gastados
+C 0x9361 0xC934 J2: desgaste del motor
+C 0x9364 VRAM 0x375D
+C 0x9367 luz: Una
+C 0x936b los bits de arriba
+C 0x936d 0 a 3
+C 0x9372 HL + A
+C 0x9374 luz2: La escribe
+C 0x9378 cambia DE y HL
+C 0x9379 3 veces
+C 0x937b b48 llena: B veces A en la pagina oculta
+C 0x937f +0x10 lo que se gastan los neumaticos
+C 0x9382 gasta_neumatico3: Al llegar a 256, uno mas
+C 0x9384 guarda A
+C 0x9386 0xD000 velocidad del que toca
+C 0x9393 gasta_derrape2: Suma
+C 0x9395 guarda A
+C 0x9398 guarda A
+C 0x939a gasta_neumatico2: Lo que toque
+C 0x939d gasta_neumatico4: Hasta 0xC0
+C 0x93a2 +0x47 neumaticos: fraccion
+C 0x93a5 +0x47 neumaticos: fraccion
+C 0x93a9 +0x35 desgaste de los neumaticos
+C 0x93ad ¿192?
+C 0x93b0 +0x35 desgaste de los neumaticos
+C 0x93b4 azar63: Azar de 0 a 63
+C 0x93b7 0 a 15
+C 0x93ba +0x63 motor que no se gasta
+C 0x93bf +0x34 desgaste del motor
+C 0x93c3 ¿192?
+C 0x93c6 +0x34 desgaste del motor
+C 0x93ca azar63: Azar de 0 a 63
+C 0x93cd 0 a 3
+C 0x93d0 +0x36 desgaste de los frenos
+C 0x93d4 ¿192?
+C 0x93d6 frenos_rotos: Rotos
+C 0x93d8 +0x36 desgaste de los frenos
+C 0x93dc +0x5D frenos rotos
+C 0x93ed b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x93f0 0xC82A J1: posicion (bajo)
+C 0x93f4 guarda A
+C 0x93f7 guarda A
+C 0x93fc cambia DE y HL
+C 0x93ff puesto3: El siguiente
+C 0x9402 cambia DE y HL
+C 0x9405 guarda A
+C 0x9407 puesto2: Uno
+C 0x9409 guarda A
+C 0x940a a cifra del panel
+C 0x940c a la VRAM
+C 0x9412 b48 pon_pagina: Las siete parejas de la pagina A
+C 0x9415 b48 borra_letras: La pantalla de la parrilla, a espacios
+C 0x941a 0xD4F4 0x20: hiragana; 0: tal cual
+C 0x941d 0xD002 carrera, 0 a 15
+C 0x9420 circuito_de: Que circuito es la carrera A
+C 0x9423 texto_circuito_de: DE, el texto del circuito
+C 0x9429 escribe: Hasta la barra, un 0 o un codigo
+C 0x942d rotulo 18
+C 0x942f rotulo_c: El rotulo A de los de b0B
+C 0x943b 0xD4F4 0x20: hiragana; 0: tal cual
+C 0x943e escribe: Hasta la barra, un 0 o un codigo
+C 0x9442 rotulo 19
+C 0x9444 rotulo_c: El rotulo A de los de b0B
+C 0x9453 escribe: Hasta la barra, un 0 o un codigo
+C 0x945a HL + A
+C 0x945c parrilla_pits2: La siguiente
+C 0x945f parrilla_pits: Las de en medio
+C 0x9463 escribe: Hasta la barra, un 0 o un codigo
+C 0x9467 0xD4F4 0x20: hiragana; 0: tal cual
+C 0x946d rotulo 16
+C 0x946f rotulo_c: El rotulo A de los de b0B
+C 0x9475 rotulo 17
+C 0x9477 rotulo_c: El rotulo A de los de b0B
+C 0x947a 0xD002 carrera, 0 a 15
+C 0x947d rotulo_c: El rotulo A de los de b0B
+C 0x9483 rotulo 20
+C 0x9485 rotulo_c: El rotulo A de los de b0B
+C 0x948b ocho
+C 0x9491 rotulo_c: El rotulo A de los de b0B
+C 0x9498 sin acarreo
+C 0x949c parrilla_numeros: Del 1 al 8
+C 0x94a7 piloto_en: Que piloto hay en el puesto A
+C 0x94ab nombre_de: El nombre del piloto C
+C 0x94b1 HL + A
+C 0x94b3 parrilla_pilotos2: El siguiente
+C 0x94b8 parrilla_pilotos: Los ocho
+C 0x94bc 0xD4F4 0x20: hiragana; 0: tal cual
+C 0x94bf b48 enciende: La enciende
+C 0x94c3 cambia DE y HL
+C 0x94c4 texto_circuito: HL, el texto del circuito A
+C 0x94c7 cambia DE y HL
+C 0x94cd escribe: Hasta la barra, un 0 o un codigo
+C 0x94d2 ¿la barra?
+C 0x94d4 rotulo_c3: Ya
+C 0x94d8 rotulo_c2: Los de antes
+C 0x94da rotulo_c2: Los de antes
+C 0x94de nada que hacer
+C 0x94df ¿la barra?
+C 0x94e5 letra_c: Una letra
+C 0x94e8 escribe: Hasta la barra, un 0 o un codigo
+C 0x94ec 0xD023 semilla del azar
+C 0x94f1 azar
+C 0x94f6 azar_c3: Y guarda
+C 0x94f8 de bit en bit
+C 0x94f9 azar_c2: Parte por dos hasta que quepa
+C 0x94fb 0xD023 semilla del azar
+C 0x9502 0xD05A la clasificacion: ocho pilotos
+C 0x9506 puesto_de3: En A
+C 0x950a puesto_de2: Lo busca
+C 0x950e 0xD05A la clasificacion: ocho pilotos
+C 0x9517 0xD023 semilla del azar
+C 0x951d azar
+C 0x9524 azar63_b: Lo guarda
+C 0x9527 0xD023 semilla del azar
+C 0x952c 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x9531 espera16: Dieciseis esperas
+C 0x9534 mando_carrera: El mando del jugador 1
+C 0x9538 espera_boton: Espera a que aprieten
+C 0x9545 formas_de3: Desde 4000
+C 0x9549 formas_de2: Uno mas
+C 0x955f colores_de3: Desde 4B00
+C 0x9563 colores_de2: Uno mas
+C 0x9571 +0x00 piloto, 0 a 23
+C 0x9574 +0x12 su ficha
+C 0x957a x2
+C 0x957b HL + A
+C 0x957d ficha_piloto2: La maxima
+C 0x9581 +0x0A maxima (BCD, bajo)
+C 0x9586 +0x0B maxima (BCD, alto)
+C 0x958c x2
+C 0x958d HL + A
+C 0x958f ficha_piloto3: La del cambio
+C 0x9593 +0x60 velocidad del cambio (bajo)
+C 0x9598 +0x61 velocidad del cambio (alto)
+C 0x959b +0x00 piloto, 0 a 23
+C 0x95a1 HL + A
+C 0x95a3 ficha_piloto4: Aceleracion y sitio de la pista
+C 0x95a7 0 a 15
+C 0x95a9 +0x09 aceleracion
+C 0x95ad los cuatro bits de arriba
+C 0x95af entre 4
+C 0x95b3 +0x5F lado al que va
+C 0x95b6 +0x00 piloto, 0 a 23
+C 0x95bc HL + A
+C 0x95be ficha_piloto5: La otra aceleracion
+C 0x95c2 +0x62 aceleracion en corto
+C 0x95c5 +0x00 piloto, 0 a 23
+C 0x95cd HL + A
+C 0x95cf ficha_piloto6: Puntero a los cuatro numeros del equipo
+C 0x95d8 ficha_piloto7: GAS.C, cuanto dura un punto de gasolina
+C 0x95dd +0x21 gasolina: cuenta
+C 0x95e0 +0x22 gasolina: consumo
+C 0x95e7 entre 4
+C 0x95e9 0 a 15
+C 0x95ef +0x04 lo que tarda en boxes
+C 0x95f4 entre 8
+C 0x95f9 +0x05 carroceria entera
+C 0x95fe +0x0C paso del volante
+C 0x9601 +0x00 piloto, 0 a 23
+C 0x9604 puesto_de: En que puesto esta el piloto A
+C 0x9607 +0x02 puesto de salida
+C 0x960a equis_parrilla: Pares a un lado e impares al otro
+C 0x960d +0x11 X en la pista
+C 0x9821 +0x5B ya ha tocado
+C 0x9825 golpe_lado: Hacia donde sale
+C 0x9828 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x982f +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x9834 +0x3E cuadros que le quedan
+C 0x983b golpe_fin: Sin carroceria
+C 0x983e +0x28 carroceria
+C 0x9841 golpe_fin: Sin carroceria
+C 0x9844 azar_c: Azar por debajo de B, con el registro R. Nadie la llama desde aqui
+C 0x9849 +0x36 desgaste de los frenos
+C 0x984e ¿192?
+C 0x9850 golpe_frenos: Frenos rotos
+C 0x9852 +0x36 desgaste de los frenos
+C 0x9856 +0x5D frenos rotos
+C 0x985b +0x51 fuera de carrera
+C 0x985f +0x3F tipo de fila que pisa
+C 0x9865 HL + A
+C 0x9867 golpe_lado2: El centro de la pista, segun la fila
+C 0x9871 0 a 15
+C 0x9875 +0x40 X de esa fila
+C 0x987a x2
+C 0x987b x4
+C 0x987c x8
+C 0x987f +0x11 X en la pista
+C 0x9883 golpe_lado3: A la derecha
+C 0x9887 +0x43 mando
+C 0x988d +0x43 mando
+C 0x9892 b0B aparta_cuenta: 1
+C 0x9896 boxes_entra: 2
+C 0x989a boxes_sitio: 3
+C 0x989e boxes_aparca: 4
+C 0x98a2 boxes_recto: 5
+C 0x98a6 boxes_para: 6
+C 0x98aa boxes_gasolina: 7
+C 0x98ae boxes_carroceria: 8
+C 0x98b2 boxes_motor: 9
+C 0x98b6 boxes_neumaticos: 10
+C 0x98ba boxes_frenos: 11
+C 0x98be boxes_nitro: 12
+C 0x98c2 boxes_acaba: Quita la lista
+C 0x98c8 rellena_colores: Las series de colores del panel
+C 0x98cc +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x98d3 rellena_colores: Las series de colores del panel
+C 0x98d6 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x98da boxes_carril: Hacia donde queda el carril
+C 0x98de +0x24 nitro en marcha
+C 0x98e1 +0x40 X de esa fila
+C 0x98e7 +0x11 X en la pista
+C 0x98ea entre 8
+C 0x98ed 0 a 31
+C 0x98f0 boxes_entra2: Ya esta dentro
+C 0x98f5 +0x43 mando
+C 0x98f9 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x98ff +0x43 mando
+C 0x9903 boxes_freno: Por el carril no se pasa del limite de 979F
+C 0x9909 +0x3F tipo de fila que pisa
+C 0x990e HL + A
+C 0x9910 boxes_carril2: Segun la fila
+C 0x9914 +0x40 X de esa fila
+C 0x9919 0xD019 ventana: X
+C 0x991c entre 8
+C 0x991f 0 a 31
+C 0x9927 boxes_freno: Por el carril no se pasa del limite de 979F
+C 0x992b +0x43 mando
+C 0x992e +0x2A posicion (bajo)
+C 0x9931 +0x2B posicion (alto)
+C 0x9934 +0x41 final del area (bajo)
+C 0x9937 +0x42 final del area (alto)
+C 0x993a sin acarreo
+C 0x993e +0x03 puesto de salida, 2
+C 0x9942 boxes_sitio2: Ha llegado
+C 0x9944 x2
+C 0x9945 x4
+C 0x9946 x8
+C 0x9947 x2
+C 0x9948 x4
+C 0x994b +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x9950 +0x43 mando
+C 0x9955 +0x3E cuadros que le quedan
+C 0x9959 0xD000 velocidad del que toca
+C 0x995f sin acarreo
+C 0x9962 boxes_aparca2: A 80 como mucho
+C 0x9964 0xD000 velocidad del que toca
+C 0x9968 +0x40 X de esa fila
+C 0x996d boxes_aparca3: Hacia la izquierda
+C 0x9971 0xD019 ventana: X
+C 0x9974 entre 8
+C 0x9977 0 a 31
+C 0x997a boxes_aparca5: Recto
+C 0x997e +0x43 mando
+C 0x9981 +0x3E cuadros que le quedan
+C 0x9985 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x998a boxes_aparca4: Ocho cuadros
+C 0x998c +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x9993 +0x0D angulo: 0x28, recto
+C 0x9997 +0x43 mando
+C 0x999b +0x11 X en la pista
+C 0x99a0 +0x11 X en la pista
+C 0x99a4 +0x07 velocidad (BCD, bajo)
+C 0x99a7 +0x08 velocidad (BCD, alto)
+C 0x99aa +0x29 posicion, fraccion
+C 0x99ad +0x43 mando
+C 0x99b0 +0x24 nitro en marcha
+C 0x99b3 +0x25 lo que suma el nitro
+C 0x99b8 +0x0D angulo: 0x28, recto
+C 0x99bb +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x99bf +0x20 gasolina
+C 0x99c6 boxes_gasolina2: La guarda
+C 0x99c8 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x99cd +0x20 gasolina
+C 0x99d1 +0x3E cuadros que le quedan
+C 0x99d5 boxes_carroceria2: El plazo
+C 0x99d8 +0x3E cuadros que le quedan
+C 0x99dc +0x04 lo que tarda en boxes
+C 0x99df de bit en bit
+C 0x99e0 0 a 15
+C 0x99e2 +0x3E cuadros que le quedan
+C 0x99e5 +0x28 carroceria
+C 0x99e8 +0x05 carroceria entera
+C 0x99eb boxes_carroceria3: Entera
+C 0x99ee +0x28 carroceria
+C 0x99f2 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x99f6 +0x34 desgaste del motor
+C 0x99fa boxes_motor3: Como nuevo
+C 0x99fe boxes_motor2: Lo guarda
+C 0x9a01 +0x34 desgaste del motor
+C 0x9a05 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x9a08 +0x04 lo que tarda en boxes
+C 0x9a0b +0x3E cuadros que le quedan
+C 0x9a0f +0x35 desgaste de los neumaticos
+C 0x9a12 ¿un espacio?
+C 0x9a14 boxes_neumaticos2: Listos
+C 0x9a16 +0x3E cuadros que le quedan
+C 0x9a1b +0x54 derrape: cuenta
+C 0x9a1e +0x35 desgaste de los neumaticos
+C 0x9a21 +0x04 lo que tarda en boxes
+C 0x9a24 +0x3E cuadros que le quedan
+C 0x9a27 +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x9a2b +0x36 desgaste de los frenos
+C 0x9a2e ¿un espacio?
+C 0x9a30 boxes_frenos2: Listos
+C 0x9a32 +0x3E cuadros que le quedan
+C 0x9a37 +0x36 desgaste de los frenos
+C 0x9a3a +0x5D frenos rotos
+C 0x9a3d +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x9a41 +0x23 nitros
+C 0x9a46 boxes_nitro2: Llenos
+C 0x9a49 +0x23 nitros
+C 0x9a4d +0x3D lo que hace solo: 0 nada, 1 se aparta, 2 a 13 boxes
+C 0x9a53 0xD000 velocidad del que toca
+C 0x9a56 0x979F limite de velocidad en boxes
+C 0x9a5a sin acarreo
+C 0x9a5d boxes_acelera: Y si va despacio, acelera
+C 0x9a62 sin acarreo
+C 0x9a66 32
+C 0x9a69 +0x20 gasolina
+C 0x9a6d boxes_acelera2: Sin gasolina, con el nitro

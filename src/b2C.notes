@@ -1,0 +1,5 @@
+# Modulos 0x2C a 0x37: nadie los lee. Son restos de otro programa, el shogi Kitaihei (棋太平) de S.P.S.
+D 0x8000 0x9800 shogi_img0  Final de otra pantalla de 640 x 400
+D 0x9800 0xA000 shogi_tab0  Tablas de puntos
+F 0x9800 16
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

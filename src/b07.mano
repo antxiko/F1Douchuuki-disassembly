@@ -1,0 +1,134 @@
+# Modulo 0x07: una version mas nueva del motor, con diez voces y efectos. No lo carga nadie, y sus tablas no estan en el disquete
+B 0xA000 ===== EL MOTOR NUEVO =====
+L 0xA000 n_toca  Musica o efecto A
+L 0xA003 n_empieza  A H.TIMI
+L 0xA006 n_fuera  Quita el `jp`
+L 0xA009 n_cuadro  Lo de cada cuadro
+L 0xA00C n_motor  El ruido del motor; aqui el tope es 200 km/h y no 300
+L 0xA00F n_motor_no  Calla un motor
+L 0xA0FF n_toca2  Apunta la musica y la atiende en el acto
+L 0xA11C n_borra  Diez voces, y no siete
+L 0xA18B n_cuadro2  Un cuadro notas y otro envolventes
+L 0xA1C0 n_cuadro3  El turno
+L 0xA1CB n_cuadro4  Envolventes
+L 0xA1CE n_cuadro5  Cambia de turno
+L 0xA1D6 n_cuadro6  Vuelve
+L 0xA1D7 n_calla  Las dos partituras
+L 0xA1F1 n_efecto  Efectos: los numeros positivos, en las voces 7 a 9
+L 0xA21D n_efecto2  Una voz
+L 0xA22A n_musica  Musicas
+L 0xA261 n_voces  Las siete
+L 0xA265 n_voz  Una
+L 0xA272 n_limpia  Sin envolvente
+L 0xA27C n_ritmo  Los tambores
+L 0xA27F n_ritmo2  Un registro
+D 0xA28D 0xA2A2 n_l_ritmo  Registro y valor
+F 0xA28D 2
+L 0xA2A2 n_dos  Dos partituras a la vez: efectos y musica
+L 0xA2B2 n_dos2  La musica
+L 0xA2DB n_efecto_paso  Los efectos, con su propio tempo
+L 0xA300 n_paso  Un paso de la partitura
+L 0xA31C n_nota  La voz; siete mas si es de un efecto
+L 0xA339 n_orden  Una orden
+D 0xA35D 0xA36D n_p_ordenes  Donde guarda su valor cada orden
+F 0xA35D w8
+L 0xA36D n_bucle  Al acabar, vuelve a empezar
+L 0xA374 n_espera  Lo que dura el paso
+L 0xA385 n_tempo  El tempo de la que toque
+L 0xA390 n_tempo2  Lo guarda
+L 0xA3A0 n_instrumento  El instrumento de una voz
+L 0xA3AE n_instrumento2  Con MSX-MUSIC no hace falta mas
+L 0xA3B7 n_valor  Voz y valor
+L 0xA3C7 n_valor2  Lo guarda
+L 0xA3D3 n_ins  Las ordenes del instrumento, de D918: alli hay codigo de 8086
+L 0xA3E7 n_ins_orden  Salta a la que toque
+D 0xA3F8 0xA402 n_p_ins  Cinco: fin, envolvente, vibrato, deslizar y tremolo
+F 0xA3F8 w5
+L 0xA402 n_envolvente  1: envolvente, de D93A
+L 0xA44E n_vibrato  2: vibrato
+L 0xA470 n_desliza  3: deslizar. b03 no la tiene
+L 0xA48A n_tremolo  4: tremolo. Tampoco
+L 0xA4AC n_sin_ins  Ninguno
+L 0xA4C6 n_fin  Se ha acabado
+L 0xA4D9 n_fin2  Una voz de los efectos
+L 0xA4E6 n_fin3  La musica
+L 0xA4F4 n_fin4  Una voz
+L 0xA82C n_deslizar  Deslizar: baja el periodo cada tantos cuadros
+L 0xA848 n_deslizar2  Resta
+L 0xA887 n_tremolos  Tremolo: baja y sube el volumen
+L 0xA8AB n_tremolo_espera  El retraso
+L 0xA8CC n_tremolo_baja  Bajando
+L 0xA8F0 n_tremolo_baja2  Cuenta
+L 0xA90C n_tremolo_sube  Subiendo
+L 0xA931 n_tremolo_sube2  Cuenta
+D 0xA952 0xA95E n_p_efectos  Seis efectos; del segundo al sexto son el mismo
+F 0xA952 w6
+D 0xA95E 0xA980 n_efectos  Las dos partituras: una nota cada una
+D 0xA980 0xAA00 n_hueco  Ceros
+D 0xAA00 0xAA02 p_musicas_7  Donde empieza cada musica
+D 0xAA02 0xBBB8 musica_7_0  La partitura: bits 7 y 6 a 1, orden; si no, voz y nota. C0, espera; FE, fin
+D 0xBBB8 0xC000 cola_7  Detras de la partitura: lo que hubiera en el sector. Nadie lo lee
+B 0xA000 --- copia de b03:A000 ---
+L 0xA012 motor_7  El periodo del PSG es 1200 menos cuatro veces la velocidad: canal A, el jugador 1, y canal B, el otro
+L 0xA04D motor_b_7  El canal B
+L 0xA06B motor_fin_7  Vuelve
+L 0xA06F motor_no_7  Volumen a 0
+L 0xA07D motor_no_b_7  El del canal B
+L 0xA084 motor_no_fin_7  Vuelve
+L 0xA087 de_bcd_7  HL, de BCD a binario
+L 0xA094 de_bcd2_7  Doscientos
+L 0xA09B de_bcd3_7  Trescientos
+L 0xA0A2 de_bcd4_7  Cuatrocientos
+L 0xA0A9 de_bcd_dos_7  Las dos cifras de abajo
+L 0xA0B4 bcd_byte_7  A, de BCD a binario
+L 0xA0C8 por10_7  A por diez
+L 0xA0CE fm_pon_7  Registro D + canal, valor E; guarda copia
+L 0xA0E6 fm_copia_7  Lee la copia
+L 0xA0F7 fm_escribe_7  Registro A, valor E
+L 0xA10B empieza_7  H.TIMI a A1A2
+L 0xA137 fuera_7  H.TIMI a `ret`
+L 0xA142 lee_voz_7  El byte de la voz D508 en la lista HL
+L 0xA14F lee_voz2_7  La palabra
+L 0xA161 pon_voz_7  Guarda el byte
+L 0xA16E pon_voz2_7  Guarda la palabra
+L 0xA17F sube_voz_7  Le suma uno
+L 0xA185 baja_voz_7  Le quita uno
+L 0xA191 cuadro_s2_7  ¿Callar?
+L 0xA4ED fin_musica_7  0xFE: calla, y si hay bucle, desde el principio
+L 0xA500 fin_musica2_7  Vuelve
+L 0xA501 suelta_7  0x3F: silencio
+L 0xA507 calla_voz_7  Suelta la tecla en el MSX-MUSIC, o volumen 0 en el PSG
+L 0xA52D calla_voz_psg_7  En el PSG solo suenan las tres primeras
+L 0xA588 psg_escribe_7  Registro A, valor E
+L 0xA5C4 reinicia_fin_7  Vuelve
+L 0xA5C5 nota_fm_7  Por el MSX-MUSIC: octava y tono de las tablas de D680, tecla e instrumento
+L 0xA693 envolventes_7  Solo sin MSX-MUSIC
+L 0xA759 volumen_pon_7  Lo escribe
+L 0xA82F periodo_pon_7  Escribe el periodo
+L 0xA13F fuera_7_A13F
+L 0xA53B calla_voz_psg_7_A53B
+L 0xA551 calla_voz_psg_7_A551
+L 0xA590 psg_escribe_7_A590
+L 0xA59D psg_escribe_7_A59D
+L 0xA5AA psg_escribe_7_A5AA
+L 0xA5B7 psg_escribe_7_A5B7
+L 0xA62A nota_fm_7_A62A
+L 0xA66A nota_fm_7_A66A
+L 0xA673 nota_fm_7_A673
+L 0xA67C nota_fm_7_A67C
+L 0xA685 nota_fm_7_A685
+L 0xA68C nota_fm_7_A68C
+L 0xA69D envolventes_7_A69D
+L 0xA6B2 envolventes_7_A6B2
+L 0xA6BD envolventes_7_A6BD
+L 0xA6C2 envolventes_7_A6C2
+L 0xA6D7 envolventes_7_A6D7
+L 0xA6E1 envolventes_7_A6E1
+L 0xA70B envolventes_7_A70B
+L 0xA736 envolventes_7_A736
+L 0xA76D volumen_pon_7_A76D
+L 0xA791 volumen_pon_7_A791
+L 0xA7B2 volumen_pon_7_A7B2
+L 0xA7EF volumen_pon_7_A7EF
+L 0xA873 n_deslizar2_A873
+L 0xA94D n_tremolo_sube2_A94D

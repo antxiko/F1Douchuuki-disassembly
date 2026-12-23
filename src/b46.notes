@@ -1,0 +1,9 @@
+# Se copia de 9800 a D680: las tablas de notas del sonido. Desde D818 ya es basura, y el motor nuevo (b07) espera ahi las suyas
+D 0xD680 0xD740 fm_notas  Nota a octava y tono del MSX-MUSIC: dos bytes por nota
+F 0xD680 2
+D 0xD740 0xD758 fm_tonos  Los doce tonos del MSX-MUSIC
+F 0xD740 w12
+D 0xD758 0xD818 psg_notas  Periodo del PSG de cada nota
+F 0xD758 w12
+D 0xD818 0xD9E0 resto_d818  Codigo de 8086 que se quedo en el sector. b07 lee aqui los volumenes (D818), los instrumentos (D918) y las envolventes (D93A): no estan en el disquete
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

@@ -1,0 +1,286 @@
+# Modulo 0x19: la segunda mitad de la estampa 3, y el programa de su pantalla
+L 0x7A00 entrada_e3  Se ha quedado fuera de los puntos del Mundial
+L 0x7A03 entrada2_e3  El aviso de la mitad del campeonato
+L 0x7A06 animo_e3  Un consejo; pero desde la novena carrera, si no va entre los seis primeros, fin de la partida
+L 0x7A40 animo_sigue_e3  Sigue: un consejo
+L 0x7A43 animo_fin_e3  Espera, y vuelve con acarreo
+L 0x7A4B aviso_e3  Tras la octava: a partir de ahora hay que puntuar
+L 0x7A65 fin_partida_e3  GAME OVER en nueve sprites que se mueven
+L 0x7A97 fin_baja_e3  Se separan
+L 0x7A9C fin_baja2_e3  Uno
+L 0x7AA2 fin_baja3_e3  El siguiente
+L 0x7AB2 fin_cruza_e3  Cruzan la pantalla
+L 0x7AB7 fin_cruza2_e3  Uno
+L 0x7B25 fin_abajo_e3  C pasos hacia abajo
+L 0x7B2A fin_abajo2_e3  Uno
+L 0x7B3C fin_arriba_e3  C pasos hacia arriba: cada bote, menos
+L 0x7B41 fin_arriba2_e3  Uno
+L 0x7B53 fin_pinta_e3  Sube los nueve sprites
+L 0x7B8A consejo_e3  Segun la carrera, o al azar
+L 0x7B93 consejo2_e3  Otro numero
+L 0x7B9E consejo3_e3  De cuatro en cuatro
+L 0x7BA4 consejo4_e3  Lo dice
+L 0x7BA8 azar_b_e3  Azar por debajo de B
+L 0x7BB3 azar_b2_e3  Parte por dos
+L 0x7BB9 azar_b3_e3  Lo guarda
+L 0x7D71 di_e3  Un mensaje: el A de la lista
+L 0x7D7F hueco_e3  La rejilla de sprites donde se escriben las letras: DE, el sitio
+L 0x7D8B hueco_fila_e3  Una fila
+L 0x7D9D hueco_fin_e3  Fin de la lista de sprites
+L 0x7DA2 papel_e3  Limpia y prepara el sitio del texto
+L 0x7DB3 papel_borra_e3  Colores de los sprites, y sus dibujos en blanco
+L 0x7DCF mensaje_e3  DE, el mensaje A
+L 0x7DD2 mensaje2_e3  Se salta uno
+L 0x7DDA di_nombre_e3  Las doce letras del nombre
+L 0x7DDC di_nombre2_e3  Una
+L 0x7DE6 di_texto_e3  Hasta un codigo menor de 0x20
+L 0x7DF0 di_gameover_e3  Las letras de GAME OVER, cada una en su sprite
+L 0x7DF3 di_gameover2_e3  Una
+L 0x7DFF di_gameover3_e3  32 bytes mas alla
+L 0x7E0E di_gameover4_e3  Vuelve
+L 0x7E0F di_letra_e3  Letra, fin de linea (0D) o final
+L 0x7E1B di_letra2_e3  Una letra
+L 0x7E28 di_dakuten_e3  El dakuten, 24 bytes antes
+L 0x7E30 di_dakuten2_e3  Lo pinta
+L 0x7E35 di_normal_e3  La pinta y avanza 16 bytes
+L 0x7E3F di_normal2_e3  Vuelve
+L 0x7E40 lee_letra_e3  Lee el dibujo de la letra de la VRAM
+L 0x7E4E lee_letra2_e3  Una linea
+L 0x7E55 pon_letra_e3  La escribe en el dibujo del sprite
+L 0x7E60 pon_letra2_e3  Una linea
+L 0x7E67 fila_sprites_e3  B sprites seguidos, de 16 en 16 puntos
+L 0x7E7B puesto_e3  En que puesto del Mundial va el piloto A
+L 0x7E80 puesto2_e3  Lo busca
+L 0x7E87 puesto3_e3  En A
+L 0x7E89 espera_larga_e3  Una pausa
+L 0x7E8D espera_larga2_e3  Una vuelta
+L 0x7E94 espera_vuelta_e3  Tiempo
+L 0x7E97 espera_vuelta2_e3  256 veces
+L 0x7E99 espera_vuelta3_e3  Tiempo
+L 0x7EA2 llena_v_e3  BC veces A
+L 0x7EAA vram_pag_e3  Escritura en la pagina oculta
+L 0x7EAE vram_pag2_e3  R#14 y la direccion
+L 0x7ED1 vram_abajo_e3  En los 64 KB de abajo
+L 0x7ED5 espera_boton_e3  Una pausa, y espera un boton
+L 0x7ED8 espera_boton2_e3  Mando o teclado
+L 0x7EE5 linea_nueva_e3  A la linea siguiente
+L 0x7EE8 linea_nueva2_e3  Mira en que linea esta
+L 0x7EFB linea_nueva3_e3  Su principio
+L 0x7EFF linea_nueva4_e3  Vuelve
+D 0x7B65 0x7B8A fin_sprites_e3  Los nueve: Y, X, dibujo y color
+D 0x7BBE 0x7D5C textos_e3  Los mensajes
+D 0x7D5C 0x7D66 t_gameover_e3  GAME OVER
+D 0x7D66 0x7D71 textos2_e3  El ultimo mensaje
+D 0x7F01 0x7F15 lineas_e3  Donde empieza cada linea
+D 0x6000 0x7A00 resto_e3b1  Lo que hubiera en el sector. Nadie lo lee
+D 0x7DEF 0x7DF0 resto_e3b2  Lo que hubiera en el sector. Nadie lo lee
+D 0x7DFE 0x7DFF resto_e3b3  Lo que hubiera en el sector. Nadie lo lee
+D 0x7EC5 0x7ED1 resto_e3b4  Lo que hubiera en el sector. Nadie lo lee
+D 0x7F15 0x8000 resto_e3b5  Lo que hubiera en el sector. Nadie lo lee
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x7a00 animo_e3: Un consejo
+C 0x7a03 aviso_e3: Tras la octava
+C 0x7a08 b03 s_toca: Musica A en el proximo cuadro
+C 0x7a0b papel_e3: Limpia y prepara el sitio del texto
+C 0x7a0e 0xC70C J1: nombre, 12 letras
+C 0x7a11 di_nombre_e3: Las doce letras del nombre
+C 0x7a16 di_e3: Un mensaje
+C 0x7a19 0xD002 carrera, 0 a 15
+C 0x7a1e animo_sigue_e3: Sigue
+C 0x7a20 0xD069 lista para ordenar: piloto y valor
+C 0x7a23 0xC800 J1: piloto, 0 a 23
+C 0x7a26 puesto_e3: En que puesto del Mundial va el piloto A
+C 0x7a29 ¿seis?
+C 0x7a2b animo_sigue_e3: Sigue
+C 0x7a2f di_e3: Un mensaje
+C 0x7a32 b48 cambia_pagina: La que se veia pasa a pintarse, y al reves
+C 0x7a35 espera_boton_e3: Una pausa, y espera un boton
+C 0x7a38 fin_partida_e3: GAME OVER en nueve sprites que se mueven
+C 0x7a3b b48 limpia: Una pausa y calla
+C 0x7a40 consejo_e3: Segun la carrera, o al azar
+C 0x7a43 b48 cambia_pagina: La que se veia pasa a pintarse, y al reves
+C 0x7a46 espera_boton_e3: Una pausa, y espera un boton
+C 0x7a49 acarreo
+C 0x7a4d b03 s_toca: Musica A en el proximo cuadro
+C 0x7a50 0xD002 carrera, 0 a 15
+C 0x7a56 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x7a5b papel_e3: Limpia y prepara el sitio del texto
+C 0x7a60 di_e3: Un mensaje
+C 0x7a63 animo_fin_e3: Espera, y vuelve con acarreo
+C 0x7a65 papel_e3: Limpia y prepara el sitio del texto
+C 0x7a68 cambia de registros
+C 0x7a69 0xC800 J1: piloto, 0 a 23
+C 0x7a6c cambia de registros
+C 0x7a6d di_gameover_e3: Las letras de GAME OVER, cada una en su sprite
+C 0x7a70 b48 cambia_pagina: La que se veia pasa a pintarse, y al reves
+C 0x7a73 papel_e3: Limpia y prepara el sitio del texto
+C 0x7a76 cambia de registros
+C 0x7a77 0xC800 J1: piloto, 0 a 23
+C 0x7a7a cambia de registros
+C 0x7a7b di_gameover_e3: Las letras de GAME OVER, cada una en su sprite
+C 0x7a7e b48 cambia_pagina: La que se veia pasa a pintarse, y al reves
+C 0x7a81 b48 sprites_si_c: Enciende los sprites
+C 0x7a8d copia
+C 0x7a8f fin_pinta_e3: Sube los nueve sprites
+C 0x7a9e fin_baja3_e3: El siguiente
+C 0x7aa2 sin acarreo
+C 0x7aa5 fin_baja2_e3: Uno
+C 0x7aa7 fin_pinta_e3: Sube los nueve sprites
+C 0x7aaa espera_vuelta_e3: Tiempo
+C 0x7aae fin_baja_e3: Se separan
+C 0x7aba sin acarreo
+C 0x7abd fin_cruza2_e3: Uno
+C 0x7abf fin_pinta_e3: Sube los nueve sprites
+C 0x7ac2 espera_vuelta_e3: Tiempo
+C 0x7ac6 fin_cruza_e3: Cruzan la pantalla
+C 0x7ac8 espera_larga_e3: Una pausa
+C 0x7acd fin_abajo_e3: C pasos hacia abajo
+C 0x7ad2 fin_arriba_e3: C pasos hacia arriba
+C 0x7ad7 fin_abajo_e3: C pasos hacia abajo
+C 0x7adc fin_arriba_e3: C pasos hacia arriba
+C 0x7ae1 fin_abajo_e3: C pasos hacia abajo
+C 0x7ae6 fin_arriba_e3: C pasos hacia arriba
+C 0x7aeb fin_abajo_e3: C pasos hacia abajo
+C 0x7af0 fin_arriba_e3: C pasos hacia arriba
+C 0x7af5 fin_abajo_e3: C pasos hacia abajo
+C 0x7afa fin_arriba_e3: C pasos hacia arriba
+C 0x7aff fin_abajo_e3: C pasos hacia abajo
+C 0x7b04 fin_arriba_e3: C pasos hacia arriba
+C 0x7b09 fin_abajo_e3: C pasos hacia abajo
+C 0x7b0c espera_larga_e3: Una pausa
+C 0x7b11 fin_arriba_e3: C pasos hacia arriba
+C 0x7b14 espera_larga_e3: Una pausa
+C 0x7b19 fin_abajo_e3: C pasos hacia abajo
+C 0x7b1e fin_arriba_e3: C pasos hacia arriba
+C 0x7b21 espera_boton_e3: Una pausa, y espera un boton
+C 0x7b2d sin acarreo
+C 0x7b30 fin_abajo2_e3: Uno
+C 0x7b32 fin_pinta_e3: Sube los nueve sprites
+C 0x7b35 espera_vuelta_e3: Tiempo
+C 0x7b39 fin_abajo_e3: C pasos hacia abajo
+C 0x7b44 sin acarreo
+C 0x7b47 fin_arriba2_e3: Uno
+C 0x7b49 fin_pinta_e3: Sube los nueve sprites
+C 0x7b4c espera_vuelta_e3: Tiempo
+C 0x7b50 fin_arriba_e3: C pasos hacia arriba
+C 0x7b53 cambia de registros
+C 0x7b54 VRAM 0xA600
+C 0x7b57 de 0xCA80
+C 0x7b5d b48 sube_b: B bytes de DE a la pagina oculta
+C 0x7b60 b48 cambia_pagina: La que se veia pasa a pintarse, y al reves
+C 0x7b63 cambia de registros
+C 0x7b8a 0xD002 carrera, 0 a 15
+C 0x7b91 consejo4_e3: Lo dice
+C 0x7b93 azar_b_e3: Azar por debajo de B
+C 0x7b98 consejo2_e3: Otro numero
+C 0x7b9c consejo4_e3: Lo dice
+C 0x7ba2 consejo3_e3: De cuatro en cuatro
+C 0x7ba4 di_e3: Un mensaje
+C 0x7baa 0xD023 semilla del azar
+C 0x7baf azar
+C 0x7bb4 azar_b3_e3: Lo guarda
+C 0x7bb6 de bit en bit
+C 0x7bb7 azar_b2_e3: Parte por dos
+C 0x7bb9 0xD023 semilla del azar
+C 0x7d74 mensaje_e3: DE, el mensaje A
+C 0x7d77 cambia DE y HL
+C 0x7d78 di_texto_e3: Hasta un codigo menor de 0x20
+C 0x7d7b b48 sprites_si_c: Enciende los sprites
+C 0x7d7f papel_borra_e3: Colores de los sprites, y sus dibujos en blanco
+C 0x7d87 vram_pag_e3: Escritura en la pagina oculta
+C 0x7d8a cambia DE y HL
+C 0x7d8e fila_sprites_e3: B sprites seguidos, de 16 en 16 puntos
+C 0x7d95 hueco_fin_e3: Fin de la lista de sprites
+C 0x7d9b hueco_fila_e3: Una fila
+C 0x7d9f a la VRAM
+C 0x7da2 b48 sprites_estampa: Los dibujos de los sprites en C800, para las letras de encima de la es
+C 0x7daa hueco_e3: La rejilla de sprites donde se escriben las letras
+C 0x7dad cambia de registros
+C 0x7dae 0xC808 J1: velocidad (BCD, alto)
+C 0x7db1 cambia de registros
+C 0x7db6 vram_pag_e3: Escritura en la pagina oculta
+C 0x7dbd llena_v_e3: BC veces A
+C 0x7dc0 0xC800 J1: piloto, 0 a 23
+C 0x7dc4 vram_abajo_e3: En los 64 KB de abajo
+C 0x7dcb llena_v_e3: BC veces A
+C 0x7dd0 nada que hacer
+C 0x7dd5 mensaje2_e3: Se salta uno
+C 0x7dd7 mensaje2_e3: Se salta uno
+C 0x7dda doce
+C 0x7ddd cambia de registros
+C 0x7dde di_letra_e3: Letra, fin de linea
+C 0x7de1 cambia de registros
+C 0x7de3 di_nombre2_e3: Una
+C 0x7de7 cambia de registros
+C 0x7de8 di_letra_e3: Letra, fin de linea
+C 0x7deb cambia de registros
+C 0x7ded di_texto_e3: Hasta un codigo menor de 0x20
+C 0x7df5 nada que hacer
+C 0x7df6 cambia de registros
+C 0x7df7 di_gameover3_e3: 32 bytes mas alla
+C 0x7dfa cambia de registros
+C 0x7dfc di_gameover2_e3: Una
+C 0x7dff lee_letra_e3: Lee el dibujo de la letra de la VRAM
+C 0x7e03 pon_letra_e3: La escribe en el dibujo del sprite
+C 0x7e09 DE + A
+C 0x7e0b di_gameover4_e3: Vuelve
+C 0x7e0f ¿fin de linea?
+C 0x7e11 linea_nueva_e3: A la linea siguiente
+C 0x7e14 ¿un espacio?
+C 0x7e16 di_letra2_e3: Una letra
+C 0x7e19 cambia de registros
+C 0x7e1c lee_letra_e3: Lee el dibujo de la letra de la VRAM
+C 0x7e20 dakuten
+C 0x7e22 di_dakuten_e3: El dakuten, 24 bytes antes
+C 0x7e24 circulito
+C 0x7e26 di_normal_e3: La pinta y avanza 16 bytes
+C 0x7e2d di_dakuten2_e3: Lo pinta
+C 0x7e30 pon_letra_e3: La escribe en el dibujo del sprite
+C 0x7e35 pon_letra_e3: La escribe en el dibujo del sprite
+C 0x7e3a DE + A
+C 0x7e3c di_normal2_e3: Vuelve
+C 0x7e40 HL = A
+C 0x7e43 x2
+C 0x7e44 x4
+C 0x7e45 x8
+C 0x7e46 ocho
+C 0x7e48 b48 vram_lee_alta: Lectura de los 64 KB de arriba
+C 0x7e4b 0xD052 una letra, 8 bytes
+C 0x7e4e de la VRAM
+C 0x7e52 lee_letra2_e3: Una linea
+C 0x7e58 vram_abajo_e3: En los 64 KB de abajo
+C 0x7e5b 0xD052 una letra, 8 bytes
+C 0x7e5e ocho
+C 0x7e62 a la VRAM
+C 0x7e64 pon_letra2_e3: Una linea
+C 0x7e68 a la VRAM
+C 0x7e6d a la VRAM
+C 0x7e71 a la VRAM
+C 0x7e76 a la VRAM
+C 0x7e78 fila_sprites_e3: B sprites seguidos, de 16 en 16 puntos
+C 0x7e7d 0xD05A la clasificacion: ocho pilotos
+C 0x7e81 puesto3_e3: En A
+C 0x7e85 puesto2_e3: Lo busca
+C 0x7e8d espera_vuelta_e3: Tiempo
+C 0x7e90 espera_larga2_e3: Una vuelta
+C 0x7e9b espera_vuelta3_e3: Tiempo
+C 0x7e9e espera_vuelta2_e3: 256 veces
+C 0x7ea2 a la VRAM
+C 0x7ea5 llena_v_e3: BC veces A
+C 0x7ea7 llena_v_e3: BC veces A
+C 0x7eaa 0xD010 0x40: que pagina se pinta
+C 0x7eb1 0 a 7
+C 0x7eb6 R#14
+C 0x7ebb al VDP
+C 0x7ec2 al VDP
+C 0x7ed5 espera_larga_e3: Una pausa
+C 0x7ed8 b02 r_mando1: Jugador 1 por el mando 1
+C 0x7edd b02 r_teclas1: Jugador 1 por el teclado
+C 0x7ee2 espera_boton2_e3: Mando o teclado
+C 0x7eed cambia DE y HL
+C 0x7eee sin acarreo
+C 0x7ef1 linea_nueva3_e3: Su principio
+C 0x7ef3 ¿HL = 0?
+C 0x7ef5 linea_nueva4_e3: Vuelve
+C 0x7ef7 cambia DE y HL
+C 0x7ef9 linea_nueva2_e3: Mira en que linea esta

@@ -1,0 +1,527 @@
+# Modulos 0x00 y 0x01: el programa de los menus, 16 KB en 0x4000
+B 0x4000 ===== ARRANQUE =====
+L 0x4000 inicio  Reparte lo que ha venido detras (las tablas a D680 y el residente a C000), presenta y va al titulo
+C 0x4006 0x360 bytes
+C 0x4011 3 KB
+C 0x4016 "namco PRESENTS", mientras se carga el resto
+C 0x4019 paleta 0
+C 0x402E modulo 3: musica
+C 0x4033 si falla, otra vez
+C 0x403B tiempo
+L 0x403D inicio_espera  Una pausa
+C 0x4045 aun no se ha repetido ninguna demostracion
+C 0x404A el modulo de sonido que hay
+L 0x4058 a_titulo  Al titulo
+D 0x405B 0x4080 hueco_405b  Ceros
+L 0x4080 vuelve_de_carrera  Aqui acaba la carrera (b48:D486): vuelve a leer el residente y el sonido, y empieza de nuevo
+L 0x409F calla  Calla la musica
+L 0x40A7 pide_modulo  El modulo de sonido de la musica A (0x80 a 0x85), si no es el que ya esta
+L 0x40C5 suena  La musica A: su numero dentro del modulo
+D 0x40D2 0x40D8 musica_modulo  De 0x80 a 0x85: titulo, preparacion, nombre, circuito, equipo y rival
+D 0x40D8 0x40DE musica_numero  Y cual de las del modulo
+L 0x40DE pon_vdp  Los registros de la lista
+L 0x40E1 pon_vdp_uno  Uno, hasta 0xFF
+D 0x40F9 0x410C lista_vdp  Valor y registro: SCREEN 5, 192 lineas, sprites en la pagina 1
+F 0x40F9 2
+B 0x410C ===== FUNDIDOS DE LA PALETA =====
+L 0x410C paletas_fundido  Siete copias de la paleta, cada una un punto mas oscura, desde CC23
+L 0x411C paletas_otra  Una
+L 0x411F paletas_color  Un byte
+L 0x412C baja_byte  Baja uno el rojo y uno el azul, si no son 0
+L 0x4136 baja_azul  El azul
+L 0x4141 aparece  La paleta de HL, de negro a sus colores: menus con sprites
+L 0x415A aparece2  Igual, encendiendo la pantalla sin sprites
+L 0x4173 aparece_pasos  Los siete pasos, del ultimo al primero
+L 0x4190 desaparece  A negro, y apaga la pantalla
+L 0x419D desaparece2  A negro; apaga los sprites
+L 0x41AA desaparece_pasos  Los ocho pasos
+L 0x41CB pantalla_si  Enciende la pantalla
+L 0x41D7 pantalla_si2  Lo mismo
+L 0x41E3 sprites_si  Enciende los sprites
+L 0x41EF pantalla_no  Apaga la pantalla
+L 0x41FB pantalla_no2  Lo mismo
+L 0x4207 sprites_no  Apaga los sprites
+L 0x4212 pon_paleta  Los 16 colores de HL al puerto 9A
+D 0x4226 0x4246 pal_titulo  La del titulo
+F 0x4226 2
+D 0x4246 0x4266 pal_menus  La de los menus
+F 0x4246 2
+D 0x4266 0x4286 pal_mapa  La del mapa de Japon
+F 0x4266 2
+B 0x4286 ===== VDP =====
+L 0x4286 borra_paginas  Borra las cuatro: la primera a mano y las otras copiandola
+L 0x42C8 copia_vdp  Copia un rectangulo de la VRAM: origen en C763, destino en C765 y tamano en C76B (HMMM)
+L 0x4302 copia_vdp_espera  Espera a que acabe
+L 0x430F manda_vdp  Manda un dibujo de la RAM al VDP (HMMC). Nadie la llama
+L 0x4353 manda_vdp_byte  Un byte cuando lo pida
+L 0x436D manda_vdp_fin  Ya
+L 0x4378 estado  Lee el registro de estado A
+L 0x4385 espera_vdp  Espera a que el VDP acabe
+L 0x4393 vram_escribe  Prepara la escritura en A:HL (17 bits)
+L 0x43BB vram_lee  Prepara la lectura en A:HL
+L 0x43E1 pagina  Ensena la pagina que va pegada a la llamada
+L 0x43F5 vram_in  Lee un byte de la VRAM
+L 0x43FE vram_out  Escribe un byte
+L 0x4407 puerto_escribe  Puerto de escritura en C. Nadie la llama
+L 0x440E puerto_lee  Puerto de lectura en C
+B 0x4415 ===== TEXTOS =====
+L 0x4415 sitio  Pone el cursor en el sitio que va pegado a la llamada: columna y fila
+L 0x4422 sitio_da  El cursor, en DE
+L 0x4427 sitio_de  El cursor, de DE
+L 0x442C tinta  Colores del texto, pegados a la llamada: tinta y papel
+L 0x443B por32  HL x 32
+L 0x4441 numero2  El byte de HL en decimal, dos cifras, en C759
+L 0x4455 numero3  Tres cifras
+L 0x4467 sale4  Recupera los cuatro registros y vuelve
+D 0x446C 0x4484 potencias  1, 10, 100, 1.000, 10.000 y 100.000, a cuatro bytes
+F 0x446C 4
+L 0x4484 decimal  CB:DE en decimal, restando potencias
+L 0x4494 decimal_cifra  Una cifra
+L 0x449F decimal_resta  Resta hasta pasarse
+L 0x44B0 decimal_pon  La escribe si cabe
+L 0x44C5 decimal_sigue  La siguiente
+L 0x44CA resta32  Resta de 32 bits
+L 0x44E2 texto_n  B letras de HL, sin los ceros de delante; los dakuten van encima de la letra anterior
+L 0x4534 texto_n0  Igual, con los ceros
+L 0x4574 espacio  Un espacio
+L 0x457C texto  El texto pegado a la llamada, hasta un 0. Los bytes 1 a 5 son ordenes
+L 0x4586 texto_byte  Letra u orden
+L 0x458F texto_letra  Una letra
+L 0x4594 texto_orden  Salta a la de la tabla
+D 0x45A9 0x45B5 p_ordenes  Ordenes: 0 nada, 1 sitio, 2 colores, 3 katakana, 4 hiragana y 5 como sale la letra
+F 0x45A9 w6
+D 0x45B5 0x45E4 texto_ordenes  Las seis, en codigo: se llega con el `ex (sp),hl` de 45A7
+L 0x45E4 letra  Pinta la letra A en el cursor y avanza. Los dakuten retroceden una casilla y suben una fila
+L 0x45F2 letra_handaku  El circulito
+L 0x4609 letra_handaku2  Igual con 0xDF
+L 0x4622 letra_avanza  A la columna siguiente, y a la fila siguiente al llegar a 32
+L 0x4638 letra_pinta  La lee de la pagina 1, le pone los colores y la escribe a cuatro bits por punto
+L 0x4666 letra_pag  En que pagina, segun C757
+L 0x4673 letra_linea  Una linea de ocho
+L 0x468B a_hiragana  De katakana a hiragana, si C754 lo pide: baja 0x20 o sube 0x20
+L 0x46AA baja32  0x20 menos
+L 0x46AD sube32  0x20 mas
+L 0x46B0 colorea  Cambia los 0 y los F de los 32 bytes por los dos colores
+L 0x46C0 colorea_byte  Uno
+L 0x46D0 sube_letras  Las 256 letras, de un bit a cuatro bits por punto, a la pagina 1
+L 0x46EA expande  Un byte a cuatro
+D 0x4709 0x470D t_expande  De dos bits a un byte
+B 0x470D ===== MANDOS =====
+L 0x470D mando_j1  Jugador 1: teclado o mando 1
+L 0x4718 mando_j2  Jugador 2: teclado o mando 2
+L 0x4723 mando_todos  Cualquiera de los dos. Nadie la llama
+L 0x472C sube_cursor  El dibujo del cursor, ocho lineas, y su color
+L 0x475F pon_cursor  El cursor en DE; con L en 0 o en 0x80 cambia de dibujo, y asi parpadea
+L 0x477B cursor_sprite  Escribe el sprite
+L 0x47A0 elige_modo  Elige una de A lineas con el cursor. Si nadie toca nada en 65.536 vueltas, vuelve con acarreo: demostracion
+L 0x47BB elige_mira  Mira los mandos
+L 0x47D5 elige_algo  Han tocado algo
+L 0x47DD elige_que  Boton, arriba o abajo
+L 0x47F4 elige_sube  Arriba
+L 0x47FC elige_ya  Boton: la linea, en A
+B 0x4802 ===== INTERRUPCIONES DE LOS MENUS =====
+L 0x4802 corte_circuitos  Pantalla en tres tramos para la lista de circuitos: el del medio corre
+L 0x484E corte_nombre  Pantalla en dos tramos para el nombre
+L 0x488E corte_no  Vuelve a dejar la interrupcion como estaba
+L 0x48AC int_circuitos  H.KEYI: si es la del cuadro, sigue la BIOS; si es la de linea, el tramo que toque
+L 0x48BB int_circuitos2  La de linea
+L 0x4904 int_tramo1  El del medio: con el desplazamiento de C75F
+L 0x4923 int_tramo2  El de abajo
+L 0x4933 int_sigue  El tramo siguiente
+L 0x4942 int_sale  Recupera todos los registros
+L 0x4952 int_nombre  Lo mismo, con dos tramos
+L 0x4997 int_nombre2  El de abajo
+L 0x499F int_nombre3  El otro
+L 0x49AA int_nombre4  Sale
+B 0x49AC ===== DEL TITULO A LA CARRERA =====
+L 0x49AC partida  Titulo y, segun el modo, las pantallas que tocan: 0 TESTING, 1 GP, 2 GP a dos, 3 demostracion
+C 0x49AF 0: TESTING
+C 0x49B2 3: demostracion
+L 0x49E4 partida_dos  Dos jugadores: si eligen el mismo coche, el segundo lleva el otro piloto
+L 0x49EB partida_uno  Uno solo: nombre, equipo y rival
+L 0x4A02 partida_demo  Demostracion
+L 0x4A08 demo_circuito  Un circuito al azar que no sea el de antes
+C 0x4A18 el mapa
+L 0x4A1E partida_prueba  TESTING: circuito, mapa y equipo
+L 0x4A33 partida_ajuste  Los diez puntos
+L 0x4A36 a_la_carrera  Calla y carga la carrera encima de C000
+L 0x4A3C a_la_carrera2  El modulo 8, a 8000, y salta
+B 0x4A46 ===== AJUSTE DEL COCHE =====
+L 0x4A46 ajuste  Reparte diez puntos entre SPEED, direccion, neumaticos y nitro. Con A distinto de 0, tambien el jugador 2
+D 0x4A59 0x4A8A t_ajuste  "SETTING" y los marcos de "2 PLAYER" y "1 PLAYER"
+L 0x4A8F ajuste_marco  Los lados del marco
+L 0x4AC5 ajuste_marco2  La raya de abajo
+D 0x4ACF 0x4AD2 t_ajuste2  Esquinas
+L 0x4AD4 ajuste_marco3  La otra raya
+C 0x4AE3 diez puntos
+L 0x4AE8 ajuste_cero  y nada repartido
+L 0x4B10 ajuste_cero2  Los del segundo
+L 0x4B24 ajuste_listo  Cursor y musica
+D 0x4B37 0x4B38 t_pag4B37  Pagina 0
+L 0x4B4E ajuste_empieza  Bucle
+L 0x4B52 ajuste_bucle  Un cuadro: cada jugador lo suyo hasta que los dos esten en EXIT
+L 0x4B63 ajuste_j2  Jugador 2
+L 0x4B79 ajuste_mira  ¿Han acabado los dos?
+C 0x4B83 si: calla
+L 0x4B89 ajuste_otra  No
+L 0x4B8B ajuste_mando1  Lo que hace el jugador 1
+L 0x4BA2 ajuste_mas1b  Un punto mas
+L 0x4BA4 ajuste_otros1  Boton 2, arriba o abajo
+L 0x4BB3 ajuste_mando2  Lo del jugador 2
+L 0x4BCA ajuste_mas2b  Un punto mas
+L 0x4BCC ajuste_otros2  Boton 2, arriba o abajo
+L 0x4BDB ajuste_mas1  Mete un punto en la linea del cursor, si queda alguno y no hay ya cinco
+L 0x4BF9 ajuste_mas1_no  Nada
+L 0x4BFA ajuste_menos1  Saca un punto
+L 0x4C1C ajuste_menos1_no  Nada
+L 0x4C1D ajuste_mas2  El jugador 2 mete
+L 0x4C3A ajuste_mas2_no  Nada
+L 0x4C3B ajuste_menos2  El jugador 2 saca
+L 0x4C5C ajuste_menos2_no  Nada
+L 0x4C5D ajuste_sube1  Cursor arriba
+L 0x4C65 ajuste_sube1_no  Ya esta
+L 0x4C66 ajuste_baja1  Cursor abajo
+L 0x4C6F ajuste_baja1_no  Ya esta
+L 0x4C70 ajuste_sube2  Cursor 2 arriba
+L 0x4C78 ajuste_sube2_no  Ya esta
+L 0x4C79 ajuste_baja2  Cursor 2 abajo
+L 0x4C82 ajuste_baja2_no  Ya esta
+L 0x4C83 ajuste_cursores  Los dos cursores, con parpadeo cada ocho cuadros
+L 0x4C91 ajuste_cursores2  El del 1
+L 0x4CA7 ajuste_cursor1_y  Su linea
+L 0x4CAD ajuste_cursor1_x  Su sitio
+L 0x4CC5 ajuste_cursor2_y  La del 2
+L 0x4CCB ajuste_cursor2_x  Su sitio
+L 0x4CE1 ajuste_rotulos  Las seis lineas del marco que empieza en la columna A
+D 0x4CE7 0x4CE9 t_col4CE7  Blanco
+D 0x4CF2 0x4CF8 t_point  "POINT"
+D 0x4D01 0x4D07 t_speed  "SPEED"
+D 0x4D10 0x4D19 t_steer  Direccion
+D 0x4D22 0x4D26 t_tire  Neumaticos
+D 0x4D2F 0x4D33 t_nitro  Nitro
+D 0x4D3C 0x4D41 t_exit  "EXIT"
+L 0x4D41 ajuste_rotulos_fin  Vuelve
+L 0x4D42 ajuste_bolas  Las bolas llenas y vacias de las cinco lineas
+D 0x4D45 0x4D47 t_col4D45  Rojo
+L 0x4D86 bolas10  De diez
+L 0x4D8B bolas10_llena  Llenas
+L 0x4D92 bolas10_resto  Lo que falta
+L 0x4D9B bolas10_vacia  Vacias
+L 0x4DA2 bolas10_fin  Vuelve
+L 0x4DA3 bolas5  De cinco
+L 0x4DA8 bolas5_llena  Llenas
+L 0x4DAF bolas5_resto  Lo que falta
+L 0x4DB8 bolas5_vacia  Vacias
+L 0x4DBF bolas5_fin  Vuelve
+B 0x4DC0 ===== MAPA DE JAPON =====
+L 0x4DC0 ficha_circuito  El rotulo del circuito A: numero, nombre, salida, llegada y areas de servicio
+D 0x4DD1 0x4DE0 t_course  "COURSE"
+D 0x4E03 0x4E05 s_nombre  Sitio del nombre
+D 0x4E0D 0x4E23 t_gpdata  "GP DATA: FROM"
+D 0x4E2E 0x4E30 s_pit  Sitio de la primera
+L 0x4E3A ficha_pocas  Con tres o menos, en una columna
+L 0x4E3D ficha_to  La llegada
+D 0x4E40 0x4E47 t_to  "TO"
+D 0x4E4D 0x4E56 t_pit  "PIT", en katakana
+L 0x4E57 ficha_muchas  Con cuatro o mas, en dos filas
+L 0x4E5D ficha_fila1  Tres en la primera
+L 0x4E6F ficha_fila2  Y el resto
+L 0x4E78 ficha_fila  En una sola
+L 0x4E81 nombre_corto  Un nombre hasta la barra
+L 0x4E8B mapa  El mapa con la ruta del circuito A, que parpadea un rato
+D 0x4EAB 0x4EAC t_pag4EAB  Pagina 2
+L 0x4EB7 mapa_parpadeo  Dieciseis veces
+L 0x4EBC mapa_color  El color 14, del 7 al 3
+L 0x4ED3 mapa_espera  Tiempo
+L 0x4EE3 mapa_ruta  Los sprites de la ruta, de la lista del circuito
+L 0x4EF9 mapa_ruta_uno  Uno: Y, X y dibujo
+L 0x4F15 mapa_ruta_fin  Todos con el color 14, y sus dibujos
+L 0x4F24 mapa_ruta_color  El color
+L 0x4F3B mapa_ruta_dibujo  40 sprites de 16 x 16
+L 0x4F47 byte_rle  Un byte del dibujo; acarreo si se ha acabado
+L 0x4F4D byte_rle2  Lo hay
+L 0x4F52 descomprime  Un dibujo a la VRAM. Dos bytes iguales llevan detras cuantas veces va
+L 0x4F56 descomprime_uno  Empieza otro
+L 0x4F5B descomprime_par  ¿Igual que el anterior?
+L 0x4F69 descomprime_repite  Lo repite
+L 0x4F71 descomprime_suelto  Uno suelto
+B 0x4F79 ===== TITULO =====
+L 0x4F79 titulo  Logotipo, los tres modos y los rotulos; devuelve el modo en C70B y en A
+D 0x4F8E 0x5012 t_titulo  Lo que se lee en el titulo
+D 0x501F 0x5020 t_pag501F  Pagina 0
+D 0x502E 0x5030 s_modos  Donde va el cursor
+L 0x503D titulo_modo  Ha elegido
+B 0x5049 ===== NOMBRE =====
+L 0x5049 nombre  Pide el nombre del jugador A y lo deja en HL: 12 bytes, seis letras con sus dakuten
+D 0x5059 0x507D t_nombre  "F-1 gran premio. Escriba su nombre"
+D 0x5087 0x508E t_primero  "(El primero)"
+D 0x5095 0x509C t_segundo  "(El segundo)"
+D 0x50BB 0x50BC t_pag50BB  Pagina 0
+L 0x50BC nombre_prepara  Cursor, casillas del nombre y musica
+L 0x5106 nombre_bucle  Un cuadro
+L 0x5112 nombre_j1  El jugador 1
+L 0x5115 nombre_mira  ESC cambia de letrero; `#` es "fin"
+C 0x5124 fin
+L 0x512D nombre_pinta  Los cursores
+L 0x5132 nombre_tecla  Que se ha apretado
+L 0x515F nombre_pon  Mete la letra. El dakuten solo si la anterior lo admite, y el circulito solo tras la fila de la H
+L 0x5174 nombre_pon2  El circulito
+L 0x5183 nombre_pon3  Una letra: apunta que marca admite
+L 0x5190 nombre_borra  Quita la ultima
+L 0x51AA nombre_borra2  Si era una marca, no retrocede la casilla
+L 0x51BF nombre_borra3  La raya de debajo
+L 0x51D0 nombre_borra4  Lo que admite la que queda
+L 0x51D1 nombre_borra5  Si no queda ninguna, nada
+L 0x51DE nombre_borra6  La busca
+L 0x51E6 nombre_borra7  Repinta
+L 0x51E9 que_admite  Que marca admite la letra A
+L 0x51ED que_admite2  La busca en la tabla
+L 0x51F4 que_admite3  La siguiente
+L 0x51FC letra_cursor  La letra que hay debajo del cursor en los letreros de hiragana y katakana
+L 0x5209 letra_cursor2  Fila por diez, mas columna, a dos bytes
+L 0x521F letra_cursor_abc  La del letrero de letras y numeros
+L 0x5234 mete_letra  La anade si no hay ya seis
+L 0x5266 mete_letra2  Seis: el cursor se va al fin
+L 0x5268 mete_letra3  La columna
+L 0x526C mete_letra4  Mueve la raya de debajo
+L 0x527E mete_marca  Anade un dakuten
+L 0x5298 nombre_repinta  Escribe las doce
+D 0x52A2 0x52A4 s_nombre2  Donde
+L 0x52AC nombre_tecla_abc  Las teclas en el letrero de letras y numeros
+L 0x52CA nombre_abc_pon  Mete
+L 0x52D5 cursor_izq  Izquierda
+L 0x52E0 cursor_izq2  Ya
+L 0x52E2 cursor_der  Derecha
+L 0x52ED cursor_der2  Ya
+L 0x52EF cursor_arr  Arriba
+L 0x52FA cursor_arr2  Ya
+L 0x52FC cursor_aba  Abajo
+L 0x5307 cursor_fin  El fin ocupa dos: no deja quedarse en la segunda
+L 0x5319 cursor_fin2  Vuelve
+L 0x531A abc_izq  Lo mismo en el letrero de letras
+L 0x5325 abc_izq2  Ya
+L 0x5327 abc_der  Derecha
+L 0x5332 abc_der2  Ya
+L 0x5334 abc_arr  Arriba
+L 0x533F abc_arr2  Ya
+L 0x5341 abc_aba  Abajo
+L 0x534C abc_fin  El fin, desde la columna 4
+L 0x535F abc_fin2  Cuatro
+L 0x5368 abc_fin3  Vuelve
+L 0x5369 cambia_letrero  Hiragana, katakana, letras y vuelta: cambia la pagina que se ve
+L 0x537D cambia_letrero2  De katakana a letras
+L 0x5387 cambia_letrero3  A hiragana
+L 0x538D nombre_sprites  El cursor y las seis rayas
+L 0x53BD nombre_sprites2  Las columnas van de 16 en 16
+L 0x53C8 nombre_sprites3  El parpadeo
+L 0x53D4 nombre_sprites4  Encendido
+L 0x53D5 nombre_sprites5  Escribe
+L 0x53DD nombre_raya  Una raya; la de la letra que toca parpadea
+L 0x53F8 nombre_raya2  Escribe
+L 0x5408 letrero_kana  Pinta las seis filas de diez
+D 0x540E 0x5410 s_kana  Donde
+L 0x5415 letrero_fila  Una fila
+L 0x5417 letrero_letra  Una letra
+D 0x5421 0x5425 t_owari  "Fin"
+L 0x5426 letrero_pinta  La pinta y deja un hueco
+L 0x543B letrero_abc  El de letras y numeros, seis filas de ocho
+D 0x5441 0x5443 s_abc  Donde
+L 0x5448 letrero_abc_fila  Una fila
+L 0x544A letrero_abc_letra  Una letra; `*` es un hueco
+L 0x5452 letrero_abc2  `#`, el fin
+D 0x5459 0x545D t_end  "END"
+L 0x545E letrero_abc_pinta  La pinta
+D 0x5473 0x54EB letrero_hira  Letrero de hiragana: letra y que marca admite (`^` dakuten, `\` las dos, `/` ninguna, `#` fin)
+F 0x5473 20
+D 0x54EB 0x5563 letrero_kata  Letrero de katakana
+F 0x54EB 20
+D 0x5563 0x5593 letrero_letras  Letras, numeros y signos; `*` es un hueco
+F 0x5563 8
+D 0x5593 0x55AB nombre_rayas  El estado inicial: cursor en la primera y las seis rayas (Y, X y si parpadea)
+F 0x5593 2,1,3
+B 0x55AB ===== ELEGIR CIRCUITO =====
+L 0x55AB elige_circuito  La lista de los 16, a dos paginas de alto, que corre con la interrupcion de linea; A, el circuito
+D 0x55B1 0x55F3 t_elige  "Elija circuito (16 en total)" y las tres columnas
+L 0x5602 lista_circuito  Una linea: numero, nombre, salida y llegada
+D 0x560B 0x560D c_560B  Colores
+D 0x5621 0x5623 c_5621  Colores
+L 0x5633 lista_nombre  El nombre
+L 0x563E lista_salida  La salida
+D 0x5641 0x5643 c_5641  Colores
+D 0x564D 0x564F c_564D  Colores
+L 0x5654 lista_salida2  Hasta la barra
+L 0x565F lista_llegada  Se salta las de en medio
+L 0x5661 lista_llegada2  Hasta la ultima
+L 0x5678 lista_llegada3  La escribe
+L 0x5682 lista_sigue  El siguiente
+D 0x56CC 0x56CE s_lista  Donde va el cursor
+L 0x56DE lista_bucle  Arriba, abajo o boton
+L 0x56F3 lista_baja  Abajo: si pasa de la octava, corre la lista
+L 0x570A lista_baja2  Sin correr
+L 0x570B lista_baja3  El corte
+L 0x570E lista_baja4  Otra vuelta
+L 0x5710 lista_sube  Arriba
+L 0x5725 lista_sube2  Sin correr
+L 0x5726 lista_sube3  El corte
+L 0x5729 lista_sube4  Otra vuelta
+L 0x572B lista_ya  Boton: el circuito, en A
+L 0x5738 corre_abajo  Corre 16 puntos
+L 0x573F corre_abajo2  Uno por cuadro
+L 0x5748 corre_arriba  Corre 16 puntos hacia el otro lado
+L 0x574F corre_arriba2  Uno por cuadro
+L 0x5758 espera_tramo  Espera a la interrupcion de linea
+L 0x575E espera_tramo2  Aun no
+L 0x5766 lista_ficha  La ficha del circuito en el tramo de abajo: pagina y desplazamiento
+L 0x576F lista_ficha2  Los ocho primeros, en la otra pagina
+L 0x5771 lista_ficha3  Ocho fichas por pagina, 32 lineas cada una
+D 0x5780 0x5788 cursor_flecha  El cursor: una flecha
+D 0x5788 0x5790 cursor_raya  El cursor del nombre: una raya
+L 0x5790 lista_fichas  Pinta ocho fichas con las areas de servicio
+L 0x5795 lista_fichas2  Una
+D 0x579C 0x579E c_579C  Colores
+D 0x57A1 0x57AA t_pit2  "PIT:"
+L 0x57B8 lista_fichas3  Se salta el nombre
+L 0x57C9 lista_fichas4  Las de la primera fila
+L 0x57DF lista_fichas5  Las de la segunda
+L 0x57E4 lista_fichas6  La ultima
+L 0x57E9 lista_fichas7  Tres o menos
+L 0x57F7 lista_fichas8  La siguiente
+L 0x5806 poblacion  Una poblacion y un guion
+D 0x5811 0x5813 c_5811  Colores
+L 0x5815 poblacion2  Letra
+D 0x5818 0x581A c_5818  Colores
+L 0x581A poblacion3  Hasta el guion
+L 0x5824 poblacion_fin  La ultima, sin mas
+D 0x5827 0x5829 c_5827  Colores
+D 0x5834 0x5836 c_5834  Colores
+L 0x5836 poblacion_fin2  Hasta la barra
+D 0x5840 0x5864 resto_5840  Los numeros 0 a 0x23, en seis columnas; nadie los lee
+F 0x5840 12
+D 0x5864 0x59E4 pal_coches  Doce paletas, una por coche
+F 0x5864 32
+B 0x59E4 ===== ELEGIR EQUIPO Y RIVAL =====
+L 0x59E4 sube_coches  La primera vez, los doce coches a la VRAM (modulo 0x10)
+L 0x59ED sube_coches2  Lee el modulo
+L 0x5A13 elige_equipo  Elige equipo; A, el piloto: el del coche o el otro, segun el registro R
+D 0x5A28 0x5A4B t_equipo  "Elija su equipo"
+D 0x5A55 0x5A5C t_eq1  "(El primero)"
+L 0x5A5E equipo_2  El segundo
+D 0x5A65 0x5A6C t_eq2  "(El segundo)"
+L 0x5A6C equipo_pinta  Los rotulos
+D 0x5A6F 0x5A72 t_eq3  Pagina
+D 0x5A7C 0x5A7D t_pag5A7C  Pagina 0
+L 0x5A7D equipo_empieza  Musica 0x84 y el primer coche
+L 0x5A8E equipo_bucle  Arriba, abajo o boton
+L 0x5A9A equipo_j1  El jugador 1
+L 0x5A9D equipo_mira  Que ha apretado
+L 0x5AAB equipo_ya  Boton: cara o cruz para el piloto
+L 0x5ABD azar  El registro R
+L 0x5AC0 equipo_antes  El de antes
+L 0x5ACE equipo_antes2  Lo pinta
+L 0x5AD6 equipo_despues  El siguiente
+L 0x5AE3 equipo_despues2  Lo pinta
+L 0x5AEB elige_rival  Elige a quien vigilar: el coche del panel de abajo, entre los otros 23
+D 0x5AFD 0x5B4B t_rival  "Elija el coche que quiere marcar (23 en total)"
+D 0x5B56 0x5B57 t_pag5B56  Pagina 0
+L 0x5B57 rival_empieza  Musica 0x85
+L 0x5B6A rival_empieza2  El primero que no sea el suyo
+L 0x5B72 rival_bucle  Arriba, abajo o boton
+L 0x5B83 rival_ya  Boton
+L 0x5B92 rival_antes  El de antes
+L 0x5B9F rival_antes2  Se salta el propio
+L 0x5BA6 rival_antes3  Da la vuelta
+L 0x5BAC rival_antes4  Lo pinta
+L 0x5BB4 rival_despues  El siguiente
+L 0x5BC0 rival_despues2  Se salta el propio
+L 0x5BC7 rival_despues3  Da la vuelta
+L 0x5BCC rival_despues4  Lo pinta
+L 0x5BD4 pinta_coche  El dibujo del coche, su nombre y sus cuatro barras
+L 0x5BE5 pinta_coche2  Seis en cada pagina, a 24 lineas
+D 0x5C1D 0x5C2D t_borra  Quince espacios
+D 0x5C30 0x5C37 t_col5C30  Blanco
+L 0x5C90 pinta_coche_pal  La paleta del coche, con fundido
+L 0x5CA3 rotulos_coche  Los rotulos de la izquierda
+D 0x5CAD 0x5CB2 t_team  "TEAM"
+D 0x5CBB 0x5CC1 t_speed2  "SPEED"
+D 0x5CCA 0x5CD0 t_gasc  "GAS.C"
+D 0x5CD9 0x5CDF t_pitt  "PIT.T"
+D 0x5CE8 0x5CEC t_bd  "B.D"
+D 0x5CFB 0x5D07 t_driver  "Piloto"
+L 0x5D07 rotulos_coche_fin  Vuelve
+L 0x5D08 barra  Una barra de 40 puntos: el valor partido por cuatro, y el numero entre parentesis
+L 0x5D12 barra_arriba  El borde de arriba
+L 0x5D19 barra_linea  Una linea vacia
+L 0x5D1F barra_vacia  Los puntos
+L 0x5D2C barra_abajo  El borde de abajo
+L 0x5D3D barra_llena  La parte llena
+L 0x5D3F barra_llena2  Los puntos
+L 0x5D4C barra_sube  La escribe en la pantalla
+L 0x5D57 barra_sube2  Una linea
+L 0x5D60 barra_sube3  42 puntos dobles
+D 0x5D91 0x5DB1 p_rutas  Los sprites de la ruta de cada circuito en el mapa
+F 0x5D91 w8
+D 0x5DB1 0x5E36 rutas  Y, X y dibujo de cada sprite, hasta un 0
+F 0x5DB1 3
+D 0x5E36 0x692A logotipo  El logotipo del titulo, comprimido: a la VRAM 0900
+D 0x692A 0x6E2A ruta_sprites  40 sprites de 16 x 16 con los trozos de las rutas
+F 0x692A 32
+D 0x6E2A 0x8000 mapa_japon  El mapa, comprimido: a la pagina 2
+L 0x402E inicio_402E
+L 0x403B inicio_403B
+L 0x4045 inicio_espera_4045
+L 0x408C vuelve_de_carrera_408C
+L 0x4093 vuelve_de_carrera_4093
+L 0x40BC pide_modulo_40BC
+L 0x40C4 pide_modulo_40C4
+L 0x40F3 pon_vdp_uno_40F3
+L 0x413E baja_azul_413E
+L 0x4178 aparece_pasos_4178
+L 0x417C aparece_pasos_417C
+L 0x41B5 desaparece_pasos_41B5
+L 0x41B9 desaparece_pasos_41B9
+L 0x4295 borra_paginas_4295
+L 0x4300 copia_vdp_4300
+L 0x443D por32_443D
+L 0x443E por32_443E
+L 0x44E7 texto_n_44E7
+L 0x44EF texto_n_44EF
+L 0x44F9 texto_n_44F9
+L 0x4502 texto_n_4502
+L 0x450B texto_n_450B
+L 0x4515 texto_n_4515
+L 0x452E texto_n_452E
+L 0x4537 texto_n0_4537
+L 0x4542 texto_n0_4542
+L 0x454B texto_n0_454B
+L 0x4555 texto_n0_4555
+L 0x456E texto_n0_456E
+L 0x457E texto_457E
+L 0x4625 letra_avanza_4625
+L 0x4632 letra_avanza_4632
+L 0x464A letra_pinta_464A
+L 0x466E letra_pag_466E
+L 0x467B letra_linea_467B
+L 0x4695 a_hiragana_4695
+L 0x469F a_hiragana_469F
+L 0x46A9 a_hiragana_46A9
+L 0x46DE sube_letras_46DE
+L 0x46EF expande_46EF
+L 0x473B sube_cursor_473B
+L 0x4744 sube_cursor_4744
+L 0x4753 sube_cursor_4753
+L 0x476A pon_cursor_476A
+L 0x4772 pon_cursor_4772
+L 0x4774 pon_cursor_4774
+L 0x4777 pon_cursor_4777
+L 0x47B7 elige_modo_47B7
+L 0x47D3 elige_mira_47D3
+L 0x47DB elige_algo_47DB
+L 0x47EB elige_que_47EB
+L 0x47F2 elige_que_47F2
+L 0x47FA elige_sube_47FA
+L 0x47FD elige_ya_47FD
+L 0x493D int_sigue_493D
+L 0x4961 int_nombre_4961
+L 0x508E nombre_508E
+L 0x509C nombre_509C
+L 0x5829 poblacion_fin_5829

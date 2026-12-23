@@ -1,0 +1,315 @@
+# Modulo 0x1F: la segunda mitad de la estampa 6, y el programa de su pantalla
+D 0x6000 0x66E9 dib_e6b  Sigue el dibujo
+L 0x7A00 resultado_e6  La tabla de la carrera: puestos y puntos; y luego la del Mundial, con los once mejores de cada uno
+L 0x7A36 resultado_dos_e6  Los dos fuera de carrera: detras, el que menos habia corrido
+L 0x7A53 resultado_j2_e6  Solo el segundo
+L 0x7A5F resultado_pinta_e6  Los ocho nombres
+L 0x7A75 resultado_puntos_e6  Los puntos: 9, 6, 4, 3, 2 y 1
+L 0x7A86 resultado_puntos2_e6  El siguiente
+L 0x7A99 mundial_e6  Suma a cada uno sus puntos, y ordena
+L 0x7AB8 mundial_suma_e6  Solo cuentan los once mejores
+L 0x7AE5 empuje_e6  Que rivales correran mas en la siguiente
+L 0x7AF1 empuje2_e6  Uno: 5 km/h mas de maxima, para siempre
+L 0x7AFA empuje3_e6  Lo mira en la lista
+L 0x7B06 empuje4_e6  Lo guarda
+L 0x7B16 al_final_e6  Pone al piloto A el ultimo
+L 0x7B1B al_final2_e6  Lo busca
+L 0x7B24 al_final3_e6  Corre a los demas
+L 0x7B2E mundial_pinta_e6  La tabla del Mundial
+L 0x7B35 mundial_pinta2_e6  Un nombre
+L 0x7B55 mundial_pinta3_e6  Sus puntos
+L 0x7B72 mundial_pinta4_e6  El siguiente
+L 0x7B7A dos_cifras_e6  En decimal
+L 0x7B88 dos_cifras2_e6  Las dos letras
+L 0x7B8D divide_e6  A entre B
+L 0x7B8F divide2_e6  Resta
+L 0x7B95 ordena_e6  Ordena B bytes de mayor a menor
+L 0x7B9C ordena2_e6  Busca el mayor
+L 0x7BA1 ordena3_e6  El siguiente
+L 0x7BAD tabla_e6  Prepara el sitio y escribe los ocho
+L 0x7BBD tabla2_e6  Uno
+L 0x7BD5 papel_borra_e6  Colores de los sprites, y sus dibujos en blanco
+L 0x7BF0 hueco_e6  La rejilla de sprites donde se escriben las letras: DE, el sitio
+L 0x7C23 fila_sprites_e6  B sprites seguidos, de 16 en 16 puntos
+L 0x7CC2 nombre_e6  El nombre del piloto C
+L 0x7CD5 nombre2_e6  ¿El jugador 1?
+L 0x7CDF nombre3_e6  Doce letras
+L 0x7CE3 nombre4_e6  De la lista
+L 0x7CF1 nombre5_e6  Seis letras
+L 0x7CF3 nombre6_e6  Una
+L 0x7D0D di_dakuten_e6  El dakuten, 24 bytes antes
+L 0x7D15 di_dakuten2_e6  Lo pinta
+L 0x7D1A di_normal_e6  La pinta y avanza 16 bytes
+L 0x7D25 pon_letra_e6  La escribe en el dibujo del sprite
+L 0x7D37 lee_letra_e6  Lee el dibujo de la letra de la VRAM
+L 0x7D4C puesto_e6  En que puesto del Mundial va el piloto A
+L 0x7D51 puesto2_e6  Lo busca
+L 0x7D5A piloto_en_e6  Quien va en el puesto A
+L 0x7D62 espera_boton2_e6  Espera un boton
+L 0x7D68 mira_boton_e6  Mando o teclado
+L 0x7D73 espera_larga_e6  Una pausa
+L 0x7D77 espera_larga2_e6  Una vuelta
+L 0x7D81 espera_vuelta2_e6  256 veces
+L 0x7D83 espera_vuelta3_e6  Tiempo
+L 0x7D8C azar_b_e6  Azar por debajo de B
+L 0x7D97 azar_b2_e6  Parte por dos
+L 0x7DA2 sortea_e6  Con nadie en la meta, el orden sale al azar
+L 0x7DB4 sortea2_e6  Uno: cuanto mas arriba iba, mas le toca
+D 0x7DD3 0x7DDB puntos_e6  Los puntos de cada puesto
+D 0x7DDB 0x7DFB p_empuje_e6  La lista de cada carrera
+D 0x7DFB 0x7E8B empujes_e6  Por piloto, 0 o 5 km/h mas
+D 0x66E9 0x7A00 resto_e6b1  Lo que hubiera en el sector. Nadie lo lee
+D 0x7E8B 0x8000 resto_e6b2  Lo que hubiera en el sector. Nadie lo lee
+L 0x7BFC hueco_e6_7BFC
+L 0x7C17 hueco_e6_7C17
+L 0x7C37 fila_sprites_e6_7C37
+L 0x7C45 fila_sprites_e6_7C45
+L 0x7C4B fila_sprites_e6_7C4B
+L 0x7C62 fila_sprites_e6_7C62
+L 0x7C6B fila_sprites_e6_7C6B
+L 0x7C75 fila_sprites_e6_7C75
+L 0x7CA3 fila_sprites_e6_7CA3
+L 0x7CAB fila_sprites_e6_7CAB
+L 0x7CB0 fila_sprites_e6_7CB0
+L 0x7CB8 fila_sprites_e6_7CB8
+L 0x7CFD nombre6_e6_7CFD
+L 0x7D24 di_normal_e6_7D24
+L 0x7D30 pon_letra_e6_7D30
+L 0x7D45 lee_letra_e6_7D45
+L 0x7D58 puesto2_e6_7D58
+L 0x7D7E espera_larga2_e6_7D7E
+L 0x7D9D azar_b2_e6_7D9D
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x7a00 0xD029 cuantos han llegado
+C 0x7a05 resultado_pinta_e6: Los ocho nombres
+C 0x7a07 fila_sprites_e6_7C37
+C 0x7a0a 0xC848 J1: 0, ha llegado
+C 0x7a0d fila_sprites_e6_7C45
+C 0x7a10 fila_sprites_e6_7C6B
+C 0x7a13 0xD029 cuantos han llegado
+C 0x7a16 fila_sprites_e6_7CB0
+C 0x7a19 0xC851 J1: fuera de carrera
+C 0x7a1d resultado_j2_e6: Solo el segundo
+C 0x7a1f 0xC800 J1: piloto, 0 a 23
+C 0x7a22 al_final_e6: Pone al piloto A el ultimo
+C 0x7a25 0xC951 J2: fuera de carrera
+C 0x7a29 resultado_dos_e6: Los dos fuera de carrera
+C 0x7a2b 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x7a2f resultado_pinta_e6: Los ocho nombres
+C 0x7a31 sortea_e6: Con nadie en la meta, el orden sale al azar
+C 0x7a34 resultado_pinta_e6: Los ocho nombres
+C 0x7a36 0xC900 J2: piloto, 0 a 23
+C 0x7a39 al_final_e6: Pone al piloto A el ultimo
+C 0x7a3c 0xC82A J1: posicion (bajo)
+C 0x7a3f 0xC92A J2: posicion (bajo)
+C 0x7a43 sin acarreo
+C 0x7a46 resultado_pinta_e6: Los ocho nombres
+C 0x7a48 cambia DE y HL
+C 0x7a4e sortea_e6: Con nadie en la meta, el orden sale al azar
+C 0x7a51 resultado_pinta_e6: Los ocho nombres
+C 0x7a53 0xC951 J2: fuera de carrera
+C 0x7a57 resultado_pinta_e6: Los ocho nombres
+C 0x7a59 0xC900 J2: piloto, 0 a 23
+C 0x7a5c al_final_e6: Pone al piloto A el ultimo
+C 0x7a64 tabla_e6: Prepara el sitio y escribe los ocho
+C 0x7a78 a cifra
+C 0x7a7b nombre6_e6_7CFD
+C 0x7a81 DE + A
+C 0x7a83 resultado_puntos2_e6: El siguiente
+C 0x7a87 resultado_puntos_e6: Los puntos
+C 0x7a89 espera_boton2_e6: Espera un boton
+C 0x7a8c fila_sprites_e6_7C37
+C 0x7a8f 0xD069 lista para ordenar: piloto y valor
+C 0x7a92 ocho
+C 0x7a96 0xC800 J1: piloto, 0 a 23
+C 0x7a9c cambia de registros
+C 0x7a9d puesto_e6: En que puesto del Mundial va el piloto A
+C 0x7aa0 cambia de registros
+C 0x7aac doce
+C 0x7ab0 ordena_e6: Ordena B bytes de mayor a menor
+C 0x7aba mundial_suma_e6: Solo cuentan los once mejores
+C 0x7ac7 mundial_e6: Suma a cada uno sus puntos, y ordena
+C 0x7ac9 ocho
+C 0x7acb fila_sprites_e6_7C6B
+C 0x7ad3 hueco_e6: La rejilla de sprites donde se escriben las letras
+C 0x7ad6 mundial_pinta_e6: La tabla del Mundial
+C 0x7ad9 0xD002 carrera, 0 a 15
+C 0x7adc x2
+C 0x7ae0 HL + A
+C 0x7ae2 empuje_e6: Que rivales correran mas en la siguiente
+C 0x7aea 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x7aee empuje2_e6: Uno
+C 0x7af7 empuje3_e6: Lo mira en la lista
+C 0x7b02 en BCD
+C 0x7b03 empuje4_e6: Lo guarda
+C 0x7b09 la ficha siguiente
+C 0x7b0a hasta la octava
+C 0x7b0d empuje2_e6: Uno
+C 0x7b0f espera_larga_e6: Una pausa
+C 0x7b12 espera_boton2_e6: Espera un boton
+C 0x7b16 siete
+C 0x7b18 0xD05A la clasificacion: ocho pilotos
+C 0x7b1d al_final3_e6: Corre a los demas
+C 0x7b1f al_final2_e6: Lo busca
+C 0x7b2a copia
+C 0x7b2e 0xC808 J1: velocidad (BCD, alto)
+C 0x7b32 0xD069 lista para ordenar: piloto y valor
+C 0x7b3b cambia DE y HL
+C 0x7b3c nombre_e6: El nombre del piloto C
+C 0x7b4b mundial_pinta2_e6: Un nombre
+C 0x7b4d ocho
+C 0x7b52 0xD06A lista para ordenar: valor
+C 0x7b5a cambia de registros
+C 0x7b5b dos_cifras_e6: En decimal
+C 0x7b60 cambia de registros
+C 0x7b62 nombre6_e6_7CFD
+C 0x7b68 nombre6_e6_7CFD
+C 0x7b6d DE + A
+C 0x7b6f mundial_pinta4_e6: El siguiente
+C 0x7b74 mundial_pinta3_e6: Sus puntos
+C 0x7b76 b48 sprites_si_c: Enciende los sprites
+C 0x7b7c divide_e6: A entre B
+C 0x7b80 a cifra
+C 0x7b82 ¿un cero?
+C 0x7b84 dos_cifras2_e6: Las dos letras
+C 0x7b8a a cifra
+C 0x7b93 divide2_e6: Resta
+C 0x7b9d ordena3_e6: El siguiente
+C 0x7ba2 ordena2_e6: Busca el mayor
+C 0x7baa ordena_e6: Ordena B bytes de mayor a menor
+C 0x7bad hueco_e6: La rejilla de sprites donde se escriben las letras
+C 0x7bb1 b03 s_motor_no: Calla un motor
+C 0x7bb6 b03 s_motor_no: Calla un motor
+C 0x7bb9 0xC808 J1: velocidad (BCD, alto)
+C 0x7bbe piloto_en_e6: Quien va en el puesto A
+C 0x7bc2 cambia DE y HL
+C 0x7bc3 nombre_e6: El nombre del piloto C
+C 0x7bcf tabla2_e6: Uno
+C 0x7bd1 b48 sprites_si_c: Enciende los sprites
+C 0x7bd8 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x7bdf b48 llena_bc: BC veces A
+C 0x7be2 0xC800 J1: piloto, 0 a 23
+C 0x7be5 b48 vram_baja: Escritura en los 64 KB de abajo
+C 0x7bec b48 llena_bc: BC veces A
+C 0x7bf0 papel_borra_e6: Colores de los sprites, y sus dibujos en blanco
+C 0x7bf8 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x7bfb cambia DE y HL
+C 0x7bff fila_sprites_e6: B sprites seguidos, de 16 en 16 puntos
+C 0x7c08 fila_sprites_e6: B sprites seguidos, de 16 en 16 puntos
+C 0x7c0f hueco_e6_7C17
+C 0x7c15 hueco_e6_7BFC
+C 0x7c19 a la VRAM
+C 0x7c1b b48 sprites_estampa: Los dibujos de los sprites en C800, para las letras de encima de la es
+C 0x7c1e b48 cambia_pagina: La que se veia pasa a pintarse, y al reves
+C 0x7c24 a la VRAM
+C 0x7c29 a la VRAM
+C 0x7c2d a la VRAM
+C 0x7c32 a la VRAM
+C 0x7c34 fila_sprites_e6: B sprites seguidos, de 16 en 16 puntos
+C 0x7c37 0xD069 lista para ordenar: piloto y valor
+C 0x7c42 copia
+C 0x7c45 0xD069 lista para ordenar: piloto y valor
+C 0x7c4d fila_sprites_e6_7C62
+C 0x7c62 la ficha siguiente
+C 0x7c63 hasta la octava
+C 0x7c66 fila_sprites_e6_7C4B
+C 0x7c6d 0xD069 lista para ordenar: piloto y valor
+C 0x7c73 fila_sprites_e6_7CAB
+C 0x7c75 cambia de registros
+C 0x7c76 +0x01 valor (bajo)
+C 0x7c79 +0x02 valor (alto)
+C 0x7c7c +0x04 el siguiente: valor (bajo)
+C 0x7c7f +0x05 el siguiente: valor (alto)
+C 0x7c85 sin acarreo
+C 0x7c88 fila_sprites_e6_7CA3
+C 0x7c8a +0x01 valor (bajo)
+C 0x7c8d +0x02 valor (alto)
+C 0x7c90 +0x04 el siguiente: valor (bajo)
+C 0x7c93 +0x05 el siguiente: valor (alto)
+C 0x7c96 +0x00 piloto
+C 0x7c99 +0x03 el siguiente: piloto
+C 0x7c9c +0x00 piloto
+C 0x7c9f +0x03 el siguiente: piloto
+C 0x7ca8 cambia de registros
+C 0x7ca9 fila_sprites_e6_7C75
+C 0x7cad fila_sprites_e6_7C6B
+C 0x7cb0 0xD05A la clasificacion: ocho pilotos
+C 0x7cb5 0xD069 lista para ordenar: piloto y valor
+C 0x7cbf fila_sprites_e6_7CB8
+C 0x7cc2 0xC70B modo: 0 TESTING, 1 GP, 2 GP(VS), 3 demostracion
+C 0x7cc7 nombre2_e6: ¿El jugador 1?
+C 0x7cc9 0xC900 J2: piloto, 0 a 23
+C 0x7ccd nombre2_e6: ¿El jugador 1?
+C 0x7ccf cambia de registros
+C 0x7cd0 0xC718 J2: nombre
+C 0x7cd3 nombre3_e6: Doce letras
+C 0x7cd5 0xC800 J1: piloto, 0 a 23
+C 0x7cd9 nombre4_e6: De la lista
+C 0x7cdb cambia de registros
+C 0x7cdc 0xC70C J1: nombre, 12 letras
+C 0x7cdf doce
+C 0x7ce1 nombre6_e6: Una
+C 0x7ce4 cambia de registros
+C 0x7ce5 0xC079 los pilotos
+C 0x7ce9 x2
+C 0x7ceb x2
+C 0x7cec HL + A
+C 0x7cee nombre5_e6: Seis letras
+C 0x7cf4 cambia de registros
+C 0x7cf5 nombre6_e6_7CFD
+C 0x7cf8 cambia de registros
+C 0x7cfa nombre6_e6: Una
+C 0x7cfd ¿un espacio?
+C 0x7d01 lee_letra_e6: Lee el dibujo de la letra de la VRAM
+C 0x7d05 dakuten
+C 0x7d07 di_dakuten_e6: El dakuten, 24 bytes antes
+C 0x7d09 circulito
+C 0x7d0b di_normal_e6: La pinta y avanza 16 bytes
+C 0x7d12 di_dakuten2_e6: Lo pinta
+C 0x7d15 pon_letra_e6: La escribe en el dibujo del sprite
+C 0x7d1a pon_letra_e6: La escribe en el dibujo del sprite
+C 0x7d1f DE + A
+C 0x7d21 di_normal_e6_7D24
+C 0x7d28 b48 vram_baja: Escritura en los 64 KB de abajo
+C 0x7d2b 0xD052 una letra, 8 bytes
+C 0x7d2e ocho
+C 0x7d32 a la VRAM
+C 0x7d34 pon_letra_e6_7D30
+C 0x7d37 HL = A
+C 0x7d3a x2
+C 0x7d3b x4
+C 0x7d3c x8
+C 0x7d3d ocho
+C 0x7d3f b48 vram_lee_alta: Lectura de los 64 KB de arriba
+C 0x7d42 0xD052 una letra, 8 bytes
+C 0x7d45 de la VRAM
+C 0x7d49 lee_letra_e6_7D45
+C 0x7d4e 0xD05A la clasificacion: ocho pilotos
+C 0x7d52 puesto2_e6_7D58
+C 0x7d56 puesto2_e6: Lo busca
+C 0x7d5a 0xD05A la clasificacion: ocho pilotos
+C 0x7d62 mira_boton_e6: Mando o teclado
+C 0x7d65 espera_boton2_e6: Espera un boton
+C 0x7d68 b02 r_mando1: Jugador 1 por el mando 1
+C 0x7d6d b02 r_teclas1: Jugador 1 por el teclado
+C 0x7d77 espera_larga2_e6_7D7E
+C 0x7d7a espera_larga2_e6: Una vuelta
+C 0x7d85 espera_vuelta3_e6: Tiempo
+C 0x7d88 espera_vuelta2_e6: 256 veces
+C 0x7d8e 0xD023 semilla del azar
+C 0x7d93 azar
+C 0x7d98 azar_b2_e6_7D9D
+C 0x7d9a de bit en bit
+C 0x7d9b azar_b2_e6: Parte por dos
+C 0x7d9d 0xD023 semilla del azar
+C 0x7da2 0xD029 cuantos han llegado
+C 0x7da7 fila_sprites_e6_7C37
+C 0x7daa 0xD05A la clasificacion: ocho pilotos
+C 0x7dad 0xD069 lista para ordenar: piloto y valor
+C 0x7db0 siete
+C 0x7dbc azar_b_e6: Azar por debajo de B
+C 0x7dc1 azar_b_e6: Azar por debajo de B
+C 0x7dc6 sortea2_e6: Uno
+C 0x7dc8 siete
+C 0x7dca fila_sprites_e6_7C6B
+C 0x7dcf fila_sprites_e6_7CB0

@@ -1,0 +1,55 @@
+# Modulo 0x21: la segunda mitad de la estampa 7, y el programa de su pantalla
+L 0x7A00 final_e7  El final del Mundial: el puesto, a cada jugador
+L 0x7A4A puesto_final_e7  En que puesto ha acabado el piloto A
+L 0x7A50 puesto_final2_e7  Lo busca
+L 0x7A5B puesto_final3_e7  En A
+L 0x7B4C color2_e7  El color 2, el de las letras, a DE
+L 0x7B61 di_e7  Un mensaje, letra a letra
+L 0x7B6F hueco_e7  La rejilla de sprites donde se escriben las letras: DE, el sitio
+L 0x7BA7 papel_borra_e7  Colores de los sprites, y sus dibujos en blanco
+L 0x7BC2 mensaje_e7  DE, el mensaje A
+L 0x7BC5 mensaje2_e7  Se salta uno
+L 0x7BCD di_nombre_e7  Las doce letras del nombre
+L 0x7BCF di_nombre2_e7  Una
+L 0x7BF0 di_letra_e7  Letra, fin de linea (0D) o final
+L 0x7BFC di_letra2_e7  Una letra
+L 0x7C09 di_dakuten_e7  El dakuten, 24 bytes antes
+L 0x7C23 di_normal2_e7  Vuelve
+L 0x7C24 lee_letra_e7  Lee el dibujo de la letra de la VRAM
+L 0x7C32 lee_letra2_e7  Una linea
+L 0x7C39 pon_letra_e7  La escribe en el dibujo del sprite
+L 0x7C44 pon_letra2_e7  Una linea
+L 0x7C4B fila_sprites_e7  B sprites seguidos, de 16 en 16 puntos
+L 0x7C78 espera_poco_e7  Lo que tarda cada letra
+L 0x7C7C espera_poco2_e7  Una vuelta
+L 0x7C86 espera_vuelta2_e7  256 veces
+L 0x7C88 espera_vuelta3_e7  Tiempo
+L 0x7C91 espera_uno_e7  Un poco
+L 0x7C94 espera_uno2_e7  Tiempo
+L 0x7C9A parpadea_e7  Las letras parpadean hasta que aprieten
+L 0x7CA1 parpadea2_e7  Una vuelta
+L 0x7CB7 parpadea3_e7  El color que toca
+L 0x7CE6 pon_sonido_e7  Lee el modulo de sonido A
+L 0x7CF2 calla_e7  Calla todo
+L 0x7D05 linea_nueva_e7  A la linea siguiente
+L 0x7D08 linea_nueva2_e7  Mira en que linea esta
+L 0x7D1B linea_nueva3_e7  Su principio
+L 0x7D1F linea_nueva4_e7  Vuelve
+D 0x7A5D 0x7B35 textos_e7  Ocho puestos y «en la general»
+D 0x7B35 0x7B4C resto_textos_e7  Codigo que nadie alcanza: otra manera de hacer parpadear el texto
+D 0x7BD9 0x7BE3 resto_di_e7  Codigo que nadie alcanza
+D 0x7C5F 0x7C6D resto_pausa_e7  Una pausa que nadie llama
+D 0x7D21 0x7D35 lineas_e7  Donde empieza cada linea
+D 0x6000 0x7A00 resto_e7b1  Lo que hubiera en el sector. Nadie lo lee
+D 0x7BEF 0x7BF0 resto_e7b2  Lo que hubiera en el sector. Nadie lo lee
+D 0x7D35 0x8000 resto_e7b3  Lo que hubiera en el sector. Nadie lo lee
+L 0x7B7B hueco_e7_7B7B
+L 0x7B8D hueco_e7_7B8D
+L 0x7B99 hueco_e7_7B99
+L 0x7BE3 di_nombre2_e7_7BE3
+L 0x7C11 di_dakuten_e7_7C11
+L 0x7C16 di_dakuten_e7_7C16
+L 0x7C6D fila_sprites_e7_7C6D
+L 0x7C71 fila_sprites_e7_7C71
+L 0x7C83 espera_poco2_e7_7C83
+L 0x7CCB parpadea3_e7_7CCB

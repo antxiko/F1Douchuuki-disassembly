@@ -1,0 +1,6 @@
+# Modulo 0x20: la primera mitad de la estampa 7
+D 0x4000 0x4020 pal_e7  Su paleta
+F 0x4000 2
+D 0x4020 0x56DB dib_e7  El dibujo: 256 x 192, comprimido
+D 0x56DB 0x6000 resto_e7  Detras del dibujo: lo que hubiera en el sector. Nadie lo lee
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

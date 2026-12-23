@@ -1,0 +1,85 @@
+# Modulo 0x1D: la segunda mitad de la estampa 5, y el programa de su pantalla
+D 0x6000 0x6D28 dib_e5b  Sigue el dibujo
+L 0x7A00 entrada_e5  Ha puntuado, y va primero del Mundial
+L 0x7A03 entrada2_e5  El aviso de la mitad del campeonato
+L 0x7A06 premia_e5  Enhorabuena, puntos de mejora y lo que toque
+L 0x7A3D premia2_e5  Sin mejora
+L 0x7A52 premia3_e5  A dos, tambien el segundo
+L 0x7A8E premia_fin_e5  Espera, y vuelve con acarreo
+L 0x7A96 aviso_e5  Tras la octava: a partir de ahora hay que puntuar
+L 0x7AB0 compara_j2_e5  A dos: si el rival va peor, no hay consejo
+L 0x7AC9 consejo_e5  Un consejo al azar: del 14 al 21 segun la carrera, y se acabo
+L 0x7AD2 consejo2_e5  Otro numero
+L 0x7ADD consejo3_e5  De cuatro en cuatro
+L 0x7AE3 consejo4_e5  Lo dice
+L 0x7AEF premio_e5  Los puntos de mejora de la carrera: 4 por ganar, 2 por puntuar y 1 por llegar
+L 0x7B05 premio_llega_e5  Ha llegado sin puntuar
+L 0x7B0A premio_puntua_e5  Del segundo al sexto
+L 0x7B11 premio_gana_e5  El primero
+L 0x7B18 mejora_e5  Si los puntos pasan del listón de su equipo, una mejora
+L 0x7B26 mejora_equipo_e5  La lista de su equipo
+L 0x7B2F mejora_nivel_e5  Segun las que lleva
+L 0x7B35 mejora_mira_e5  El liston
+L 0x7B43 mejora_da_e5  La tercera, siempre el motor: deja de gastarse
+L 0x7B57 mejora_neumaticos_e5  Neumaticos, hasta cuatro
+L 0x7B6A mejora_volante_e5  Volante, hasta cuatro
+L 0x7B71 mejora_volante2_e5  Un paso mas
+L 0x7B7A mejora_motor_e5  5 km/h mas de maxima, si no pasa de 350
+L 0x7B93 mejora_motor2_e5  La guarda
+L 0x7BC5 azar_b_e5  Azar por debajo de B
+L 0x7BD0 azar_b2_e5  Parte por dos
+L 0x7BD6 azar_b3_e5  Lo guarda
+L 0x7D9F di_e5  Un mensaje
+L 0x7DAD hueco_e5  La rejilla de sprites donde se escriben las letras: DE, el sitio
+L 0x7DB9 hueco_fila_e5  Una fila
+L 0x7DCB hueco_fin_e5  Fin de la lista de sprites
+L 0x7DD0 papel_e5  Limpia y prepara el sitio del texto
+L 0x7DE1 papel_borra_e5  Colores de los sprites, y sus dibujos en blanco
+L 0x7DFD mensaje_e5  DE, el mensaje A
+L 0x7E00 mensaje2_e5  Se salta uno
+L 0x7E08 di_nombre_e5  Las doce letras del nombre
+L 0x7E0A di_nombre2_e5  Una
+L 0x7E14 di_texto_e5  Hasta un codigo menor de 0x20
+L 0x7E1E di_letra_e5  Letra, fin de linea (0D) o final
+L 0x7E2A di_letra2_e5  Una letra
+L 0x7E37 di_dakuten_e5  El dakuten, 24 bytes antes
+L 0x7E3F di_dakuten2_e5  Lo pinta
+L 0x7E44 di_normal_e5  La pinta y avanza 16 bytes
+L 0x7E4E di_normal2_e5  Vuelve
+L 0x7E4F lee_letra_e5  Lee el dibujo de la letra de la VRAM
+L 0x7E5D lee_letra2_e5  Una linea
+L 0x7E64 pon_letra_e5  La escribe en el dibujo del sprite
+L 0x7E6F pon_letra2_e5  Una linea
+L 0x7E76 fila_sprites_e5  B sprites seguidos, de 16 en 16 puntos
+L 0x7E8A puesto_e5  En que puesto del Mundial va el piloto A
+L 0x7E8F puesto2_e5  Lo busca
+L 0x7EA6 espera_vuelta2_e5  256 veces
+L 0x7EA8 espera_vuelta3_e5  Tiempo
+L 0x7EB1 llena_v_e5  BC veces A
+L 0x7EB9 vram_pag_e5  Escritura en la pagina oculta
+L 0x7EBD vram_pag2_e5  R#14 y la direccion
+L 0x7ED4 sube_abajo_e5  B bytes de DE a los 64 KB de abajo
+L 0x7ED8 sube_abajo2_e5  Uno
+L 0x7EE0 vram_abajo_e5  En los 64 KB de abajo
+L 0x7EE4 espera_boton_e5  Una pausa, y espera un boton
+L 0x7EE7 espera_boton2_e5  Mando o teclado
+L 0x7EF4 di_mejora_e5  El mensaje, y un dibujo de lo mejorado
+L 0x7F06 di_mejora2_e5  Cual
+L 0x7F4E di_mejora3_e5  Sus sprites
+L 0x7F57 di_mejora4_e5  Uno
+L 0x7FA0 linea_nueva_e5  A la linea siguiente
+L 0x7FA3 linea_nueva2_e5  Mira en que linea esta
+L 0x7FB6 linea_nueva3_e5  Su principio
+L 0x7FBA linea_nueva4_e5  Vuelve
+D 0x7B9B 0x7BA7 listones_equipo_e5  Que lista de listones usa cada equipo
+D 0x7BA7 0x7BC5 listones_e5  Las tres listas: puntos que hacen falta para cada mejora
+D 0x7BDB 0x7D9F textos_e5  Los mensajes
+D 0x7F6D 0x7FA0 dib_mejora_e5  Que dibujo va con cada mejora, y sus 32 bytes
+D 0x7FBC 0x7FD0 lineas_e5  Donde empieza cada linea
+D 0x6D28 0x7A00 resto_e5b1  Lo que hubiera en el sector. Nadie lo lee
+D 0x7E1D 0x7E1E resto_e5b2  Lo que hubiera en el sector. Nadie lo lee
+D 0x7FD0 0x8000 resto_e5b3  FF
+L 0x7E96 puesto2_e5_7E96
+L 0x7E98 puesto2_e5_7E98
+L 0x7E9C puesto2_e5_7E9C
+L 0x7EA3 puesto2_e5_7EA3

@@ -1,0 +1,98 @@
+# Modulo 0x0F, los ultimos 0x400: se copian de 5C00 a D100 y los usan la carrera y las estampas
+B 0xD100 ===== ESTAMPAS =====
+L 0xD100 estampa  Lee la estampa A (dos modulos, en 4000 y 6000), la pinta en SCREEN 5 y deja su programa en 7A00
+C 0xD101 la estampa n son los modulos 12 + 2n y 13 + 2n
+L 0xD124 estampa_byte  Descomprime: un byte repetido dos veces lleva detras cuantas mas
+L 0xD139 estampa_repite  Cuenta de 16 bits: cada 0 son 256 mas
+L 0xD13C estampa_cuenta  El byte de la cuenta
+L 0xD145 estampa_cuenta2  C, lo que falta
+L 0xD149 estampa_repite2  Una vez mas
+B 0xD155 ===== DOS PAGINAS =====
+L 0xD155 cambia_pagina  La que se veia pasa a pintarse, y al reves
+L 0xD168 ensena  Cambia de pagina en el proximo cuadro y espera a que pase
+L 0xD16F ensena_espera  La interrupcion lo pone a 0
+B 0xD17C ===== LA PISTA =====
+L 0xD17C pinta_pista  La ventana: 23 filas de 12 casillas. DE, los tipos de fila; HL, donde; A, las casillas que va corrida
+L 0xD187 pinta_fila  Una fila: su tipo dice de que piezas se compone, y su X donde empieza
+L 0xD1A5 pinta_fila2  Lo que se sale por la izquierda
+L 0xD1B6 pinta_fila3  32 casillas mas abajo
+L 0xD1B9 piezas  Las piezas de una fila hasta llenar las 12 casillas
+L 0xD1BE piezas_otra  Una
+L 0xD1CC pieza  Segun el valor: un color liso de 1 a 8 casillas, o una serie de casillas distintas
+L 0xD1D1 pieza_busca  Las once lisas
+L 0xD1DA pieza_busca2  Las siete series
+L 0xD1E2 serie  Una serie: su principio y cuantas casillas
+L 0xD1F1 serie_fuera  Queda toda fuera, por la izquierda
+L 0xD1F3 serie_recorta  Recorta lo que se sale
+L 0xD201 serie_busca  Donde estan sus casillas
+L 0xD20C serie_busca2  Por el ancho
+L 0xD215 serie_cabe  Recorta por la derecha
+L 0xD21F serie_cabe2  Lo que falta por llenar
+L 0xD222 serie_pinta  Una casilla. De 0xC0 en adelante es relativa al decorado
+L 0xD22E serie_pinta2  Con el desplazamiento que toque
+L 0xD237 lisa  Una pieza lisa
+L 0xD241 lisa_fuera  Fuera por la izquierda
+L 0xD243 lisa_recorta  Recorta
+L 0xD24F lisa_cabe  Por la derecha
+L 0xD258 lisa_cabe2  Lo que falta
+L 0xD25E lisa_pinta  La repite
+B 0xD263 ===== VRAM =====
+L 0xD263 sube_alta  BC bytes de DE a la VRAM 1:HL
+L 0xD266 sube_sigue  Uno
+L 0xD270 vram_ventana  A la ventana del jugador que toque
+L 0xD275 vram_alta  Escritura en los 64 KB de arriba
+L 0xD279 vram_oculta  Escritura en la pagina que no se ve
+L 0xD27D vram_pon  R#14, y los 14 bits de abajo
+L 0xD294 vram_baja  Escritura en los 64 KB de abajo
+L 0xD2AC vram_lee_alta  Lectura de los 64 KB de arriba
+L 0xD2B0 vram_lee_oculta  Lectura de la pagina que no se ve
+L 0xD2B4 vram_lee_pon  R#14 y la direccion, sin el bit de escritura
+L 0xD2C9 llena  B veces A en la pagina oculta
+L 0xD2CE llena_uno  Una
+L 0xD2D4 descomprime_c  Un dibujo comprimido a la pagina oculta; 0x59 0x59 0x59 lo acaba
+L 0xD2D8 descomprime_c2  Un byte
+L 0xD2E4 descomprime_c3  Repetido: la cuenta
+L 0xD2EA descomprime_c4  256 mas
+L 0xD2F0 descomprime_c5  Las que falten
+L 0xD2F6 descomprime_c6  ¿Es el final?
+L 0xD2F9 descomprime_c7  Lo es si hay otro
+L 0xD2FC sube_b  B bytes de DE a la pagina oculta
+L 0xD2FF sube_b2  Uno
+L 0xD307 sube_bc  BC bytes
+L 0xD30A sube_bc2  Uno
+L 0xD315 tercio  Suma el tercio de la pantalla y el del jugador
+L 0xD320 sube_tercios  Los mismos dibujos en los tres tercios
+L 0xD33E sube_tercio  En el tercio que se esta pintando
+L 0xD346 llena_tercios  El mismo byte en los tres
+B 0xD361 ===== REGISTROS =====
+L 0xD361 apaga  Apaga la pantalla
+L 0xD371 enciende  La enciende
+L 0xD381 pon_pagina  Las siete parejas de la pagina A
+L 0xD38E pon_pagina2  De una vez
+D 0xD397 0xD3A1 p_paginas  0 y 2, la primera; 1 y 3, la segunda; 4, la de la parrilla
+F 0xD397 w5
+D 0xD3A1 0xD3AF regs_pag0  R#4, R#3, R#10, R#6, R#2, R#5 y R#11
+F 0xD3A1 2
+D 0xD3AF 0xD3BD regs_pag1  Lo mismo, 0x4000 mas arriba
+F 0xD3AF 2
+D 0xD3BD 0xD3CB regs_pag4  La de la parrilla y las letras
+F 0xD3BD 2
+D 0xD3CB 0xD3CF resto_d3cb  Dos parejas sueltas; nadie las manda
+F 0xD3CB 2
+L 0xD3CF pon_screen4  SCREEN 4
+L 0xD408 pon_screen5  SCREEN 5, 192 lineas
+L 0xD44B sprites_estampa  Los dibujos de los sprites en C800, para las letras de encima de la estampa
+L 0xD456 sprites_16  Sprites de 16 x 16
+L 0xD466 sprites_si_c  Enciende los sprites
+L 0xD476 sprites_no_c  Los apaga
+L 0xD486 fin_carrera  Fin: H.KEYI como estaba, vuelve a leer los modulos 0, 1 y 2 y sigue en 4080
+L 0xD4A4 limpia  Una pausa y calla
+L 0xD4B2 a_screen4  Apaga, SCREEN 4 y paleta de la carrera
+L 0xD4BF pon_paleta_c  Los 16 colores de HL
+L 0xD4C9 pon_paleta_c2  Un byte
+L 0xD4D1 borra_letras  La pantalla de la parrilla, a espacios
+L 0xD4DC llena_bc  BC veces A
+L 0xD4E4 a_hiragana_c  Cambia katakana e hiragana, menos la raya y los dakuten
+D 0xD4F6 0xD500 resto_d4f6  FF
+C 0xD228 cambia el desplazamiento de D22B, dos lineas mas abajo
+C 0xD4F3 el 0x20 se cambia desde fuera (D4F4): con 0, la letra sale tal cual

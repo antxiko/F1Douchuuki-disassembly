@@ -1,0 +1,12 @@
+# Modulo 0x0E: copia exacta del 0x09. Nadie la lee
+D 0x4000 0x4900 formas_copia  Los sprites de los doce coches de carreras: recto y torcido a cada lado, dos mitades de color, 0xC0 bytes por equipo
+F 0x4000 32
+D 0x4900 0x4B00 formas_trafico_copia  Camion, coches y los dos charcos, de aceite y de agua
+F 0x4900 32
+D 0x4B00 0x4F80 colores_copia  Los colores de cada coche, 0x60 bytes
+F 0x4B00 16
+D 0x4F80 0x5080 colores_trafico_copia  Y los del trafico
+F 0x4F80 16
+D 0x5080 0x5800 hueco_09_copia  Casi todo ceros. Nadie lo lee
+D 0x5800 0x6000 letras_c_copia  256 letras de 8 x 8 para la carrera y las estampas, con los numeros del panel
+F 0x5800 8

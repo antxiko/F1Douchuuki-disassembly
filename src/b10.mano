@@ -1,0 +1,5 @@
+# Modulo 0x10: los doce coches de perfil, para elegir equipo; se lee en 8000
+D 0x8000 0x8E17 coches_1  Los seis primeros, comprimidos: a la VRAM 1:0100
+D 0x8E17 0x9000 resto_10a  Nadie lo lee
+D 0x9000 0x9E9C coches_2  Los otros seis: a la 1:8100
+D 0x9E9C 0xA000 resto_10b  Nadie lo lee

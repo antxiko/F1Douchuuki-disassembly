@@ -1,0 +1,2 @@
+# Modulos 0x0C y 0x0D: los 16 circuitos; van seguidos a la VRAM 1:4000 y se leen de alli
+D 0x4000 0x6000 pistas_a  Circuitos 0 a 7: una cuenta y tercetos de tramo (y paisaje), X y cuenta del siguiente

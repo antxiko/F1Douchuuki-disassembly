@@ -1,0 +1,14 @@
+# Modulo 0x0A: los dibujos de la pista, en 0x4000. El fondo va dos veces: los 0x4CF0 de diferencia son la otra mitad del movimiento de lado
+D 0x4000 0x4008 cab_0a  Ocho bytes
+D 0x4008 0x4CF8 fondo_a  Casillas de la carretera, el arcen, los arboles, las casas, los letreros, la ciudad y los boxes
+F 0x4008 8
+D 0x4CF8 0x59E8 fondo_b  Las mismas, cuatro puntos mas alla
+F 0x4CF8 8
+D 0x59E8 0x5B70 bordes  Bordes de las curvas
+F 0x59E8 8
+D 0x5B70 0x5BB0 semaforo_dib  El semaforo: apagado, rojo y verde
+F 0x5B70 8
+D 0x5BB0 0x5CFC panel_1  El panel, comprimido: dibujo del primer tercio
+D 0x5CFC 0x5E2E panel_2  Del segundo
+D 0x5E2E 0x5F96 panel_3  Del tercero
+D 0x5F96 0x6000 panel_4  Colores del primero; sigue en 0B

@@ -1,0 +1,79 @@
+# Modulo 0x1B: la segunda mitad de la estampa 4, y el programa de su pantalla
+D 0x6000 0x6D04 dib_e4b  Sigue el dibujo
+L 0x7A00 entrada_e4  Ha puntuado en el Mundial
+L 0x7A03 entrada2_e4  El aviso de la mitad del campeonato
+L 0x7A06 premia_e4  Enhorabuena, puntos de mejora y lo que toque
+L 0x7A30 premia_fin_e4  Espera, y vuelve con acarreo
+L 0x7A38 aviso_e4  Tras la octava: a partir de ahora hay que puntuar
+L 0x7A52 compara_j2_e4  A dos: si el rival va peor, no hay consejo
+L 0x7A74 consejo2_e4  Otro numero
+L 0x7A7F consejo3_e4  De cuatro en cuatro
+L 0x7A85 consejo4_e4  Lo dice
+L 0x7A91 premio_e4  Dos puntos de mejora por puntuar
+L 0x7A98 mejora_e4  Si los puntos pasan del liston de su equipo, una mejora
+L 0x7AA6 mejora_equipo_e4  La lista de su equipo
+L 0x7AAF mejora_nivel_e4  Segun las que lleva
+L 0x7AB5 mejora_mira_e4  El liston
+L 0x7AC3 mejora_da_e4  La tercera, siempre el motor: deja de gastarse
+L 0x7AD7 mejora_neumaticos_e4  Neumaticos, hasta cuatro
+L 0x7AEA mejora_volante_e4  Volante, hasta cuatro
+L 0x7AF1 mejora_volante2_e4  Un paso mas
+L 0x7AFA mejora_motor_e4  5 km/h mas de maxima, si no pasa de 350
+L 0x7B13 mejora_motor2_e4  La guarda
+L 0x7B45 azar_b_e4  Azar por debajo de B
+L 0x7B50 azar_b2_e4  Parte por dos
+L 0x7B56 azar_b3_e4  Lo guarda
+L 0x7D1E di_e4  Un mensaje
+L 0x7D2C hueco_e4  La rejilla de sprites donde se escriben las letras: DE, el sitio
+L 0x7D38 hueco_fila_e4  Una fila
+L 0x7D60 papel_borra_e4  Colores de los sprites, y sus dibujos en blanco
+L 0x7D7C mensaje_e4  DE, el mensaje A
+L 0x7D7F mensaje2_e4  Se salta uno
+L 0x7D87 di_nombre_e4  Las doce letras del nombre
+L 0x7D89 di_nombre2_e4  Una
+L 0x7D93 di_texto_e4  Hasta un codigo menor de 0x20
+L 0x7D9D di_letra_e4  Letra, fin de linea (0D) o final
+L 0x7DA9 di_letra2_e4  Una letra
+L 0x7DB6 di_dakuten_e4  El dakuten, 24 bytes antes
+L 0x7DBE di_dakuten2_e4  Lo pinta
+L 0x7DC3 di_normal_e4  La pinta y avanza 16 bytes
+L 0x7DCD di_normal2_e4  Vuelve
+L 0x7DCE lee_letra_e4  Lee el dibujo de la letra de la VRAM
+L 0x7DDC lee_letra2_e4  Una linea
+L 0x7DE3 pon_letra_e4  La escribe en el dibujo del sprite
+L 0x7DEE pon_letra2_e4  Una linea
+L 0x7DF5 fila_sprites_e4  B sprites seguidos, de 16 en 16 puntos
+L 0x7E09 puesto_e4  En que puesto del Mundial va el piloto A
+L 0x7E0E puesto2_e4  Lo busca
+L 0x7E25 espera_vuelta2_e4  256 veces
+L 0x7E27 espera_vuelta3_e4  Tiempo
+L 0x7E30 llena_v_e4  BC veces A
+L 0x7E38 vram_pag_e4  Escritura en la pagina oculta
+L 0x7E3C vram_pag2_e4  R#14 y la direccion
+L 0x7E53 sube_abajo_e4  B bytes de DE a los 64 KB de abajo
+L 0x7E57 sube_abajo2_e4  Uno
+L 0x7E5F vram_abajo_e4  En los 64 KB de abajo
+L 0x7E63 espera_boton_e4  Una pausa, y espera un boton
+L 0x7E66 espera_boton2_e4  Mando o teclado
+L 0x7E85 di_mejora2_e4  Cual
+L 0x7ECD di_mejora3_e4  Sus sprites
+L 0x7ED6 di_mejora4_e4  Uno
+L 0x7F1F linea_nueva_e4  A la linea siguiente
+L 0x7F22 linea_nueva2_e4  Mira en que linea esta
+L 0x7F35 linea_nueva3_e4  Su principio
+L 0x7F39 linea_nueva4_e4  Vuelve
+D 0x7B1B 0x7B27 listones_equipo_e4  Que lista de listones usa cada equipo
+D 0x7B27 0x7B45 listones_e4  Las tres listas: puntos que hacen falta para cada mejora
+D 0x7B5B 0x7D1E textos_e4  Los mensajes
+D 0x7EEC 0x7F1F dib_mejora_e4  Que dibujo va con cada mejora, y sus 32 bytes
+D 0x7F3B 0x7F4F lineas_e4  Donde empieza cada linea
+D 0x6D04 0x7A00 resto_e4b1  Lo que hubiera en el sector. Nadie lo lee
+D 0x7D9C 0x7D9D resto_e4b2  Lo que hubiera en el sector. Nadie lo lee
+D 0x7F4F 0x8000 resto_e4b3  Lo que hubiera en el sector. Nadie lo lee
+L 0x7D4A hueco_fila_e4_7D4A
+L 0x7D4F hueco_fila_e4_7D4F
+L 0x7E15 puesto2_e4_7E15
+L 0x7E17 puesto2_e4_7E17
+L 0x7E1B puesto2_e4_7E1B
+L 0x7E22 puesto2_e4_7E22
+L 0x7E73 espera_boton2_e4_7E73

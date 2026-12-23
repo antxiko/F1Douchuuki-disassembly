@@ -1,0 +1,2 @@
+D 0x8C00 0x9000 resto_8c00  El residente se copia hasta CBFF; esto no lo lee nadie
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

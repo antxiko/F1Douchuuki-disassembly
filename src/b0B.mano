@@ -1,0 +1,275 @@
+# Modulo 0x0B: la pista, en 0x6000. Datos de los tramos y las rutinas de choque, desgaste y sprites
+B 0x6000 ===== DIBUJOS DEL PANEL Y PIEZAS DE LA PISTA =====
+D 0x6000 0x6309 panel_dibujos  Dibujos y colores del panel, comprimidos: empiezan en 0A (5BB0, 5CFC, 5E2E y 5F96) y siguen aqui (6082 y 61DC)
+D 0x6309 0x63C9 panel_casillas  El panel: 24 filas de ocho casillas
+F 0x6309 8
+D 0x63C9 0x647A tramo_centro  Para cada tipo de fila, donde cae el centro de la pista (abajo) y lo ancha que es (arriba)
+F 0x63C9 16
+D 0x647A 0x648C pieza_limites  Los limites de los codigos: once lisas y siete series
+D 0x648C 0x649A p_series  Las siete series de casillas
+F 0x648C w7
+D 0x649A 0x64A5 lisas  La casilla de cada pieza lisa
+D 0x64A5 0x6712 series  Las casillas de las series
+D 0x6712 0x6C9A filas  Los tipos de fila: hasta ocho piezas cada uno
+F 0x6712 8
+D 0x6C9A 0x6CA2 p_decorados  Los dos juegos de decorado, segun el fotograma
+F 0x6C9A w4
+D 0x6CA2 0x6CE0 decorados  Que casilla es cada codigo 0xC0 a 0xFF
+D 0x6CE0 0x6D44 p_tramos  Los 50 tramos
+F 0x6CE0 w8
+D 0x6D44 0x6E44 tramos  Cuantas filas tiene cada uno, y sus tipos
+B 0x6E44 ===== LAS DOS VENTANAS =====
+L 0x6E44 ventana1  La del jugador 1, en la columna 20
+L 0x6E70 ventana1_b  Su decorado
+L 0x6E8F ventana2  La del otro, en la columna 0
+L 0x6EBC ventana2_b  Su decorado
+L 0x6ED9 ventana  La pinta, y sube a la VRAM los dibujos que hagan falta para lo que se ve
+L 0x6F03 ventana_limpia  ¿Quedan rotulos de publicidad a la vista?
+L 0x6F0E tercio_dibujos  Ocho filas: los dibujos de su tercio, sin repetir ninguno
+L 0x6F16 tercio_dibujos2  Aun no se ha subido nada
+L 0x6F1B tercio_fila  Una fila
+L 0x6F28 tercio_busca  Que clase de fila es
+L 0x6F2F tercio_sigue  Las lineas de la carretera, que van siempre
+L 0x6F41 tercio_salta  A la rutina de su clase
+D 0x6F51 0x6F6D fila_limites  Los limites de las 27 clases
+D 0x6F6D 0x6FA3 p_clases  Y la rutina de cada una
+F 0x6F6D w9
+B 0x6FA3 ===== DIBUJOS SEGUN LO QUE SE VE =====
+L 0x6FA3 dib_siempre  Lo de siempre: el borde de la carretera
+L 0x6FB4 dib_recta  Lineas de la recta
+L 0x6FCE dib_recta2  Y el arcen
+L 0x6FED dib_arboles  Los arboles
+L 0x700C dib_anuncio1  Un letrero grande, de cuatro columnas
+L 0x704D dib_casas  Casas
+L 0x706C dib_anuncio2  De siete columnas
+L 0x70AA dib_anuncio3  Las otras siete
+L 0x70E8 dib_columna  Una columna del letrero, en dibujo y en color
+L 0x710F dib_curva  El borde de una curva
+L 0x711E dib_curva2  Sigue
+L 0x712C dib_curva3  Y su color
+L 0x7146 dib_izq  Curva suave a la izquierda
+L 0x716C dib_izq2  Resta el desplazamiento
+L 0x7171 dib_izq3  Lo sube
+L 0x7180 dib_izq_b  Sin la mediana
+L 0x7198 dib_izq_b2  Resta
+L 0x719D dib_izq_b3  Lo sube
+L 0x71B7 dib_izq_b4  Sigue
+L 0x71BF dib_izq2x  Curva fuerte a la izquierda
+L 0x71E3 dib_izq2x2  Resta
+L 0x71E8 dib_izq2x3  Lo sube
+L 0x71F7 dib_der2x  Curva fuerte a la derecha
+L 0x7219 dib_der2x2  Resta
+L 0x721E dib_der2x3  Lo sube
+L 0x7234 dib_der  Curva suave a la derecha
+L 0x7258 dib_der2  Resta
+L 0x725D dib_der3  Lo sube
+L 0x7273 dib_der_b  Sin la mediana
+L 0x7289 dib_der_b2  Resta
+L 0x728E dib_der_b3  Lo sube
+L 0x72A4 dib_der_c  Con el arcen
+L 0x72BA dib_der_c2  Resta
+L 0x72BF dib_der_c3  Lo sube
+L 0x72E0 dib_der_c4  Sigue
+L 0x72EE dib_puente  El mar a los lados
+L 0x7303 dib_izq_c  A la izquierda, con el arcen
+L 0x731B dib_izq_c2  Resta
+L 0x7320 dib_izq_c3  Lo sube
+L 0x7341 dib_izq_c4  Sigue
+L 0x734F dib_ciudad  Ciudad: 24 casillas y sus colores
+L 0x736E dib_box1  Entrada de boxes, un lado
+L 0x738F dib_box2  El otro
+L 0x73B0 dib_box3  Salida de boxes
+L 0x73D1 dib_box4  El otro lado
+L 0x73F2 dib_box_a  Las esquinas
+L 0x7409 dib_box_b  Las otras esquinas
+L 0x7420 dib_box5  Carril de boxes
+L 0x7458 dib_box6  El otro lado
+L 0x7490 dib_seis  Dos tiras de 24 bytes
+L 0x749D dib_seis2  La segunda
+L 0x74A5 dib_seis3  La sube
+D 0x74AB 0x74E0 resto_74ab  Otra rutina de dibujo, en codigo que nadie alcanza
+L 0x74E0 dib_mediana  La mediana de las curvas
+L 0x74FA dib_mediana2  Su color
+L 0x7503 dib_raya  Las rayas blancas, medio punto mas abajo en los cuadros impares
+L 0x751D dib_raya2  Sigue
+L 0x752F dib_raya3  Dibujo
+L 0x7541 dib_raya4  Color
+L 0x754A dib_plaza1  Las plazas de la P
+L 0x75A4 dib_plaza2  Las del otro lado
+L 0x75FE dib_corre  Ocho lineas, corridas lo que diga el desplazamiento
+L 0x7607 dib_corre2  Las sube
+L 0x760E dib_paisaje  El paisaje, segun los dos bits de arriba del tramo
+L 0x7622 dib_paisaje2  80 bytes por paisaje
+L 0x7626 dib_paisaje3  Lo sube
+L 0x762E dib_paisaje_color  Y sus dos colores, que alternan cada cuatro u ocho lineas
+L 0x7637 dib_paisaje_color2  Los dos
+L 0x7649 dib_color_a  Uno
+L 0x7653 dib_color_b  El otro
+L 0x765F dib_color_c  Sigue
+L 0x7667 dib_color_d  Lo que falta
+L 0x766D dib_color16  16 bytes del segundo
+L 0x7670 dib_color16_b  Uno
+D 0x7675 0x767F paisaje_colores  Dos colores por paisaje
+F 0x7675 2
+L 0x767F dib_salida  La parrilla: los corchetes de cada plaza
+L 0x76A5 dib_salida2  Su color
+L 0x76AB dib_meta  La linea de meta
+L 0x76BF dib_fondo  El fondo liso, con las lineas corridas
+L 0x76CB dib_fondo2  El otro fotograma
+L 0x76CE dib_fondo3  Resta el desplazamiento
+L 0x76D7 dib_fondo4  A los tres tercios
+B 0x76E5 ===== DIBUJO DEL COCHE =====
+L 0x76E5 coche_der  Ruedas a la derecha
+L 0x76F1 coche_recto  Rectas
+L 0x76FD coche_izq  A la izquierda
+L 0x7707 coche_quieto  Si esta fijo, no cambia: quita la vuelta de la pila
+D 0x770E 0x7717 resto_770e  Codigo que nadie alcanza
+L 0x7717 vent_colores  A la VRAM 0240, 80 bytes
+L 0x771C vent_sube  B bytes de D013 + DE
+B 0x7727 ===== EMPEZAR UN CIRCUITO =====
+L 0x7727 empieza_pista  Paleta, dibujo del recorrido y principio de la lista de tramos
+L 0x773A empieza_pista2  La paleta
+L 0x7746 empieza_pista3  0x11C bytes del circuito, desde 8000 + 0x180 x n: el trafico
+L 0x775D empieza_pista4  Uno
+L 0x7766 empieza_pista5  Donde empieza y donde acaba
+L 0x776F empieza_pista6  Y la primera cuenta
+D 0x7790 0x77A0 pista_paleta  Que paleta lleva cada circuito: 00, 20 o 40
+B 0x77A0 ===== CHOQUES =====
+L 0x77A0 roza  Mira en la VRAM que hay a los lados del coche: contra lo que no es carretera, golpe
+L 0x77BD roza_der  Va a la derecha
+L 0x77D3 roza_coche  ¿Le ha tocado otro coche?
+L 0x77E0 roza_coche2  Sale despedido
+L 0x77E7 roza_no  Nada
+L 0x77EC roza_izq  La casilla de la izquierda
+L 0x77FB roza_izq2  Sin la variante
+L 0x7808 roza_izq3  Con letreros a la vista el limite es otro
+L 0x780C roza_dcha  La de la derecha
+L 0x781B roza_dcha2  Sin la variante
+L 0x7828 roza_dcha3  El otro limite
+L 0x782C sale_despacio  Fuera de la pista: derrapa y pierde 14 km/h por cuadro, o A si va a menos de 100
+L 0x783B sale_despacio2  Desgasta neumaticos
+L 0x7842 mira_fila  Que tipo de fila hay debajo del coche, y donde empieza
+L 0x7865 mira_choque  Que hay justo delante: cero, carretera; acarreo, un golpe
+L 0x786C mira_nada  Nada
+L 0x786E mira_choque2  Lee dos casillas
+L 0x787F mira_choque3  La otra
+L 0x788A mira_choque4  La mayor
+L 0x788E mira_choque5  Sin la variante
+L 0x7894 mira_choque6  Hierba, 1C y 1D
+L 0x78A1 mira_hierba  Pisa la hierba
+L 0x78A3 mira_duro  Algo duro
+L 0x78B3 mira_golpe  Se para en seco
+L 0x78C9 mira_duro2  Distintas: solo la mitad
+L 0x78CD mira_boxes  ¿Ha entrado en el area de servicio? Si va por la izquierda del todo, el juego toma el mando
+L 0x78F7 mira_boxes2  Donde acaba
+L 0x7907 mira_boxes3  El paso en el que esta
+B 0x790C ===== HACIA DONDE VA UN RIVAL =====
+L 0x790C esquiva  Que trafico hay en el sitio al que va
+L 0x791D esquiva2  Delante de la ventana
+L 0x792F esquiva3  La siguiente
+L 0x794E esquiva4  Lo justo
+L 0x7951 esquiva_recto  Recto
+L 0x7954 esquiva_algo  Hay algo: cuanto ocupa
+L 0x7964 esquiva_algo2  Por que lado
+L 0x7970 esquiva_algo3  Cabe
+L 0x7977 esquiva_algo4  Segun el sitio
+L 0x7984 esquiva_der  A la derecha
+L 0x7986 esquiva_fin  Si no puede, frena
+D 0x7991 0x79C0 boxes_centros  El centro del carril en cada fila de un area de servicio
+L 0x79C0 timon  B: 1 a la izquierda, 4 a la derecha, 0 recto. Los rivales paran cuando les queda poca gasolina o van gastados
+L 0x79EB timon_boxes  Va a boxes: con los centros del carril
+L 0x79F2 timon_centro  El centro de la pista
+L 0x79F8 timon_centro2  Mas la X de la fila
+L 0x7A21 timon_der  A la derecha
+L 0x7A24 timon_izq  ¿Se ha ido al otro lado?
+L 0x7A41 timon_izq2  Mira si puede
+L 0x7A4D timon_izq3  A la izquierda
+L 0x7A50 timon_recto  Recto
+B 0x7A53 ===== FRENOS, MARCADOR Y PINCHAZOS =====
+L 0x7A53 freno  Con el freno apretado: 50 km/h menos y desgaste. Rotos, solo responden una de cada seis veces
+L 0x7A65 freno_roto  Otras cinco
+L 0x7A68 freno_si  Frena
+L 0x7A6D numero4  Cuatro cifras de DE en decimal
+L 0x7A88 numero_cifra  Una cifra
+L 0x7A8A numero_resta  Resta hasta pasarse
+L 0x7A93 numero_pon  La escribe
+L 0x7A98 pierde_control  Con los neumaticos muy gastados (0x90), el coche se empieza a ir
+L 0x7AB1 volante_loco  Lo que hace el volante: el mando, o el derrape que toque
+L 0x7AC4 volante_mando  El mando
+L 0x7AC8 derrape  Una de cuatro series de ocho cuadros
+L 0x7ADC derrape2  Los ultimos
+L 0x7AE1 derrape3  La serie
+L 0x7AEC derrape4  Lo que hace en este
+L 0x7AEE derrape_series  El `ret` y, detras, las cuatro series: ocho valores cada una
+D 0x7AEF 0x7B0D derrape_lista  Sigue
+B 0x7B0D ===== SPRITES =====
+L 0x7B0D sprites  Prepara la lista de los que se ven en las dos ventanas y la sube
+L 0x7B1B sprites_j1  Sitio de los dos jugadores
+L 0x7B48 sprites_trafico1  El trafico del circuito, en la ventana 1
+L 0x7B9E sprites_charco  El charco que haya en la carretera
+L 0x7BBF sprites_colores  El color de cada uno
+L 0x7BDD sprites_colores2  El siguiente
+L 0x7BE1 sprites_sube  A la VRAM: con mas de 16, el resto a la segunda tabla
+L 0x7BF3 sprites_uno  Dos sprites por coche: las dos mitades de color
+D 0x7C24 0x7C27 resto_7c24  Codigo que nadie alcanza
+L 0x7C27 sprites_fin  La marca de fin
+L 0x7C2B sprites_coches  Los coches que se ven desde la ficha IX
+L 0x7C33 sprites_coche  Uno
+L 0x7C43 sprites_coche2  Si cae dentro del ancho de la ventana
+L 0x7C62 sprites_coche3  El siguiente
+L 0x7C6A sprites_solo  En boxes no se ve a nadie mas
+L 0x7C6C sprites_coche4  Su sitio
+L 0x7C99 sprites_coche5  No cabe
+L 0x7C9D distancia  Cuantos puntos por delante o por detras; acarreo si no se ve
+L 0x7CA4 distancia2  Resta
+L 0x7CB1 distancia3  Lejos
+L 0x7CB3 trafico_de  Que coche toca en la posicion HL: uno cada 64 puntos, y la lista se repite cada 376
+L 0x7CCE trafico_de2  Da la vuelta
+L 0x7CD8 trafico_de3  HL, su byte
+L 0x7CDD trafico_de4  Justo
+D 0x7CE2 0x7CF3 trafico_vaiven  Los que cambian de carril: 16 sitios
+L 0x7CF3 trafico  Los que se ven en una ventana
+L 0x7D03 trafico_uno  Uno
+L 0x7D09 trafico_no  No se ve
+L 0x7D0A trafico_otro  El siguiente
+L 0x7D0E trafico_pinta  Su sitio
+L 0x7D46 trafico_pinta2  La X, con la curva
+L 0x7D5E trafico_pinta3  La otra ventana
+L 0x7D64 trafico_pinta4  Cabe
+L 0x7D75 trafico_choca  ¿Toca al jugador?
+L 0x7D8F trafico_choca2  Por que lado
+L 0x7D92 trafico_dibujo  Que dibujo es
+L 0x7D99 trafico_dibujo2  Los del tipo 0 son camiones: dos sprites de alto
+L 0x7DBE trafico_sigue  El siguiente
+L 0x7DC3 trafico_equis  Donde cae la pista en la fila A
+L 0x7DF4 trafico_equis2  Suma
+L 0x7DF8 vaiven  Los que cambian de carril
+L 0x7E0E vaiven2  Su sitio
+L 0x7E11 pausa_b  Una pausa. Nadie la llama
+B 0x7E1F ===== CHARCOS =====
+L 0x7E1F charco  Busca en la ventana un tramo con un charco en medio, y mira si se pisa
+L 0x7E36 charco2  Fila a fila
+L 0x7E40 charco3  Lo hay: aceite o agua
+L 0x7E6B charco4  Su sitio
+L 0x7E8E charco5  No se le toca
+L 0x7E94 charco6  Su Y
+L 0x7EBC charco_no  No se ve
+L 0x7EC0 charco_fin  Vuelve
+L 0x7EC2 charco_aparta  El coche se aparta solo
+L 0x7ED0 aparta  Se aparta del volante. Nadie la llama
+L 0x7EDA aparta2  Mira que hace
+L 0x7EF0 aparta_der  A la izquierda
+L 0x7EF5 aparta_pon  Tantos cuadros como diga la velocidad
+L 0x7F09 sprite_suelto  Un sprite de los de la ficha
+L 0x7F1C aparta_cuenta  1: un cuadro menos apartandose
+L 0x7F2C aparta_ya  Vuelve a mandar el jugador
+L 0x7F33 sale_meta  Los que ya han acabado se van por arriba
+L 0x7F46 sale_meta2  Uno
+L 0x7F50 sale_meta3  Lo busca en la lista
+L 0x7F5E sale_meta4  Sube
+L 0x7F6C sale_meta5  Fuera
+L 0x7F6E sale_meta6  Lo guarda
+D 0x7F70 0x7FB8 t_parrilla  Los rotulos de la parrilla, separados por ceros: 1 a 16, "starting grid", "ROUND", "circuito", la raya y "PIT"
+D 0x7FB8 0x8000 hueco_7fb8  Ceros
+L 0x7E14 pausa_b_7E14
+L 0x7E16 pausa_b_7E16

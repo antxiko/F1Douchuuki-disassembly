@@ -1,0 +1,175 @@
+# Modulo 0x17: la segunda mitad de la estampa 2, y el programa de su pantalla
+D 0x6000 0x6B26 dib_e2b  Sigue el dibujo
+L 0x7A00 prueba_e2  TESTING ha llegado a la meta: que tal lo ha hecho, segun el puesto
+L 0x7A19 prueba2_e2  Su puesto
+L 0x7A2B prueba3_e2  El mensaje
+L 0x7B03 di_e2  El mensaje A, del 0 al 6
+L 0x7B11 hueco_e2  La rejilla de sprites donde se escriben las letras: DE, el sitio
+L 0x7B49 papel_borra_e2  Colores de los sprites, y sus dibujos en blanco
+L 0x7B64 mensaje_e2  DE, el mensaje A
+L 0x7B67 mensaje2_e2  Se salta uno
+L 0x7B99 di_letra2_e2  Una letra
+L 0x7BA6 di_dakuten_e2  El dakuten, 24 bytes antes
+L 0x7BAE di_dakuten2_e2  Lo pinta
+L 0x7BB3 di_normal_e2  La pinta y avanza 16 bytes
+L 0x7BBD di_normal2_e2  Vuelve
+L 0x7BBE lee_letra_e2  Lee el dibujo de la letra de la VRAM
+L 0x7BCC lee_letra2_e2  Una linea
+L 0x7BD3 pon_letra_e2  La escribe en el dibujo del sprite
+L 0x7BDE pon_letra2_e2  Una linea
+L 0x7BE5 fila_sprites_e2  B sprites seguidos, de 16 en 16 puntos
+L 0x7BF9 puesto_e2  En que puesto del Mundial va el piloto A
+L 0x7BFE puesto2_e2  Lo busca
+L 0x7C15 espera_vuelta2_e2  256 veces
+L 0x7C17 espera_vuelta3_e2  Tiempo
+L 0x7C20 espera_boton_e2  Una pausa, y espera un boton
+L 0x7C23 espera_boton2_e2  Mando o teclado
+D 0x7A32 0x7B03 textos_e2  Siete mensajes, del primero al septimo
+D 0x6B26 0x7A00 resto_e2b1  Lo que hubiera en el sector. Nadie lo lee
+D 0x7B6F 0x7B85 resto_e2b2  Lo que hubiera en el sector. Nadie lo lee
+D 0x7B91 0x7B92 resto_e2b3  Lo que hubiera en el sector. Nadie lo lee
+D 0x7CD3 0x8000 resto_e2b4  Lo que hubiera en el sector. Nadie lo lee
+L 0x7B1D hueco_e2_7B1D
+L 0x7B2F hueco_e2_7B2F
+L 0x7B3B hueco_e2_7B3B
+L 0x7B85 mensaje2_e2_7B85
+L 0x7B92 mensaje2_e2_7B92
+L 0x7C05 puesto2_e2_7C05
+L 0x7C07 puesto2_e2_7C07
+L 0x7C0B puesto2_e2_7C0B
+L 0x7C12 puesto2_e2_7C12
+L 0x7C30 espera_boton2_e2_7C30
+L 0x7C48 espera_boton2_e2_7C48
+L 0x7C56 espera_boton2_e2_7C56
+L 0x7C5C espera_boton2_e2_7C5C
+L 0x7C73 espera_boton2_e2_7C73
+L 0x7C7C espera_boton2_e2_7C7C
+L 0x7C86 espera_boton2_e2_7C86
+L 0x7CB4 espera_boton2_e2_7CB4
+L 0x7CBC espera_boton2_e2_7CBC
+L 0x7CC1 espera_boton2_e2_7CC1
+L 0x7CC9 espera_boton2_e2_7CC9
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x7a00 0xD029 cuantos han llegado
+C 0x7a05 prueba2_e2: Su puesto
+C 0x7a07 espera_boton2_e2_7C48
+C 0x7a0a 0xC848 J1: 0, ha llegado
+C 0x7a0d espera_boton2_e2_7C56
+C 0x7a10 espera_boton2_e2_7C7C
+C 0x7a13 0xD029 cuantos han llegado
+C 0x7a16 espera_boton2_e2_7CC1
+C 0x7a19 hueco_e2_7B3B
+C 0x7a1c b48 sprites_si_c: Enciende los sprites
+C 0x7a1f 0xC800 J1: piloto, 0 a 23
+C 0x7a22 puesto_e2: En que puesto del Mundial va el piloto A
+C 0x7a25 ¿seis?
+C 0x7a27 prueba3_e2: El mensaje
+C 0x7a2b di_e2: El mensaje A, del 0 al 6
+C 0x7a2e espera_boton_e2: Una pausa, y espera un boton
+C 0x7b06 mensaje_e2: DE, el mensaje A
+C 0x7b09 cambia DE y HL
+C 0x7b0a mensaje2_e2_7B85
+C 0x7b0d b48 sprites_si_c: Enciende los sprites
+C 0x7b11 papel_borra_e2: Colores de los sprites, y sus dibujos en blanco
+C 0x7b19 b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x7b1c cambia DE y HL
+C 0x7b1e ocho
+C 0x7b20 fila_sprites_e2: B sprites seguidos, de 16 en 16 puntos
+C 0x7b27 hueco_e2_7B2F
+C 0x7b2d hueco_e2_7B1D
+C 0x7b31 a la VRAM
+C 0x7b33 b48 sprites_estampa: Los dibujos de los sprites en C800, para las letras de encima de la es
+C 0x7b36 b48 cambia_pagina: La que se veia pasa a pintarse, y al reves
+C 0x7b40 hueco_e2: La rejilla de sprites donde se escriben las letras
+C 0x7b43 cambia de registros
+C 0x7b44 0xC808 J1: velocidad (BCD, alto)
+C 0x7b47 cambia de registros
+C 0x7b4c b48 vram_oculta: Escritura en la pagina que no se ve
+C 0x7b53 b48 llena_bc: BC veces A
+C 0x7b56 0xC800 J1: piloto, 0 a 23
+C 0x7b59 b48 vram_baja: Escritura en los 64 KB de abajo
+C 0x7b60 b48 llena_bc: BC veces A
+C 0x7b65 nada que hacer
+C 0x7b6a mensaje2_e2: Se salta uno
+C 0x7b6c mensaje2_e2: Se salta uno
+C 0x7b86 espera_boton2_e2_7C30
+C 0x7b89 cambia de registros
+C 0x7b8a mensaje2_e2_7B92
+C 0x7b8d cambia de registros
+C 0x7b8f mensaje2_e2_7B85
+C 0x7b92 ¿un espacio?
+C 0x7b94 di_letra2_e2: Una letra
+C 0x7b97 cambia de registros
+C 0x7b9a lee_letra_e2: Lee el dibujo de la letra de la VRAM
+C 0x7b9e dakuten
+C 0x7ba0 di_dakuten_e2: El dakuten, 24 bytes antes
+C 0x7ba2 circulito
+C 0x7ba4 di_normal_e2: La pinta y avanza 16 bytes
+C 0x7bab di_dakuten2_e2: Lo pinta
+C 0x7bae pon_letra_e2: La escribe en el dibujo del sprite
+C 0x7bb3 pon_letra_e2: La escribe en el dibujo del sprite
+C 0x7bb8 DE + A
+C 0x7bba di_normal2_e2: Vuelve
+C 0x7bbe HL = A
+C 0x7bc1 x2
+C 0x7bc2 x4
+C 0x7bc3 x8
+C 0x7bc4 ocho
+C 0x7bc6 b48 vram_lee_alta: Lectura de los 64 KB de arriba
+C 0x7bc9 0xD052 una letra, 8 bytes
+C 0x7bcc de la VRAM
+C 0x7bd0 lee_letra2_e2: Una linea
+C 0x7bd6 b48 vram_baja: Escritura en los 64 KB de abajo
+C 0x7bd9 0xD052 una letra, 8 bytes
+C 0x7bdc ocho
+C 0x7be0 a la VRAM
+C 0x7be2 pon_letra2_e2: Una linea
+C 0x7be6 a la VRAM
+C 0x7beb a la VRAM
+C 0x7bef a la VRAM
+C 0x7bf4 a la VRAM
+C 0x7bf6 fila_sprites_e2: B sprites seguidos, de 16 en 16 puntos
+C 0x7bfb 0xD05A la clasificacion: ocho pilotos
+C 0x7bff puesto2_e2_7C05
+C 0x7c03 puesto2_e2: Lo busca
+C 0x7c0b puesto2_e2_7C12
+C 0x7c0e puesto2_e2_7C0B
+C 0x7c19 espera_vuelta3_e2: Tiempo
+C 0x7c1c espera_vuelta2_e2: 256 veces
+C 0x7c20 puesto2_e2_7C07
+C 0x7c23 b02 r_mando1: Jugador 1 por el mando 1
+C 0x7c28 b02 r_teclas1: Jugador 1 por el teclado
+C 0x7c2d espera_boton2_e2: Mando o teclado
+C 0x7c39 dakuten
+C 0x7c3c circulito
+C 0x7c45 de katakana a hiragana, o al reves
+C 0x7c48 0xD069 lista para ordenar: piloto y valor
+C 0x7c53 copia
+C 0x7c56 0xD069 lista para ordenar: piloto y valor
+C 0x7c5e espera_boton2_e2_7C73
+C 0x7c73 la ficha siguiente
+C 0x7c74 hasta la octava
+C 0x7c77 espera_boton2_e2_7C5C
+C 0x7c7e 0xD069 lista para ordenar: piloto y valor
+C 0x7c84 espera_boton2_e2_7CBC
+C 0x7c86 cambia de registros
+C 0x7c87 +0x01 valor (bajo)
+C 0x7c8a +0x02 valor (alto)
+C 0x7c8d +0x04 el siguiente: valor (bajo)
+C 0x7c90 +0x05 el siguiente: valor (alto)
+C 0x7c96 sin acarreo
+C 0x7c99 espera_boton2_e2_7CB4
+C 0x7c9b +0x01 valor (bajo)
+C 0x7c9e +0x02 valor (alto)
+C 0x7ca1 +0x04 el siguiente: valor (bajo)
+C 0x7ca4 +0x05 el siguiente: valor (alto)
+C 0x7ca7 +0x00 piloto
+C 0x7caa +0x03 el siguiente: piloto
+C 0x7cad +0x00 piloto
+C 0x7cb0 +0x03 el siguiente: piloto
+C 0x7cb9 cambia de registros
+C 0x7cba espera_boton2_e2_7C86
+C 0x7cbe espera_boton2_e2_7C7C
+C 0x7cc1 0xD05A la clasificacion: ocho pilotos
+C 0x7cc6 0xD069 lista para ordenar: piloto y valor
+C 0x7cd0 espera_boton2_e2_7CC9

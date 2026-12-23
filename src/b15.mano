@@ -1,0 +1,3 @@
+# Modulo 0x15: la segunda mitad de la estampa 1, y el programa de su pantalla
+D 0x6000 0x7C93 dib_e1b  Sigue el dibujo
+D 0x7C93 0x8000 resto_e1b1  Lo que hubiera en el sector. Nadie lo lee

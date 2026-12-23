@@ -1,0 +1,4 @@
+# Sector 1438: el segundo arranque. Llega a C200 y se copia encima del primero
+B 0xC200 ===== SEGUNDO ARRANQUE =====
+L 0xC200 ipl2  Se copia a C01F, donde estaba el sector 0, y salta alli
+D 0xC20E 0xC21F bpb2  Un trozo de la descripcion del disquete, copiado del sector 0. No se usa
